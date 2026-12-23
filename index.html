@@ -711,6 +711,92 @@ body.citymode{overflow:hidden}
 .top-right .ghost{white-space:nowrap}
 @media (max-width:600px){.top-right{gap:6px}.top-right .ghost{padding:6px 10px;font-size:12.5px}}
 @media (max-width:400px){.top-right{gap:5px}.top-right .ghost{padding:5px 8px;font-size:12px}.brand img{height:22px}}
+/* 響應式補強：畫室調色盤不撐破手機畫面、場景標題列縮小 */
+.studio{grid-template-columns:minmax(0,1fr) auto}.studio>*,.sc-main>*{min-width:0}
+@media (max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.pal{grid-template-columns:repeat(8,minmax(0,1fr))}.pal button{width:min(44px,9vw);height:min(44px,9vw);justify-self:center}}
+@media (max-width:600px){.sc-top{gap:8px;padding:8px 8px 8px 10px}.sc-top img{width:34px;height:34px}.sc-top b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-top span{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sc-steps{gap:4px}.sc-steps i{width:7px;height:7px}.sc-top .hbtn{font-size:13px;padding:7px 10px;flex:none}.pal{gap:5px}.pal button{border-width:2px}}
+/* 手機橫放等矮螢幕：城市 HUD 縮小、場景改回左右排、教練列變精簡 */
+@media (max-height:500px) and (orientation:landscape){
+  .hud-tl{top:8px;left:10px;gap:6px}.hud-tr{top:8px;right:10px}.hbtn{font-size:13px;padding:6px 12px}
+  .mission{padding:6px 12px}.mission p{font-size:12.5px}.mission h4{font-size:11px}.mission li{font-size:12px;padding:2px 8px}
+  .mini{width:120px;left:10px;bottom:10px}.recenter{bottom:104px;left:10px;font-size:12px;padding:5px 10px}
+  .zoomctl{bottom:10px;right:10px}.zoomctl button{width:38px;height:34px;font-size:20px}.zoomctl button.fit{height:30px;font-size:11px}
+  .dprompt{bottom:10px}.ctip{display:none}
+  .sc-wrap{padding:8px 12px 12px}.sc-main{margin-top:8px;gap:8px}
+  .sc-coach .duo img{width:48px}.sc-coach .duo img.you{width:36px}.sc-coach .say{font-size:14px;padding:8px 12px}
+  .sc-stage{padding:12px 14px}.sc-stage h3{font-size:18px}.sc-stage .lead{font-size:13.5px;margin-bottom:8px}
+  .yoga,.kitchen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.studio{grid-template-columns:minmax(0,1fr) 150px}.easel{max-width:420px}
+  .mirror,.mat{height:170px}.mirror svg{height:130px}.mat img{height:150px}
+  .pal{grid-template-columns:repeat(4,minmax(0,1fr))}.pal button{width:30px;height:30px}.tools{flex-direction:column;align-items:stretch}
+}
+/* ===== 後台系統（3.0） ===== */
+#admBody.busy{opacity:.55;pointer-events:none;transition:opacity .2s}
+.aload{text-align:center;padding:60px 0}
+.arange{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1px solid #E6ECF1;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.apre{display:flex;flex-wrap:wrap;gap:6px}
+.apre button{background:#F1F5F9;border:1.5px solid transparent;color:#33414E;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;font-family:inherit;cursor:pointer}
+.apre button:hover{border-color:#B9CCDD}.apre button.on{background:var(--blue);color:#fff}
+.acus{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.acus input{font-family:inherit;font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink)}
+.acus .abtn{padding:7px 14px}
+.anow{font-size:13.5px;color:var(--muted);margin-left:auto}.anow b{color:var(--blue-dark)}
+.atabs{display:flex;gap:4px;border-bottom:2px solid #DCE4EB;margin-bottom:16px;overflow-x:auto}
+.atabs button{background:none;border:0;font-family:inherit;font-size:16px;font-weight:700;color:#5E6670;padding:10px 18px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap}
+.atabs button.on{color:var(--blue-dark);border-bottom-color:var(--blue)}.atabs button:hover{color:var(--blue-dark)}
+.hb .v small{font-size:11.5px;color:var(--muted);margin-left:2px}
+.hb{grid-template-columns:auto 1fr 64px}
+.alg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-bottom:4px}.alg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.vb .c.g1,.vb .c.g2{flex-direction:row;align-items:flex-end;justify-content:center;gap:2px}
+.vb .cc{flex:1;max-width:30px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vb .cc i{width:100%;max-width:none}
+.vbx div{white-space:nowrap;overflow:visible}
+.afun .fr{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:10px;margin-bottom:10px}
+.afun .fl{font-size:14px;font-weight:700;color:#33414E}
+.afun .ft{height:26px;background:#EEF3F7;border-radius:8px;overflow:hidden}.afun .ft div{height:100%;background:linear-gradient(90deg,#0169B9,#01A3F3);border-radius:8px}
+.afun .fr:nth-child(3) .ft div{background:linear-gradient(90deg,#3E8E3A,#5AA755)}.afun .fr:nth-child(4) .ft div,.afun .fr:nth-child(5) .ft div{background:linear-gradient(90deg,#D99A00,#FFCE00)}
+.afun .fv{font-size:16px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}.afun .fv small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.acmp{margin-top:14px}.acmp td img{width:20px;height:20px;vertical-align:-5px;margin-right:6px}.acmp td small{color:var(--muted);margin-left:6px;font-size:12px}
+.acmp td:first-child{color:var(--ink)!important}.acmp td:not(:first-child),.acmp th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.asearch{width:100%;max-width:320px;font-family:inherit;font-size:14px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:12px}
+.atool{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.atool .asearch{margin-bottom:0}.atool label{font-size:14px;color:var(--muted)}
+.atool select{font-family:inherit;font-size:14px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;margin-left:4px}
+.atool+.ascroll{margin-top:12px}
+.ascroll.tall{max-height:560px}
+.adev tr[data-dev]{cursor:pointer}.adev tr[data-dev]:hover td,.adev tr[data-dev]:focus td{background:#F1F7FD}
+.adev tr[data-dev]:focus{outline:none}.adev td small{display:block;color:var(--muted);font-size:12px}
+.acode{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--blue-dark);background:#EEF4FA;border-radius:6px;padding:1px 7px}
+.acode.big{font-size:20px;padding:2px 10px}
+.alink{background:none;border:0;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0}
+.adevh{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}.adevh>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.adevh span{font-size:14px;color:var(--muted)}
+.akpi.sm b{font-size:24px}
+.asess{border:1px solid #E6ECF1;border-radius:12px;margin-bottom:10px;background:#FBFCFE}
+.asess summary{cursor:pointer;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;list-style:none}
+.asess summary::-webkit-details-marker{display:none}
+.asess summary:before{content:"▸";color:var(--blue);font-size:13px;transition:transform .15s}.asess[open] summary:before{transform:rotate(90deg)}
+.asess summary b{font-size:15px;color:var(--blue-dark);font-variant-numeric:tabular-nums}.asess summary span{font-size:13.5px;color:var(--muted)}
+.asess summary em{flex-basis:100%;font-style:normal;font-size:13px;color:#33414E;padding-left:18px}
+.atl{list-style:none;margin:0;padding:4px 16px 14px 30px;position:relative}
+.atl:before{content:"";position:absolute;left:21px;top:10px;bottom:18px;width:2px;background:#E1E8EF}
+.atl li{position:relative;display:grid;grid-template-columns:70px 52px 96px 1fr;gap:8px;align-items:baseline;padding:5px 0;font-size:14px}
+.atl li:before{content:"";position:absolute;left:-13px;top:11px;width:10px;height:10px;border-radius:50%;background:#B7C3CE;box-shadow:0 0 0 3px #FBFCFE}
+.atl time{color:var(--muted);font-variant-numeric:tabular-nums}.atl .el{color:#97A3AE;font-size:12.5px;font-variant-numeric:tabular-nums}
+.atl b{font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;background:#EEF2F5;color:#4A5763;justify-self:start;white-space:nowrap}
+.atl .dt{color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.atl .k-b:before{background:#0169B9}.atl .k-b b{background:#E3F0FB;color:#0B4F8A}
+.atl .k-gr:before{background:#5AA755}.atl .k-gr b{background:#E6F4E2;color:#2F6E2B}
+.atl .k-p:before{background:#8A6FD1}.atl .k-p b{background:#EEE9FA;color:#5A3FA8}
+.atl .k-o:before{background:#F5A814}.atl .k-o b{background:#FFF1D6;color:#8A5A00}
+.atl .k-y:before{background:#FFCE00}.atl .k-y b{background:#FFF6CC;color:#7A5C00}
+.atl .k-pk:before{background:#E06C9F}.atl .k-pk b{background:#FCE6F0;color:#A03068}
+.atl .k-t:before{background:#2BA6A0}.atl .k-t b{background:#DDF3F2;color:#1D6E6A}
+@media (max-width:700px){
+  .anow{margin-left:0;flex-basis:100%}
+  .atl li{grid-template-columns:62px 1fr;gap:2px 8px}.atl .el{display:none}.atl .dt{grid-column:2}
+  .afun .fr{grid-template-columns:80px 1fr 56px}
+  .agrid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -735,7 +821,7 @@ body.citymode{overflow:hidden}
         <p>先生成專屬的未來學員小卡，<br>再走進七大興趣場景，蓋滿「未來護照」。</p>
         <button class="cta" id="start">開始體驗</button>
         <button class="citylink" id="quickCity"><span class="cl-map" aria-hidden="true"></span><span class="cl-t"><b>直接逛未來城市 →</b><small>七大興趣場景・走進去玩・蓋護照印章</small></span></button>
-        <div class="privacy">本互動不需輸入姓名、電話或 Email；會記錄體驗次數、角色造型、角色年齡與性別、興趣、暱稱、願望與場景集章，作為活動統計。</div>
+        <div class="privacy">本互動不需輸入姓名、電話或 Email；會記錄體驗次數、角色造型、角色年齡與性別、興趣、暱稱、願望與場景集章，以及匿名裝置分類、瀏覽步驟和停留時間，作為活動統計。</div>
       </div>
       <div class="hero-art" id="heroArt"></div>
     </div>
@@ -774,7 +860,7 @@ body.citymode{overflow:hidden}
           <input class="wish-input" id="nick" maxlength="10" placeholder="例如：小南先生（留空會顯示「小南先生／小南小姐」）" autocomplete="off">
           <div class="wish-hint"><span>請用暱稱，不要輸入真實姓名、電話或 Email</span><span id="nickLen">0 / 10</span></div>
           <div class="wish-err" id="nickErr"></div>
-          <div class="lognote" hidden>完成的角色造型、興趣與暱稱會匿名彙整，作為活動統計使用。</div>
+          <div class="lognote" hidden>完成的角色造型、興趣、暱稱與瀏覽步驟（含裝置類型）會匿名彙整，作為活動統計使用。</div>
         </div>
         <button class="ghost" id="back1" style="margin-top:16px">← 回到造型</button>
       </div>
@@ -2527,15 +2613,54 @@ function loadStats(){try{var v=localStorage.getItem(KEY);if(v)mem=JSON.parse(v);
 function saveStats(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
 function record(L,tags){loadStats();mem.chars=mem.chars||{};mem.total++;var ab=L.age<18?"兒少":L.age<40?"青壯":L.age<60?"熟齡":"樂齡";mem.chars[ab]=(mem.chars[ab]||0)+1;tags.forEach(function(t){mem.tags[t]=(mem.tags[t]||0)+1;});saveStats();return mem.total;}
 
-/* ======= 雲端紀錄（選用）：CONFIG.LOG_URL 有填才送出；不含姓名、電話、Email 或 IP 以外的個資 ======= */
+/* ======= 雲端紀錄（選用）：CONFIG.LOG_URL 有填才送出；不送出姓名、電話、Email 或 IP；裝置代碼為隨機匿名代碼 ======= */
 var DEV=(function(){try{var d=localStorage.getItem("nsnext-dev");if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem("nsnext-dev",d);}return d;}catch(e){return "";}})();
 function logEv(type,data){
   if(!CONFIG.LOG_URL||document.body.classList.contains("adminmode"))return;
   var o={type:type,dev:DEV,page:document.body.classList.contains("cardmode")?"手機小卡頁":"首頁"};data=data||{};for(var k in data)o[k]=data[k];
-  var body=JSON.stringify(o);
+  logSend(JSON.stringify(o),false);
+  /* 同步記到「瀏覽步驟」 */
+  if(type==="visit")trackEnsure();
+  else if(type==="start")trackAct("開始體驗");
+  else if(type==="card")trackAct("生成小卡","No."+("000"+(data.no||"")).slice(-4)+"・"+(data.tagNames||""));
+  else if(type==="stamp")trackAct("獲得印章",data.tag);
+  else if(type==="wish")trackAct("許願",(data.kind?data.kind+"：":"")+(data.text||""));
+  else if(type==="save")trackAct("存圖",data.how);
+}
+function logSend(body,beacon){
+  if(beacon&&navigator.sendBeacon){try{if(navigator.sendBeacon(CONFIG.LOG_URL,new Blob([body],{type:"text/plain;charset=utf-8"})))return;}catch(e){}}
   try{fetch(CONFIG.LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).catch(function(){});}
   catch(e){try{navigator.sendBeacon(CONFIG.LOG_URL,new Blob([body],{type:"text/plain;charset=utf-8"}));}catch(e2){}}
 }
+
+/* ======= 瀏覽步驟：每次造訪是一個「工作階段」，記下看了哪些畫面、做了什麼（匿名） =======
+   - 換下一位玩、或閒置超過 10 分鐘，會開始新的工作階段（展場平板一台會有很多位來賓）
+   - 每 5 秒或累積 20 筆整批送出；離開網頁時用 sendBeacon 送出 */
+var TRK={sid:"",t0:0,last:0,q:[],tm:null,hidden:false};
+function trackInfo(){var u=navigator.userAgent||"",ipad=/Macintosh/.test(u)&&navigator.maxTouchPoints>1;
+  var type=/iPad|Tablet|PlayBook|Silk|Kindle/i.test(u)||ipad||(/Android/i.test(u)&&!/Mobile/i.test(u))?"平板":/Mobi|iPhone|iPod|Android|Windows Phone/i.test(u)?"手機":"電腦";
+  var os=/iPhone|iPod/.test(u)?"iOS":/iPad/.test(u)||ipad?"iPadOS":/Android/.test(u)?"Android":/Windows/.test(u)?"Windows":/CrOS/.test(u)?"ChromeOS":/Mac OS X|Macintosh/.test(u)?"macOS":/Linux/.test(u)?"Linux":"其他";
+  var br=/\bLine\//i.test(u)?"LINE":/FBAN|FBAV|Instagram/i.test(u)?"FB／IG":/Edg(A|iOS)?\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/SamsungBrowser/.test(u)?"Samsung":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"其他";
+  return {type:type,os:os,br:br,scr:(screen.width||0)+"x"+(screen.height||0),src:document.body.classList.contains("cardmode")?"手機小卡頁":"首頁"};}
+function trackOn(){return !!CONFIG.LOG_URL&&!document.body.classList.contains("adminmode");}
+function trackNew(){if(!trackOn())return;TRK.sid=Math.random().toString(36).slice(2,12);TRK.t0=TRK.last=Date.now();
+  TRK.q.push({sid:TRK.sid,a:"進入網站",d:document.body.classList.contains("cardmode")?"手機小卡頁":"首頁",ms:0,at:TRK.t0,info:trackInfo()});trackLater();}
+function trackEnsure(){if(!TRK.sid||Date.now()-TRK.last>600000)trackNew();}
+function trackAct(a,d){if(!trackOn())return;trackEnsure();var now=Date.now();TRK.last=now;
+  TRK.q.push({sid:TRK.sid,a:a,d:String(d==null?"":d).slice(0,60),ms:now-TRK.t0,at:now});if(TRK.q.length>=20)trackFlush(false);else trackLater();}
+function trackLater(){if(!TRK.tm)TRK.tm=setTimeout(function(){trackFlush(false);},5000);}
+function trackFlush(beacon){clearTimeout(TRK.tm);TRK.tm=null;if(!TRK.q.length||!CONFIG.LOG_URL)return;var now=Date.now();
+  while(TRK.q.length){var part=TRK.q.splice(0,40).map(function(x){var o={sid:x.sid,a:x.a,d:x.d,ms:x.ms,ago:now-x.at};if(x.info)o.info=x.info;return o;});
+    logSend(JSON.stringify({type:"acts",dev:DEV,list:part}),beacon);}}
+var TRK_NAME={sHome:"首頁",sPick:"打造角色",sResult:"我的小卡",sWall:"熱度牆",sWish:"許願",sPond:"願望山",sCity:"未來城市"};
+function trackView(id){if(TRK_NAME[id])trackAct("畫面",TRK_NAME[id]);}
+function trackPhase(n){if(n===2&&$("sPick").classList.contains("on"))trackAct("畫面","選興趣");}
+/* 換下一位玩：結束這位來賓的工作階段 */
+function trackReset(){if(!trackOn())return;trackFlush(false);TRK.sid="";}
+document.addEventListener("visibilitychange",function(){if(!trackOn()||!TRK.sid)return;
+  if(document.visibilityState==="hidden"){TRK.hidden=true;trackAct("離開網頁");trackFlush(true);}
+  else if(TRK.hidden){TRK.hidden=false;if(Date.now()-TRK.last<=600000)trackAct("回到網頁");}});
+window.addEventListener("pagehide",function(){if(trackOn())trackFlush(true);});
 function tagNames(tags){return tags.map(function(t){var o=TAGS.filter(function(x){return x.id===t;})[0];return o?o.name:t;}).join("、");}
 
 /* ======= 畫面 ======= */
@@ -2550,7 +2675,7 @@ function npc(k,text,opt){opt=opt||{};if(document.body.classList.contains("cardmo
 function npcHide(){var box=$("npc");if(box.hidden)return;clearTimeout(npcT);box.classList.add("out");setTimeout(function(){box.hidden=true;box.classList.remove("out");},300);}
 var idleT=null;
 function idleHint(k,text,key){clearTimeout(idleT);idleT=setTimeout(function(){if(!npcSeen[key])npc(k,text,{once:key});},12000);}
-function show(id){npcHide();clearTimeout(idleT);["sHome","sPick","sResult","sWall","sWish","sPond","sCity"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);cityShow(id);}
+function show(id){npcHide();clearTimeout(idleT);["sHome","sPick","sResult","sWall","sWish","sPond","sCity"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);cityShow(id);trackView(id);}
 
 var phase=1, curCat="hair";touched={};
 function renderLive(){
@@ -2580,7 +2705,7 @@ function renderTags(){
   $("count").textContent="已選 "+state.tags.length+" / 7";
   $("make").disabled=!state.tags.length;
 }
-function setPhase(n){phase=n;
+function setPhase(n){phase=n;trackPhase(n);
   if(n===2)setTimeout(function(){if(phase!==2||!$("sPick").classList.contains("on"))return;npc("A","選出有興趣的主題，可以選好幾個，人物頭上會冒出主題徽章喔！",{once:"tags"});},500);$("phase1").hidden=n!==1;$("phase2").hidden=n!==2;$("next").hidden=n!==1;$("make").hidden=n!==2;renderTags();renderLive();}
 function bounce(){var z=$("live");z.classList.remove("bounce");void z.offsetWidth;z.classList.add("bounce");}
 var nickT=null;
@@ -2701,7 +2826,7 @@ var BAD=/@|\d[\d\s-]{6,}\d/;
 $("nick").addEventListener("input",function(){var v=this.value;$("nickLen").textContent=v.length+" / 10";
   $("nickErr").textContent=BAD.test(v)?"為了保護個資，請不要輸入電話或 Email":"";state.nick=BAD.test(v)?"":v.trim();renderLive();});
 $("make").onclick=function(){if(!state.tags.length)return;if(BAD.test($("nick").value)){$("nickErr").textContent="為了保護個資，請不要輸入電話或 Email";return;}makeCard();};
-$("again").onclick=function(){show("sHome");};
+$("again").onclick=function(){trackReset();show("sHome");};
 $("quickCity").onclick=quickCity;
 $("toCityTop").onclick=topCity;
 
@@ -3137,7 +3262,7 @@ function makeCard(){var no=record(state.look,state.tags);state.no=no;
 function toMakeCard(){$("pp").hidden=true;curCat="hair";touched={};$("nick").value=state.nick||"";$("nickLen").textContent=(state.nick||"").length+" / 10";$("nickErr").textContent="";
   renderPick();show("sPick");setTimeout(function(){npc("S","先打造你的角色、選興趣，生成小卡後就能回到未來城市蓋章！",{ms:6000});},450);}
 /* 首頁「直接逛未來城市」：隨機角色、不選興趣，蓋章後也能領卡 */
-function quickCity(){var ages=[10,24,38,52,66,78],g=Math.random()<.5?"f":"m";
+function quickCity(){trackAct("直接逛城市");var ages=[10,24,38,52,66,78],g=Math.random()<.5?"f":"m";
   state={look:genBase(ages[Math.floor(Math.random()*ages.length)],g),tags:[],nick:"",stamps:[],art:null,no:0};enterCity();}
 /* 上方「未來城市」：在首頁就用隨機角色進城；其他頁面帶著目前的角色進城 */
 function topCity(){var cur=document.querySelector(".screen.on");$("modal").hidden=true;if(!state.look||!cur||cur.id==="sHome")quickCity();else enterCity();}
@@ -3208,7 +3333,7 @@ function sceneAPI(){return {
   timer:function(f,ms){var t=setTimeout(function(){if(SC)f();},ms);SC.clean.push(function(){clearTimeout(t);});return t;},
   key:function(down,up){SC.keys.push([down,up]);},
   done:function(msg,extra){finishScene(msg,extra);}};}
-function enterScene(id){if(SC||!CITY.run)return;CITY.near=null;$("dprompt").hidden=true;npcHide();sfx("door");cityStop();
+function enterScene(id){if(SC||!CITY.run)return;trackAct("進入場景",SCN[id].room);CITY.near=null;$("dprompt").hidden=true;npcHide();sfx("door");cityStop();
   fade(function(){var S=SCN[id],box=$("scene");box.className="scene sc-"+id;
     box.innerHTML='<div class="sc-bg">'+roomBG(id)+'</div><div class="sc-wrap"><div class="sc-top"><img src="'+ICON[id]+'" alt=""><div><b>'+S.place+'</b><span>'+S.room+'・'+S.game+'</span></div><div class="sc-steps" id="scSteps"></div><button class="hbtn light" id="scExit">離開 ✕</button></div>'+
       '<div class="sc-main"><div class="sc-coach"><div class="duo"><img src="'+MASCOT[S.coach].src+'" alt="小幫手"><img class="you" src="'+charURL(state.look)+'" alt="你的角色"></div><div class="say" id="scSay"></div></div><div class="sc-stage" id="scStage"></div></div></div>';
@@ -3218,12 +3343,12 @@ function enterScene(id){if(SC||!CITY.run)return;CITY.near=null;$("dprompt").hidd
   });}
 document.addEventListener("keydown",function(e){if(SC)SC.keys.forEach(function(k){if(k[0])k[0](e);});});
 document.addEventListener("keyup",function(e){if(SC)SC.keys.forEach(function(k){if(k[1])k[1](e);});});
-function finishScene(msg,extra){if(!SC||SC.done)return;SC.done=true;sfx("win");var id=SC.id,c=COURSES[SCN[id].course],had=state.stamps.indexOf(id)>=0;
+function finishScene(msg,extra){if(!SC||SC.done)return;SC.done=true;trackAct("完成挑戰",SCN[SC.id].room);sfx("win");var id=SC.id,c=COURSES[SCN[id].course],had=state.stamps.indexOf(id)>=0;
   var conf="";for(var i=0;i<36;i++)conf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+["#0169B9","#5AA755","#FFCE00","#F5A814","#E85D75","#01A3F3"][i%6]+';animation-delay:'+(Math.random()*.6).toFixed(2)+'s"></i>';
   var d=document.createElement("div");d.className="sc-done";
   d.innerHTML='<div class="confetti">'+conf+'</div><div class="big">挑戰完成！</div><p>'+msg+'</p>'+(extra||"")+(c?'<div class="crs">想學更多？南山未來大學有<b>「'+c.name+'」</b>等'+tagById(id).name+'課程</div>':'')+'<button class="gbtn green" id="scOut">'+(had?'走出場景 →':'走出場景・蓋上護照印章 →')+'</button>';
   $("scStage").appendChild(d);$("scStage").scrollIntoView({block:"nearest"});$("scOut").onclick=function(){exitScene(true);};$("scOut").focus();}
-function exitScene(ok){if(!SC)return;var id=SC.id;SC.clean.forEach(function(f){try{f();}catch(e){}});SC=null;
+function exitScene(ok){if(!SC)return;var id=SC.id;if(!SC.done)trackAct("離開場景",SCN[id].room+"（未完成）");SC.clean.forEach(function(f){try{f();}catch(e){}});SC=null;
   var isNew=ok&&addStamp(id),B=bldById(id);
   fade(function(){$("scene").hidden=true;$("scene").innerHTML="";CITY.me.x=B.dx;CITY.me.y=B.dy+30;CITY.me.path=[];CITY.near=id;refreshCity();cityStart();
     if(ok){var p=document.createElement("div");p.className="passed";p.innerHTML='<b>挑戰成功</b><span>'+(isNew?'獲得「'+tagById(id).name+'」護照印章':SCN[id].place+'・再次挑戰完成')+'</span>';document.body.appendChild(p);setTimeout(function(){p.remove();},2500);
@@ -3248,7 +3373,7 @@ function stampSVG(id,rot,plain){var T=tagById(id),c=shade(T.color,-.18),n=++stpN
     '<text font-size="9.5" font-weight="800" stroke="none" letter-spacing="1"><textPath href="#ta'+n+'" startOffset="50%" text-anchor="middle">南山未來大學・'+S.room+'</textPath></text>'+
     '<text font-size="8.5" font-weight="700" stroke="none" letter-spacing="2"><textPath href="#tb'+n+'" startOffset="50%" text-anchor="middle">★ '+today()+' ★</textPath></text>'+
     '<text x="60" y="44" text-anchor="middle" font-size="9" stroke="none" letter-spacing="3">★ ★ ★</text><rect x="20" y="50" width="80" height="22" rx="3" stroke="none"/><text x="60" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">'+T.name+'</text><text x="60" y="86" text-anchor="middle" font-size="9" font-weight="800" stroke="none" letter-spacing="1.5">COMPLETE</text></g></svg>';}
-function openPassport(newId,ctx){var st=state.stamps,L=state.look,p=$("pp");
+function openPassport(newId,ctx){trackAct("打開護照",newId?"蓋章":"");var st=state.stamps,L=state.look,p=$("pp");
   var slots=TAGS.map(function(T,i){var on=st.indexOf(T.id)>=0;return '<div class="pp-slot'+(T.id===newId?' new':'')+'" style="--c:'+T.color+(i===6?';grid-column:2':'')+'">'+(on?stampSVG(T.id,((i*53)%28)-14):'<div class="emp"><img src="'+ICON[T.id]+'" alt="">'+SCN[T.id].place+'</div>')+'</div>';}).join("");
   var mrz=("P<NSN<"+(state.nick?"":"NEXT<<")+codeOf(L,state.tags).toUpperCase()+"<<"+st.join("").toUpperCase()+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,44);
   p.innerHTML='<div class="pp-book" id="ppBook"><div class="pp-page pp-left"><div class="pp-h">未來護照<small>FUTURE PASSPORT</small></div>'+
@@ -3444,89 +3569,227 @@ GAMES.g=function(st,api){
   $("gDone").onclick=function(){var t=document.createElement("canvas");t.width=360;t.height=240;t.getContext("2d").drawImage(cv,0,0,360,240);state.art=t.toDataURL("image/jpeg",.8);api.steps(2,2);
     api.done("你的畫作完成了，已經收進未來護照！<br>每個人都可以是生活裡的藝術家。",'<div class="artframe"><img src="'+state.art+'" alt="我的畫作"></div>');};};
 
-/* ======= 統計後台：網址加上 #admin，輸入後台密碼後查看 ======= */
-var ADM=null, admShown=48;
+/* ======= 後台系統：網址加上 #admin，輸入後台密碼後查看 =======
+   密碼只在 Google Apps Script 的指令碼屬性裡，網頁上沒有密碼；每次查詢都用 POST 把密碼送去驗證。 */
+var ADM={key:"",data:null,tab:"ov",preset:"7d",from:"",to:"",dev:null,devData:null,shown:48,wq:"",dq:"",sort:"last"};
+var ADM_TABS=[["ov","總覽"],["gal","造型圖庫"],["wish","願望"],["dev","裝置與行為"]];
+var ADM_PRE=[["today","今天"],["yday","昨天"],["7d","近 7 天"],["30d","近 30 天"],["all","全部"]];
+function p2(n){return ("0"+n).slice(-2);}
+function admDay(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
+function admPreset(p){var t=new Date(),f=new Date();
+  if(p==="all")return {from:"",to:""};
+  if(p==="yday"){t.setDate(t.getDate()-1);f.setDate(f.getDate()-1);}
+  else if(p==="7d")f.setDate(f.getDate()-6);else if(p==="30d")f.setDate(f.getDate()-29);
+  return {from:admDay(f),to:admDay(t)};}
+function admDK(v){var m=String(v||"").match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);return m?m[1]+"-"+p2(m[2])+"-"+p2(m[3]):"";}
+function admDur(s){s=Math.round(+s||0);if(s<60)return s+"秒";if(s<3600)return Math.floor(s/60)+"分"+(s%60?s%60+"秒":"");return Math.floor(s/3600)+"小時"+Math.round(s%3600/60)+"分";}
+function admByT(a){return (a||[]).slice().sort(function(x,y){return String(x.t)<String(y.t)?1:String(x.t)>String(y.t)?-1:0;});}
+function admClock(s){s=Math.round(+s||0);return Math.floor(s/60)+":"+p2(s%60);}
+function admTagIds(names){return String(names||"").split("、").map(function(n){var t=TAGS.filter(function(x){return x.name===n;})[0];return t?t.id:"";}).filter(Boolean);}
+
 function adminMode(){
   if(location.hash!=="#admin")return false;
   document.body.classList.add("adminmode");
-  var head='<div class="adm-h"><img src="'+$("logo").src+'" alt="南山未來大學"><h1>未來學員小卡｜統計後台<span class="sub" id="admSub">資料來源：Google 試算表</span></h1><span id="admBtns"></span></div>';
-  if(!CONFIG.LOG_URL){$("adminView").innerHTML='<div class="adm">'+head+'<div class="alogin"><h2>尚未開啟雲端紀錄</h2><p>這個網頁的 <b>LOG_URL</b> 還是空白，所以目前不會集中記錄任何資料。請依照 README「集中記錄與統計後台」的步驟建立 Google 試算表，再把網址填進 index.html。</p></div></div>';return true;}
+  var head='<div class="adm-h"><img src="'+$("logo").src+'" alt="南山未來大學"><h1>未來城市・未來護照｜後台系統<span class="sub" id="admSub">資料來源：Google 試算表</span></h1><span id="admBtns"></span></div>';
+  if(!CONFIG.LOG_URL){$("adminView").innerHTML='<div class="adm">'+head+'<div class="alogin"><h2>尚未開啟雲端紀錄</h2><p>這個網頁的 <b>LOG_URL</b> 還是空白，所以目前不會集中記錄任何資料。請依照 README「集中記錄與後台系統」的步驟建立 Google 試算表，再把網址填進 index.html。</p></div></div>';return true;}
   $("adminView").innerHTML='<div class="adm">'+head+'<div id="admBody"></div></div>';
   var k="";try{k=sessionStorage.getItem("nsnext-admkey")||"";}catch(e){}
+  var r=admPreset(ADM.preset);ADM.from=r.from;ADM.to=r.to;
   if(k)admLoad(k);else admLogin("");
   return true;
 }
 function admLogin(err){
-  $("admBtns").innerHTML="";
-  $("admBody").innerHTML='<form class="alogin" id="admForm"><h2>輸入後台密碼</h2><p>密碼在 Google Apps Script 執行「setup」後的紀錄中，只給負責統計的同仁。</p><input type="password" id="admKey" autocomplete="current-password" placeholder="後台密碼"><div class="aerr">'+esc(err)+'</div><button class="abtn pri" style="width:100%;padding:12px">查看統計</button></form>';
+  $("admBtns").innerHTML="";ADM.key="";ADM.data=null;
+  $("admBody").innerHTML='<form class="alogin" id="admForm"><h2>登入後台</h2><p>請輸入後台密碼。密碼在 Google Apps Script 的「指令碼屬性」中，只給負責統計的同仁。</p><input type="password" id="admKey" autocomplete="current-password" placeholder="後台密碼" aria-label="後台密碼"><div class="aerr">'+esc(err)+'</div><button class="abtn pri" style="width:100%;padding:12px">登入</button></form>';
+  $("admKey").focus();
   $("admForm").onsubmit=function(e){e.preventDefault();var v=$("admKey").value.trim();if(v)admLoad(v);};
 }
+function admPost(o){o.type="admin";o.key=ADM.key;
+  return fetch(CONFIG.LOG_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){return r.json();});}
+function admFail(d){
+  try{sessionStorage.removeItem("nsnext-admkey");}catch(e){}
+  admLogin(d&&d.error==="locked"?"密碼錯誤太多次，後台已鎖定 15 分鐘，請稍後再試":d&&d.error==="key"?"密碼不正確":"讀取失敗，請稍後再試");}
 function admLoad(key){
-  $("admBody").innerHTML='<div class="aempty">讀取中…</div>';
-  fetch(CONFIG.LOG_URL+(CONFIG.LOG_URL.indexOf("?")<0?"?":"&")+"key="+encodeURIComponent(key)+"&_="+Date.now()).then(function(r){return r.json();}).then(function(d){
-    if(!d||!d.ok){try{sessionStorage.removeItem("nsnext-admkey");}catch(e){}admLogin(d&&d.error==="key"?"密碼不正確":"讀取失敗，請稍後再試");return;}
+  ADM.key=key;
+  var b=$("admBody");if(!ADM.data)b.innerHTML='<div class="aempty aload">讀取中…</div>';else b.classList.add("busy");
+  admPost({op:"summary",from:ADM.from,to:ADM.to}).then(function(d){
+    b.classList.remove("busy");
+    if(!d||!d.ok){admFail(d);return;}
     try{sessionStorage.setItem("nsnext-admkey",key);}catch(e){}
-    ADM=d;admShown=48;admRender();
-  }).catch(function(){admLogin("連不到 Google 試算表，請確認網路或 LOG_URL 設定");});
+    ADM.data=d;ADM.shown=48;
+    if(ADM.dev)admDevice(ADM.dev);else admRender();
+  }).catch(function(){b.classList.remove("busy");admLogin("連不到 Google 試算表，請確認網路或 LOG_URL 設定");});
 }
 function admSum(a,f){return (a||[]).reduce(function(s,x){return s+(f?f(x):x.n||0);},0);}
 function hbars(rows,total,unit){
-  if(!rows.length)return '<div class="aempty">還沒有資料</div>';
+  if(!rows.length||!rows.some(function(r){return r.n;}))return '<div class="aempty">這段期間沒有資料</div>';
   var max=Math.max.apply(null,rows.map(function(r){return r.n;}))||1;
   return '<div class="hb">'+rows.map(function(r){var pct=total?Math.round(r.n*100/total):0,tip=r.label+"："+r.n+" "+unit+(total?"（"+pct+"%）":"");
-    return '<div class="row hit" data-tip="'+esc(tip)+'"><div class="l">'+(r.icon?'<img src="'+r.icon+'" alt="">':'')+esc(r.label)+'</div><div class="tr"><div class="bar" style="width:'+(r.n*100/max).toFixed(1)+'%"></div></div><div class="v">'+r.n+'</div></div>';}).join("")+'</div>';
+    return '<div class="row hit" data-tip="'+esc(tip)+'"><div class="l">'+(r.icon?'<img src="'+r.icon+'" alt="">':'')+esc(r.label)+'</div><div class="tr"><div class="bar" style="width:'+(r.n*100/max).toFixed(1)+'%"></div></div><div class="v">'+r.n+(total&&r.n?'<small> '+pct+'%</small>':'')+'</div></div>';}).join("")+'</div>';
 }
-function vbars(rows,unit){
-  if(!rows.length)return '<div class="aempty">還沒有資料</div>';
-  var max=Math.max.apply(null,rows.map(function(r){return r.n;}))||1, lab=rows.length<=16;
-  return '<div class="vb">'+rows.map(function(r){return '<div class="c hit" data-tip="'+esc(r.label+"："+r.n+" "+unit)+'">'+(lab?'<span>'+r.n+'</span>':'')+'<i style="height:'+(r.n*100/max).toFixed(1)+'%"></i></div>';}).join("")+'</div>'+
-    '<div class="vbx">'+rows.map(function(r){return '<div>'+esc(r.label.slice(5))+'</div>';}).join("")+'</div>';
+/* 直條圖：series 可放兩組（例如 造訪／完成小卡） */
+function vbars2(labels,series,opt){opt=opt||{};
+  var all=[];series.forEach(function(s){all=all.concat(s.v);});
+  if(!labels.length||!all.some(function(n){return n;}))return '<div class="aempty">這段期間沒有資料</div>';
+  var max=Math.max.apply(null,all)||1,lab=labels.length<=16;
+  return (series.length>1?'<div class="alg">'+series.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+esc(s.name)+'</span>';}).join("")+'</div>':'')+
+    '<div class="vb">'+labels.map(function(l,i){return '<div class="c hit g'+series.length+'" data-tip="'+esc((opt.tip?opt.tip(l):l)+"："+series.map(function(s){return s.name+" "+s.v[i];}).join("、"))+'">'+series.map(function(s){return '<div class="cc">'+(lab&&series.length===1?'<span>'+s.v[i]+'</span>':'')+'<i style="height:'+(s.v[i]*100/max).toFixed(1)+'%;background:'+s.c+'"></i></div>';}).join("")+'</div>';}).join("")+'</div>'+
+    '<div class="vbx">'+labels.map(function(l,i){var show=labels.length<=16||i%Math.ceil(labels.length/12)===0;return '<div>'+(show?esc(opt.fmt?opt.fmt(l):l):"")+'</div>';}).join("")+'</div>';
 }
+function admCount(list,f){var m={};list.forEach(function(x){var k=f(x);if(k)m[k]=(m[k]||0)+1;});return m;}
+function admRows(m,order){var ks=order||Object.keys(m).sort(function(a,b){return m[b]-m[a];});return ks.map(function(k){return {label:k,n:m[k]||0};});}
+function admDays(){var d=ADM.data,days={};(d.sessions||[]).forEach(function(s){days[admDK(s.t)]=1;});(d.cards||[]).forEach(function(c){days[admDK(c.t)]=1;});
+  (d.visits||[]).forEach(function(v){days[v.d]=1;});
+  if(d.from&&d.to){var a=new Date(d.from+"T00:00:00"),b=new Date(d.to+"T00:00:00");if((b-a)/864e5<=62){var out=[];for(var x=new Date(a);x<=b;x.setDate(x.getDate()+1))out.push(admDay(x));return out;}}
+  return Object.keys(days).filter(Boolean).sort();}
+
 function admRender(){
-  var d=ADM, cards=d.cards||[], wishes=d.wishes||[];
+  var d=ADM.data;ADM.dev=null;
   $("admSub").textContent="資料來源：Google 試算表・更新於 "+(d.updated||"");
   $("admBtns").innerHTML=(d.sheet?'<a class="abtn" href="'+esc(d.sheet)+'" target="_blank" rel="noopener">開啟試算表 ↗</a> ':'')+'<button class="abtn" id="admRe">重新整理</button> <button class="abtn" id="admOut">登出</button>';
-  $("admRe").onclick=function(){var k="";try{k=sessionStorage.getItem("nsnext-admkey")||"";}catch(e){}admLoad(k);};
-  $("admOut").onclick=function(){try{sessionStorage.removeItem("nsnext-admkey");}catch(e){}ADM=null;admLogin("");};
-  var vHome=admSum((d.visits||[]).filter(function(x){return x.page==="首頁";})), vCard=admSum((d.visits||[]).filter(function(x){return x.page==="手機小卡頁";}));
-  var starts=admSum(d.starts), saves=admSum(d.saves);
-  var kpi=[["首頁造訪",vHome,"開啟網頁次數"],["開始體驗",starts,"按下「開始體驗」"],["完成小卡",cards.length,"生成的未來學員小卡"],["手機掃描",vCard,"掃 QR Code 打開小卡"],["存下小卡",saves,"下載或存到相簿"],["願望",wishes.length,"插上願望旗"]];
-  var h='<div class="akpi">'+kpi.map(function(k){return '<div><small>'+k[0]+'</small><b>'+k[1].toLocaleString()+'</b><em>'+k[2]+'</em></div>';}).join("")+'</div>';
-  // 興趣
+  $("admRe").onclick=function(){admLoad(ADM.key);};
+  $("admOut").onclick=function(){try{sessionStorage.removeItem("nsnext-admkey");}catch(e){}admLogin("");};
+  var rg='<div class="arange"><div class="apre">'+ADM_PRE.map(function(p){return '<button class="'+(ADM.preset===p[0]?'on':'')+'" data-pre="'+p[0]+'">'+p[1]+'</button>';}).join("")+'</div>'+
+    '<form class="acus" id="admCus"><label>從 <input type="date" id="admF" value="'+esc(ADM.from)+'"></label><label>到 <input type="date" id="admT" value="'+esc(ADM.to)+'"></label><button class="abtn pri">查詢</button></form>'+
+    '<div class="anow">目前區間：<b>'+(ADM.from||ADM.to?esc((ADM.from||"最早")+" ～ "+(ADM.to||"今天")):"全部資料")+'</b></div></div>';
+  var tabs='<div class="atabs" role="tablist">'+ADM_TABS.map(function(t){return '<button role="tab" aria-selected="'+(ADM.tab===t[0])+'" class="'+(ADM.tab===t[0]?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>';
+  $("admBody").innerHTML=rg+tabs+'<div id="admPane"></div>';
+  $("admBody").querySelector(".apre").onclick=function(e){var b=e.target.closest("[data-pre]");if(!b)return;ADM.preset=b.dataset.pre;var r=admPreset(ADM.preset);ADM.from=r.from;ADM.to=r.to;admLoad(ADM.key);};
+  $("admCus").onsubmit=function(e){e.preventDefault();var f=$("admF").value,t=$("admT").value;if(f&&t&&f>t){var x=f;f=t;t=x;}ADM.preset="custom";ADM.from=f;ADM.to=t;admLoad(ADM.key);};
+  $("admBody").querySelector(".atabs").onclick=function(e){var b=e.target.closest("[data-tab]");if(!b)return;ADM.tab=b.dataset.tab;admRender();};
+  ({ov:admOverview,gal:admGalleryTab,wish:admWishTab,dev:admDeviceTab})[ADM.tab]();
+}
+
+/* ---------- 總覽 ---------- */
+function admOverview(){
+  var d=ADM.data,S=d.sessions||[],cards=d.cards||[],wishes=d.wishes||[],stamps=d.stamps||[];
+  var vHome=admSum((d.visits||[]).filter(function(x){return x.page==="首頁";})),vCard=admSum((d.visits||[]).filter(function(x){return x.page==="手機小卡頁";}));
+  var starts=admSum(d.starts),saves=admSum(d.saves),devs={};S.forEach(function(s){devs[s.dev]=1;});
+  var durs=S.map(function(s){return s.dur;}).filter(function(x){return x>0;}),avg=durs.length?durs.reduce(function(a,b){return a+b;},0)/durs.length:0;
+  var kpi=[["造訪次數",S.length||vHome+vCard,"每位來賓一次（工作階段）"],["不重複裝置",Object.keys(devs).length,"不同的手機、平板、電腦"],["平均停留",admDur(avg),"從進入到最後一個動作"],["開始體驗",starts,"按下「開始體驗」"],
+    ["完成小卡",cards.length,"生成的未來學員小卡"],["場景挑戰",stamps.length,"完成場景、獲得印章"],["願望",wishes.length,"插上願望旗"],["手機掃描",vCard,"掃 QR Code 打開小卡"],["存下小卡",saves,"下載或存到相簿"]];
+  var h='<div class="akpi">'+kpi.map(function(k){return '<div><small>'+k[0]+'</small><b>'+(typeof k[1]==="number"?k[1].toLocaleString():k[1])+'</b><em>'+k[2]+'</em></div>';}).join("")+'</div>';
+  // 漏斗
+  var fn=[["造訪",S.length],["開始體驗",S.filter(function(s){return s.f.indexOf("S")>=0;}).length],["完成小卡",S.filter(function(s){return s.f.indexOf("C")>=0;}).length],["進入未來城市",S.filter(function(s){return s.f.indexOf("Y")>=0;}).length],["獲得印章",S.filter(function(s){return s.sp>0;}).length]];
+  var f0=fn[0][1]||1;
+  var funnel=S.length?'<div class="afun">'+fn.map(function(x,i){var pct=Math.round(x[1]*100/f0);return '<div class="fr"><span class="fl">'+x[0]+'</span><div class="ft"><div style="width:'+Math.max(pct,x[1]?2:0)+'%"></div></div><span class="fv">'+x[1]+'<small>'+(i?pct+'%':'')+'</small></span></div>';}).join("")+'</div>':'<div class="aempty">這段期間沒有瀏覽紀錄</div>';
+  // 每日
+  var days=admDays(),sd=admCount(S,function(s){return admDK(s.t);}),cd=admCount(cards,function(c){return admDK(c.t);});
+  if(!S.length)(d.visits||[]).forEach(function(v){sd[v.d]=(sd[v.d]||0)+v.n;});
+  var daily=vbars2(days,[{name:"造訪",c:"#0169B9",v:days.map(function(k){return sd[k]||0;})},{name:"完成小卡",c:"#5AA755",v:days.map(function(k){return cd[k]||0;})}],{fmt:function(l){return l.slice(5).replace("-","/");}});
+  // 時段
+  var hc=admCount(S,function(s){var m=String(s.t).match(/\s(\d{1,2}):/);return m?String(+m[1]):"";}),hs=Object.keys(hc).map(Number),h0=Math.min.apply(null,hs.concat([9])),h1=Math.max.apply(null,hs.concat([18])),hours=[];
+  for(var i=h0;i<=h1;i++)hours.push(String(i));
+  var hourly=vbars2(hours,[{name:"造訪",c:"#01A3F3",v:hours.map(function(k){return hc[k]||0;})}],{fmt:function(l){return l+"時";},tip:function(l){return l+":00–"+l+":59";}});
+  // 停留時間
+  var bk=[["1 分鐘內",0,60],["1–3 分",60,180],["3–5 分",180,300],["5–10 分",300,600],["10 分以上",600,1e9]];
+  var dwRows=bk.map(function(b){return {label:b[0],n:S.filter(function(s){return s.dur>=b[1]&&s.dur<b[2];}).length};});
+  // 裝置
+  var tRows=admRows(admCount(S,function(s){return s.type;}),["平板","手機","電腦","其他"].filter(function(k){return S.some(function(s){return s.type===k;});}));
+  var oRows=admRows(admCount(S,function(s){return s.os;})),bRows=admRows(admCount(S,function(s){return s.br;}));
+  // 興趣、年齡、性別
   var tc={};cards.forEach(function(c){String(c.tags||"").split("、").forEach(function(n){if(n)tc[n]=(tc[n]||0)+1;});});
   var tagRows=TAGS.map(function(t){return {label:t.name,n:tc[t.name]||0,icon:ICON[t.id]};}).sort(function(a,b){return b.n-a.n;});
-  // 年齡、性別
   var ab={"兒少":0,"青壯":0,"熟齡":0,"樂齡":0},gd={"女":0,"男":0};
   cards.forEach(function(c){var a=+c.age;if(a){ab[a<18?"兒少":a<40?"青壯":a<60?"熟齡":"樂齡"]++;}if(gd[c.g]!==undefined)gd[c.g]++;});
   var ageRows=[["兒少","6–17 歲"],["青壯","18–39 歲"],["熟齡","40–59 歲"],["樂齡","60 歲以上"]].map(function(x){return {label:x[0]+"（"+x[1]+"）",n:ab[x[0]]};});
-  // 每日
-  var dc={};cards.forEach(function(c){var k=String(c.t||"").slice(0,10);if(k)dc[k]=(dc[k]||0)+1;});
-  var dayRows=Object.keys(dc).sort().map(function(k){return {label:k,n:dc[k]};});
-  // 存圖方式
+  // 熱門場館
+  var sIn=d.sceneIn||{},sDone=d.sceneDone||{},stc=admCount(stamps,function(s){return s.tag;});
+  var venues=TAGS.map(function(t){var S2=SCN[t.id];return {t:t,place:S2.place,room:S2.room,inn:sIn[S2.room]||0,done:sDone[S2.room]||0,stamp:stc[t.name]||0};}).sort(function(a,b){return (b.done+b.stamp/100)-(a.done+a.stamp/100)||b.inn-a.inn;});
+  var vRows=venues.map(function(v){return {label:v.place,n:v.done||v.stamp,icon:ICON[v.t.id]};});
+  var vTbl='<table class="atbl acmp"><tr><th>場館</th><th>進入</th><th>完成</th><th>完成率</th><th>新印章</th></tr>'+venues.map(function(v){return '<tr><td><img src="'+ICON[v.t.id]+'" alt="">'+esc(v.place)+'<small>'+esc(v.room)+'</small></td><td>'+v.inn+'</td><td>'+v.done+'</td><td>'+(v.inn?Math.round(v.done*100/v.inn)+"%":"—")+'</td><td>'+v.stamp+'</td></tr>';}).join("")+'</table>';
+  // 最後停留畫面、存圖
+  var lastRows=admRows(admCount(S,function(s){return s.last;})).slice(0,8);
   var sv={};(d.saves||[]).forEach(function(x){sv[x.how]=(sv[x.how]||0)+x.n;});
-  var saveRows=Object.keys(sv).map(function(k){return {label:k,n:sv[k]};}).sort(function(a,b){return b.n-a.n;});
-  h+='<div class="agrid"><div class="acard"><h3>興趣選擇<small>每張小卡可選 1–7 個，百分比以小卡數計</small></h3>'+hbars(tagRows,cards.length,"張小卡")+'</div>'+
-     '<div class="acard"><h3>每日完成小卡</h3>'+vbars(dayRows,"張")+'</div></div>';
+  h+='<div class="agrid"><div class="acard"><h3>體驗漏斗<small>以造訪次數計，百分比對照「造訪」</small></h3>'+funnel+'</div><div class="acard"><h3>每日造訪與完成小卡</h3>'+daily+'</div></div>';
+  h+='<div class="agrid"><div class="acard"><h3>熱門場館<small>依完成挑戰次數排序</small></h3>'+hbars(vRows,0,"次")+vTbl+'</div><div class="acard"><h3>造訪時段<small>一天中哪個時段最多人</small></h3>'+hourly+'<h3 style="margin-top:22px">停留時間<small>每次造訪</small></h3>'+hbars(dwRows,S.length,"次造訪")+'</div></div>';
+  h+='<div class="agrid"><div class="acard"><h3>進來的裝置<small>以造訪次數計</small></h3>'+hbars(tRows,S.length,"次")+'<h3 style="margin-top:18px">作業系統</h3>'+hbars(oRows,S.length,"次")+'<h3 style="margin-top:18px">瀏覽器</h3>'+hbars(bRows,S.length,"次")+'</div>'+
+     '<div class="acard"><h3>興趣選擇<small>每張小卡可選 1–7 個，百分比以小卡數計</small></h3>'+hbars(tagRows,cards.length,"張小卡")+'</div></div>';
   h+='<div class="agrid"><div class="acard"><h3>參與者年齡層<small>依角色設定的年齡</small></h3>'+hbars(ageRows,cards.length,"人")+'<h3 style="margin-top:18px">角色性別</h3>'+hbars([{label:"女",n:gd["女"]},{label:"男",n:gd["男"]}],cards.length,"人")+'</div>'+
-     '<div class="acard"><h3>存下小卡的方式</h3>'+hbars(saveRows,saves,"次")+'</div></div>';
-  // 願望
-  var wc={};wishes.forEach(function(w){if(w.kind!=="自由填寫")wc[w.text]=(wc[w.text]||0)+1;});
-  var wRows=Object.keys(wc).map(function(k){return {label:k,n:wc[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,10);
-  h+='<div class="agrid"><div class="acard"><h3>熱門願望<small>選項式願望</small></h3>'+hbars(wRows,wishes.length,"個願望")+'</div>'+
-     '<div class="acard"><h3>所有願望<small>共 '+wishes.length+' 則，最新在上</small></h3>'+(wishes.length?'<div class="ascroll"><table class="atbl"><tr><th>時間</th><th>類型</th><th>願望</th></tr>'+wishes.slice().reverse().map(function(w){return '<tr><td>'+esc(w.t)+'</td><td>'+esc(w.kind)+'</td><td>'+esc(w.text)+'</td></tr>';}).join("")+'</table></div>':'<div class="aempty">還沒有願望</div>')+'</div></div>';
-  // 造型圖庫
-  h+='<div class="acard"><h3>大家完成的造型<small>共 '+cards.length+' 張，點一下可放大與下載</small></h3><div class="agal" id="admGal"></div><div style="text-align:center;margin-top:12px"><button class="abtn" id="admMore" hidden>顯示更多</button></div></div>';
-  $("admBody").innerHTML=h;admGallery();
+     '<div class="acard"><h3>最後停留的畫面<small>來賓離開前看的最後一個畫面</small></h3>'+hbars(lastRows,S.length,"次")+'<h3 style="margin-top:18px">存下小卡的方式</h3>'+hbars(admRows(sv),saves,"次")+'</div></div>';
+  $("admPane").innerHTML=h;
 }
-function admGallery(){
-  var list=(ADM.cards||[]).slice().reverse(), part=list.slice(0,admShown);
-  $("admGal").innerHTML=part.map(function(c,i){var p=parseCode(String(c.code||""));if(!p)return "";
-    return '<button data-i="'+i+'" title="'+esc(c.t)+'">'+charSVG(p.look,p.tags,110)+'<b>'+esc(c.nick||(p.look.g==="m"?"小南先生":"小南小姐"))+'</b><small>No.'+esc(("000"+c.no).slice(-4))+'・'+esc(String(c.t||"").slice(5))+'</small></button>';}).join("")||'<div class="aempty">還沒有小卡</div>';
-  $("admMore").hidden=list.length<=admShown;$("admMore").onclick=function(){admShown+=48;admGallery();};
-  $("admGal").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)return;var c=list[+b.dataset.i],p=parseCode(String(c.code));
-    cardPNG(p.look,p.tags,("000"+c.no).slice(-4),c.nick||"",null,function(cv){var u=cv.toDataURL("image/png");
-      openModal('<img class="bigcard" alt="未來學員小卡" src="'+u+'"><p>'+esc(c.t)+'・興趣：'+esc(c.tags||"")+'</p><a class="btn3 adl" download="未來學員小卡_'+esc(c.no)+'.png" href="'+u+'">下載這張小卡</a>');});};
+
+/* ---------- 造型圖庫 ---------- */
+function admCardTile(c,i){var p=parseCode(String(c.code||""));if(!p)return "";
+  return '<button data-i="'+i+'" title="'+esc(c.t)+'">'+charSVG(p.look,p.tags,110)+'<b>'+esc(c.nick||(p.look.g==="m"?"小南先生":"小南小姐"))+'</b><small>No.'+esc(("000"+c.no).slice(-4))+'・'+esc(String(c.t||"").slice(5,16))+'</small></button>';}
+function admCardModal(c){var p=parseCode(String(c.code));if(!p)return;
+  cardPNG(p.look,p.tags,("000"+c.no).slice(-4),c.nick||"",admTagIds(c.stamps),function(cv){var u=cv.toDataURL("image/png");
+    openModal('<img class="bigcard" alt="未來學員小卡" src="'+u+'"><p>完成時間：'+esc(c.t)+'<br>興趣：'+esc(c.tags||"")+(c.stamps?'<br>護照印章：'+esc(c.stamps):'')+'</p><a class="btn3 adl" download="未來學員小卡_'+esc(c.no)+'.png" href="'+u+'">下載這張小卡</a>'+(c.dev?'<button class="btn2 adl" id="admToDev">查看這台裝置的瀏覽路徑</button>':''));
+    if($("admToDev"))$("admToDev").onclick=function(){$("modal").hidden=true;ADM.tab="dev";admDevice(c.dev);};});}
+function admGalleryTab(){
+  var list=admByT(ADM.data.cards),part=list.slice(0,ADM.shown);
+  $("admPane").innerHTML='<div class="acard"><h3>大家完成的造型<small>共 '+list.length+' 張，最新在前；點一下可放大、下載，或查看那台裝置的瀏覽路徑</small></h3><div class="agal" id="admGal">'+(part.map(admCardTile).join("")||'<div class="aempty">這段期間沒有小卡</div>')+'</div><div style="text-align:center;margin-top:12px"><button class="abtn" id="admMore"'+(list.length>ADM.shown?'':' hidden')+'>顯示更多</button></div></div>';
+  $("admMore").onclick=function(){ADM.shown+=48;admGalleryTab();};
+  $("admGal").onclick=function(e){var b=e.target.closest("button[data-i]");if(b)admCardModal(list[+b.dataset.i]);};
 }
+
+/* ---------- 願望 ---------- */
+function admWishTab(){
+  var W=ADM.data.wishes||[],wc={};W.forEach(function(w){var k=String(w.text||"").trim();if(k)wc[k]=(wc[k]||0)+1;});
+  var top=admRows(wc).slice(0,12),kinds=admRows(admCount(W,function(w){return w.kind;}));
+  $("admPane").innerHTML='<div class="agrid"><div class="acard"><h3>熱門願望<small>相同內容合併計算</small></h3>'+hbars(top,W.length,"個願望")+'</div><div class="acard"><h3>願望類型</h3>'+hbars(kinds,W.length,"個願望")+'</div></div>'+
+    '<div class="acard"><h3>所有願望<small id="admWn"></small></h3><input class="asearch" id="admWq" placeholder="搜尋願望內容…" value="'+esc(ADM.wq)+'"><div class="ascroll tall" id="admWl"></div></div>';
+  function draw(){var q=ADM.wq.trim(),L=admByT(W).filter(function(w){return !q||String(w.text).indexOf(q)>=0;});
+    $("admWn").textContent="共 "+L.length+" 則，最新在上";
+    $("admWl").innerHTML=L.length?'<table class="atbl"><tr><th>時間</th><th>類型</th><th>願望</th><th>裝置</th></tr>'+L.map(function(w){return '<tr><td>'+esc(w.t)+'</td><td>'+esc(w.kind)+'</td><td>'+esc(w.text)+'</td><td>'+(w.dev?'<button class="alink" data-dev="'+esc(w.dev)+'">'+esc(w.dev)+'</button>':'')+'</td></tr>';}).join("")+'</table>':'<div class="aempty">沒有符合的願望</div>';}
+  draw();$("admWq").oninput=function(){ADM.wq=this.value;draw();};
+  $("admWl").onclick=function(e){var b=e.target.closest("[data-dev]");if(b){ADM.tab="dev";admDevice(b.dataset.dev);}};
+}
+
+/* ---------- 裝置與行為 ---------- */
+function admDeviceList(){var d=ADM.data,m={};
+  (d.sessions||[]).forEach(function(s){var x=m[s.dev]||(m[s.dev]={dev:s.dev,type:s.type,os:s.os,br:s.br,scr:s.scr,n:0,dur:0,first:s.ts,last:s.ts,lastT:s.t,cards:0,stamps:0});
+    x.n++;x.dur+=s.dur||0;if(s.ts<x.first)x.first=s.ts;if(s.ts>=x.last){x.last=s.ts;x.lastT=s.t;x.type=s.type;x.os=s.os;x.br=s.br;x.scr=s.scr;}});
+  (d.cards||[]).forEach(function(c){if(m[c.dev])m[c.dev].cards++;});(d.stamps||[]).forEach(function(c){if(m[c.dev])m[c.dev].stamps++;});
+  return Object.keys(m).map(function(k){return m[k];});}
+function admDeviceTab(){
+  var L=admDeviceList();
+  $("admPane").innerHTML='<div class="acard"><h3>裝置列表<small>裝置代碼是瀏覽器隨機產生的匿名代碼；點一下查看這台裝置的瀏覽路徑與行為</small></h3>'+
+    '<div class="atool"><input class="asearch" id="admDq" placeholder="搜尋裝置代碼…" value="'+esc(ADM.dq)+'"><label>排序 <select id="admSort"><option value="last">最近造訪</option><option value="n">造訪次數</option><option value="dur">停留時間</option><option value="cards">小卡數</option></select></label></div><div class="ascroll tall" id="admDl"></div></div>';
+  $("admSort").value=ADM.sort;
+  function draw(){var q=ADM.dq.trim().toLowerCase(),R=L.filter(function(x){return !q||x.dev.toLowerCase().indexOf(q)>=0;}).sort(function(a,b){return b[ADM.sort]-a[ADM.sort];});
+    $("admDl").innerHTML=R.length?'<table class="atbl adev"><tr><th>裝置代碼</th><th>類型</th><th>系統・瀏覽器</th><th>造訪</th><th>總停留</th><th>小卡</th><th>印章</th><th>最近造訪</th></tr>'+
+      R.map(function(x){return '<tr data-dev="'+esc(x.dev)+'" tabindex="0"><td><b class="acode">'+esc(x.dev)+'</b></td><td>'+esc(x.type)+'</td><td>'+esc(x.os+"・"+x.br)+'<small>'+esc(x.scr)+'</small></td><td>'+x.n+'</td><td>'+admDur(x.dur)+'</td><td>'+x.cards+'</td><td>'+x.stamps+'</td><td>'+esc(String(x.lastT).slice(0,16))+'</td></tr>';}).join("")+'</table>':'<div class="aempty">'+(L.length?'沒有符合的裝置':'這段期間沒有瀏覽紀錄（2.0 版以前的資料沒有裝置資訊）')+'</div>';}
+  draw();
+  $("admDq").oninput=function(){ADM.dq=this.value;draw();};
+  $("admSort").onchange=function(){ADM.sort=this.value;draw();};
+  var go=function(e){var r=e.target.closest("tr[data-dev]");if(r)admDevice(r.dataset.dev);};
+  $("admDl").onclick=go;$("admDl").onkeydown=function(e){if(e.key==="Enter")go(e);};
+}
+var ADM_AC={"進入網站":"g","畫面":"b","開始體驗":"gr","生成小卡":"gr","直接逛城市":"b","進入場景":"p","完成挑戰":"o","離開場景":"g","獲得印章":"y","打開護照":"y","許願":"pk","存圖":"t","離開網頁":"g","回到網頁":"g"};
+function admDevice(dev){
+  ADM.tab="dev";admRender();ADM.dev=dev;
+  $("admPane").innerHTML='<div class="aempty aload">讀取這台裝置的紀錄…</div>';
+  admPost({op:"device",dev:dev,from:ADM.from,to:ADM.to}).then(function(r){
+    if(ADM.dev!==dev)return;
+    if(!r||!r.ok){if(r&&(r.error==="key"||r.error==="locked")){admFail(r);return;}$("admPane").innerHTML='<div class="aempty">讀取失敗，請稍後再試</div>';return;}
+    admDeviceView(r);
+  }).catch(function(){if(ADM.dev===dev)$("admPane").innerHTML='<div class="aempty">連不到 Google 試算表，請稍後再試</div>';});
+}
+function admDeviceView(r){
+  var S=r.sessions.slice().sort(function(a,b){return b.ts-a.ts;}),A=r.acts,by={};
+  A.forEach(function(a){(by[a.sid]=by[a.sid]||[]).push(a);});
+  S.forEach(function(s){var L=by[s.sid]||[];s.dur=L.reduce(function(m,a){return Math.max(m,a.s);},0);s.steps=L.sort(function(a,b){return a.ts-b.ts;});});
+  // 有行為但缺工作階段資料（例如跨日）的也列出來
+  Object.keys(by).forEach(function(sid){if(!S.some(function(s){return s.sid===sid;})){var L=by[sid].sort(function(a,b){return a.ts-b.ts;});S.push({sid:sid,t:L[0].t,ts:L[0].ts,type:"",os:"",br:"",scr:"",dur:L.reduce(function(m,a){return Math.max(m,a.s);},0),steps:L});}});
+  S.sort(function(a,b){return b.ts-a.ts;});
+  var last=S[0]||{},tot=S.reduce(function(m,s){return m+s.dur;},0),cards=r.cards||[];
+  var h='<div class="adevh"><button class="abtn" id="admBack">← 返回裝置列表</button><div><b class="acode big">'+esc(r.dev)+'</b><span>'+esc([last.type,last.os,last.br,last.scr].filter(Boolean).join("・"))+'</span></div></div>'+
+    '<div class="akpi sm"><div><small>造訪次數</small><b>'+S.length+'</b></div><div><small>總停留</small><b>'+admDur(tot)+'</b></div><div><small>完成小卡</small><b>'+cards.length+'</b></div><div><small>願望</small><b>'+(r.wishes||[]).length+'</b></div></div>';
+  if(cards.length)h+='<div class="acard"><h3>這台裝置完成的造型</h3><div class="agal" id="admDGal">'+admByT(cards).map(admCardTile).join("")+'</div></div>';
+  h+='<div class="acard"><h3>瀏覽路徑<small>每次造訪一組，最新在上；點標題可展開或收起</small></h3>'+(S.length?S.map(function(s,i){
+    return '<details class="asess"'+(i===0?' open':'')+'><summary><b>'+esc(String(s.t).slice(0,16))+'</b><span>停留 '+admDur(s.dur)+'・'+s.steps.length+' 步'+(s.type?'・'+esc(s.type):'')+'</span><em>'+esc(admPathLine(s.steps))+'</em></summary><ol class="atl">'+
+      s.steps.map(function(a){return '<li class="k-'+(ADM_AC[a.a]||"g")+'"><time>'+esc(String(a.t).slice(11,19))+'</time><span class="el">+'+admClock(a.s)+'</span><b>'+esc(a.a)+'</b><span class="dt">'+esc(a.d||"")+'</span></li>';}).join("")+'</ol></details>';}).join(""):'<div class="aempty">這段期間沒有瀏覽紀錄</div>')+'</div>';
+  $("admPane").innerHTML=h;
+  $("admBack").onclick=function(){ADM.dev=null;admRender();};
+  if($("admDGal")){var rev=admByT(cards);$("admDGal").onclick=function(e){var b=e.target.closest("button[data-i]");if(b)admCardModal(rev[+b.dataset.i]);};}
+}
+/* 一行摘要：首頁 → 打造角色 → 選興趣 → 我的小卡 → 未來城市 → 瑜珈室 ✓ … */
+function admPathLine(L){var out=[];L.forEach(function(a){var t=a.a==="畫面"?a.d:a.a==="進入場景"?a.d:a.a==="完成挑戰"?"✓":a.a==="許願"?"許願":"";
+  if(!t)return;if(t==="✓"&&out.length){out[out.length-1]+=" ✓";return;}if(out[out.length-1]!==t)out.push(t);});
+  var s=out.join(" → ");return s.length>90?s.slice(0,88)+"…":s;}
+
 document.addEventListener("mousemove",function(e){if(!document.body.classList.contains("adminmode"))return;var t=e.target.closest&&e.target.closest("[data-tip]"),tip=$("atip");
   if(!t){tip.hidden=true;return;}tip.textContent=t.dataset.tip;tip.hidden=false;tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY+16)+"px";});
 window.addEventListener("hashchange",function(){if(location.hash==="#admin"||document.body.classList.contains("adminmode"))location.reload();});

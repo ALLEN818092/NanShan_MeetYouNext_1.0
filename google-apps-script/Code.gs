@@ -1,17 +1,23 @@
 /**
- * 南山未來大學｜未來學員小卡 —— 雲端紀錄（Google Apps Script）
+ * 南山未來大學｜未來城市・未來護照 —— 雲端紀錄與後台（Google Apps Script）
  *
- * 用途：接收網頁送來的統計（造訪、開始體驗、場景體驗、完成小卡、願望、存圖），
- *       寫進這份 Google 試算表；並提供統計後台（網址加 #admin）讀取資料。
+ * 用途：接收網頁送來的統計（造訪、瀏覽步驟、開始體驗、場景體驗、完成小卡、願望、存圖），
+ *       寫進這份 Google 試算表；並提供後台系統（網址加 #admin，需要密碼）讀取資料。
  *
- * 設定步驟（詳見 README「集中記錄與統計後台」）：
+ * 設定步驟（詳見 README「集中記錄與後台系統」）：
  *   1. 建立一份新的 Google 試算表 → 擴充功能 → Apps Script，把本檔內容整份貼上並儲存。
  *   2. 上方函式選單選「setup」→ 執行 → 依指示授權。執行紀錄會顯示「後台密碼」。
+ *      想自訂密碼：專案設定 → 指令碼屬性 → 把 ADMIN_KEY 改成你要的密碼（至少 8 碼）。
  *   3. 部署 → 新增部署作業 → 類型選「網頁應用程式」：
  *        執行身分：我；誰可以存取：所有人 → 部署，複製「網頁應用程式網址」。
  *   4. 把網址貼到 index.html 的 LOG_URL。
  *
- * 不會記錄：姓名、電話、Email、IP 位址。暱稱與願望若像電話或 Email 會被丟棄。
+ * 密碼只存在本專案的「指令碼屬性」，不會出現在網頁或 GitHub 上。
+ * 密碼連續輸錯 10 次，後台會鎖定 15 分鐘。
+ *
+ * 不會記錄：姓名、電話、Email、IP 位址。裝置代碼是瀏覽器隨機產生的匿名代碼；
+ * 裝置資訊只記「手機／平板／電腦、作業系統、瀏覽器、螢幕尺寸」這類分類。
+ * 暱稱與願望若像電話或 Email 會被丟棄。
  */
 
 var TZ = 'Asia/Taipei';
@@ -21,8 +27,13 @@ var SHEETS = {
   card:  { name: '小卡', head: ['時間', '小卡編號', '暱稱', '年齡', '性別', '興趣', '造型代碼', '裝置代碼', '護照印章'] },
   stamp: { name: '場景體驗', head: ['時間', '場景', '裝置代碼'] },
   wish:  { name: '願望', head: ['時間', '類型', '願望', '裝置代碼'] },
-  save:  { name: '存圖', head: ['時間', '方式', '頁面', '裝置代碼'] }
+  save:  { name: '存圖', head: ['時間', '方式', '頁面', '裝置代碼'] },
+  sess:  { name: '工作階段', head: ['時間', '時間戳', '工作階段', '裝置代碼', '裝置類型', '作業系統', '瀏覽器', '螢幕', '進入頁面'] },
+  act:   { name: '行為紀錄', head: ['時間', '時間戳', '工作階段', '裝置代碼', '動作', '內容', '經過秒數'] }
 };
+var DIRECT = ['visit', 'start', 'card', 'stamp', 'wish', 'save'];
+var ACTS = ['進入網站', '畫面', '開始體驗', '生成小卡', '直接逛城市', '進入場景', '完成挑戰', '離開場景', '獲得印章', '打開護照', '許願', '存圖', '離開網頁', '回到網頁'];
+var TAGS = ['運動健身', '飲食營養', '健康管理', '心靈成長', '財務健康', '永續公益', '藝術生活'];
 var BAD = /@|\d[\d\s-]{6,}\d/;
 
 /** 第一次使用時執行一次：建立工作表並產生後台密碼 */
@@ -45,7 +56,7 @@ function setup() {
   Logger.log('後台密碼：' + key + '（請妥善保存，只給負責統計的同仁）');
 }
 
-/** 想換後台密碼時執行 */
+/** 想換一組隨機後台密碼時執行 */
 function resetAdminKey() {
   PropertiesService.getScriptProperties().deleteProperty('ADMIN_KEY');
   setup();
@@ -63,6 +74,7 @@ function sheet_(type) {
   var sh = ss.getSheetByName(cfg.name);
   if (!sh) {
     sh = ss.insertSheet(cfg.name);
+    sh.getRange('A:A').setNumberFormat('@');   // 時間存成文字，避免被自動轉格式
     sh.appendRow(cfg.head);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, cfg.head.length).setFontWeight('bold');
@@ -75,21 +87,31 @@ function clean_(v, n) {
   var s = String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
-
-function now_() { return Utilities.formatDate(new Date(), TZ, 'yyyy/MM/dd HH:mm:ss'); }
-
+function fmt_(ms) { return Utilities.formatDate(new Date(ms), TZ, 'yyyy/MM/dd HH:mm:ss'); }
+function now_() { return fmt_(Date.now()); }
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+function append_(type, rows) {
+  if (!rows.length) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = sheet_(type);
+    sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+  } finally { lock.releaseLock(); }
+}
 
-/** 網頁送來的紀錄 */
+/** 網頁送來的紀錄、後台的查詢都走這裡 */
 function doPost(e) {
   try {
     var raw = (e && e.postData && e.postData.contents) || '';
-    if (raw.length > 2000) return json_({ ok: false });
+    if (raw.length > 16000) return json_({ ok: false });
     var o = JSON.parse(raw);
+    if (o.type === 'admin') return json_(admin_(o));
+    if (o.type === 'acts') return json_(acts_(o));
     var type = o.type;
-    if (!Object.prototype.hasOwnProperty.call(SHEETS, type)) return json_({ ok: false });
+    if (DIRECT.indexOf(type) < 0) return json_({ ok: false });
     var t = now_(), dev = clean_(o.dev, 12), row;
 
     if (type === 'visit') row = [t, o.page === '手機小卡頁' ? '手機小卡頁' : '首頁', dev];
@@ -108,50 +130,165 @@ function doPost(e) {
       row = [t, kind, text, dev];
     }
     if (type === 'stamp') {
-      var tags = ['運動健身', '飲食營養', '健康管理', '心靈成長', '財務健康', '永續公益', '藝術生活'];
-      if (tags.indexOf(o.tag) < 0) return json_({ ok: false });
+      if (TAGS.indexOf(o.tag) < 0) return json_({ ok: false });
       row = [t, o.tag, dev];
     }
     if (type === 'save') row = [t, clean_(o.how, 12), o.page === '手機小卡頁' ? '手機小卡頁' : '首頁', dev];
 
-    var lock = LockService.getScriptLock();
-    lock.waitLock(10000);
-    try { sheet_(type).appendRow(row); } finally { lock.releaseLock(); }
+    append_(type, [row]);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false });
   }
 }
 
-function rows_(type) {
-  var sh = sheet_(type), n = sh.getLastRow();
-  if (n < 2) return [];
-  return sh.getRange(2, 1, n - 1, SHEETS[type].head.length).getDisplayValues();
+/** 瀏覽步驟（網頁每隔幾秒整批送來） */
+function acts_(o) {
+  var list = o.list;
+  if (!list || !list.length || list.length > 60) return { ok: false };
+  var dev = clean_(o.dev, 12), now = Date.now(), rows = [], sess = [];
+  list.forEach(function (x) {
+    if (!x || ACTS.indexOf(x.a) < 0 || !/^[a-z0-9]{6,12}$/.test(String(x.sid))) return;
+    var ago = Math.min(Math.max(Number(x.ago) || 0, 0), 15 * 60000), ts = now - ago;
+    var ms = Math.min(Math.max(Number(x.ms) || 0, 0), 86400000);
+    var d = clean_(x.d, 60);
+    if (x.a === '許願' && BAD.test(d)) d = '';
+    rows.push([fmt_(ts), ts, String(x.sid), dev, x.a, d, Math.round(ms / 1000)]);
+    if (x.a === '進入網站' && x.info) {
+      var i = x.info;
+      sess.push([fmt_(ts), ts, String(x.sid), dev,
+        ['手機', '平板', '電腦'].indexOf(i.type) >= 0 ? i.type : '其他',
+        clean_(i.os, 16), clean_(i.br, 16), clean_(i.scr, 12), i.src === '手機小卡頁' ? '手機小卡頁' : '首頁']);
+    }
+  });
+  append_('act', rows);
+  append_('sess', sess);
+  return { ok: true };
 }
 
-// 依「日期＋欄位」計數
+/* ======================= 後台 ======================= */
+
+function admin_(o) {
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get('admfail') || 0);
+  if (fails >= 10) return { ok: false, error: 'locked' };
+  var key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  if (!key || typeof o.key !== 'string' || o.key !== key) {
+    cache.put('admfail', String(fails + 1), 900);
+    return { ok: false, error: 'key' };
+  }
+  var R = range_(o);
+  if (o.op === 'device') return device_(String(o.dev || ''), R);
+  return summary_(R);
+}
+
+function pad_(n) { return ('0' + n).slice(-2); }
+// 把各種日期字串統一成 yyyy-MM-dd
+function dkey_(v) {
+  var m = String(v).match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
+  return m ? m[1] + '-' + pad_(m[2]) + '-' + pad_(m[3]) : '';
+}
+function range_(o) {
+  var re = /^\d{4}-\d{2}-\d{2}$/, f = re.test(o.from) ? o.from : '', t = re.test(o.to) ? o.to : '';
+  return {
+    f: f, t: t,
+    fts: f ? Utilities.parseDate(f + ' 00:00:00', TZ, 'yyyy-MM-dd HH:mm:ss').getTime() : 0,
+    tts: t ? Utilities.parseDate(t + ' 00:00:00', TZ, 'yyyy-MM-dd HH:mm:ss').getTime() + 86400000 : 8.64e15
+  };
+}
+function inRange_(v, R) { var k = dkey_(v); return (!R.f || k >= R.f) && (!R.t || k <= R.t); }
+
+// 一般工作表：整張讀出來再依日期篩選
+function rows_(type, R) {
+  var sh = sheet_(type), n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, SHEETS[type].head.length).getDisplayValues().filter(function (r) { return inRange_(r[0], R); });
+}
+// 有時間戳的工作表（照時間附加）：用二分搜尋找起點，只讀需要的範圍
+function tsRows_(type, R) {
+  var sh = sheet_(type), n = sh.getLastRow(), w = SHEETS[type].head.length;
+  if (n < 2) return [];
+  var lo = 2, hi = n + 1;
+  if (R.fts) {
+    while (lo < hi) {
+      var mid = (lo + hi) >> 1;
+      if ((Number(sh.getRange(mid, 2).getValue()) || 0) < R.fts - 600000) lo = mid + 1; else hi = mid;
+    }
+  }
+  if (lo > n) return [];
+  return sh.getRange(lo, 1, n - lo + 1, w).getValues().filter(function (r) {
+    var ts = Number(r[1]) || 0;
+    return ts >= R.fts && ts < R.tts;
+  });
+}
 function countBy_(rows, col) {
   var m = {};
   rows.forEach(function (r) {
-    var k = String(r[0]).slice(0, 10) + '|' + (col == null ? '' : r[col]);
+    var k = dkey_(r[0]) + '|' + (col == null ? '' : r[col]);
     m[k] = (m[k] || 0) + 1;
   });
   return Object.keys(m).map(function (k) { var p = k.split('|'); return { d: p[0], v: p[1], n: m[k] }; });
 }
+function cardOf_(r) {
+  return { t: r[0], no: r[1], nick: r[2], age: r[3], g: r[4], tags: r[5], code: String(r[6]).replace(/^'/, ''), dev: r[7] || '', stamps: r[8] || '' };
+}
+function sessOf_(r) {
+  return { t: String(r[0]), ts: Number(r[1]), sid: String(r[2]), dev: String(r[3]), type: r[4], os: r[5], br: r[6], scr: String(r[7]), src: r[8] };
+}
 
-/** 統計後台讀取資料（需要後台密碼） */
-function doGet(e) {
-  var key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  if (!key || !e || !e.parameter || e.parameter.key !== key) return json_({ ok: false, error: 'key' });
-  return json_({
+/** 總覽：統計、圖表、裝置列表需要的資料 */
+function summary_(R) {
+  var sess = tsRows_('sess', R).map(sessOf_), acts = tsRows_('act', R);
+  var by = {};
+  sess.forEach(function (s) { s.dur = 0; s.n = 0; s.f = ''; s.sp = 0; s.last = ''; s.sc = ''; by[s.sid] = s; });
+  var sceneIn = {}, sceneDone = {}, sceneQuit = {}, views = {};
+  acts.forEach(function (r) {
+    var sid = String(r[2]), a = r[4], d = String(r[5]), s = by[sid];
+    if (a === '進入場景') sceneIn[d] = (sceneIn[d] || 0) + 1;
+    if (a === '完成挑戰') sceneDone[d] = (sceneDone[d] || 0) + 1;
+    if (a === '離開場景') sceneQuit[d.replace(/（.*$/, '')] = (sceneQuit[d.replace(/（.*$/, '')] || 0) + 1;
+    if (a === '畫面') views[d] = (views[d] || 0) + 1;
+    if (!s) return;
+    s.n++;
+    s.dur = Math.max(s.dur, Number(r[6]) || 0);
+    if (a === '畫面') { s.last = d; if (d === '未來城市' && s.f.indexOf('Y') < 0) s.f += 'Y'; }
+    if (a === '進入場景') s.last = d;
+    if (a === '開始體驗' && s.f.indexOf('S') < 0) s.f += 'S';
+    if (a === '生成小卡' && s.f.indexOf('C') < 0) s.f += 'C';
+    if (a === '直接逛城市' && s.f.indexOf('Y') < 0) s.f += 'Y';
+    if (a === '許願' && s.f.indexOf('W') < 0) s.f += 'W';
+    if (a === '獲得印章') s.sp++;
+  });
+  return {
     ok: true,
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy/MM/dd HH:mm'),
     sheet: spreadsheet_().getUrl(),
-    visits: countBy_(rows_('visit'), 1).map(function (x) { return { d: x.d, page: x.v, n: x.n }; }),
-    starts: countBy_(rows_('start')).map(function (x) { return { d: x.d, n: x.n }; }),
-    saves: countBy_(rows_('save'), 1).map(function (x) { return { d: x.d, how: x.v, n: x.n }; }),
-    cards: rows_('card').map(function (r) { return { t: r[0], no: r[1], nick: r[2], age: r[3], g: r[4], tags: r[5], code: String(r[6]).replace(/^'/, ''), stamps: r[8] || '' }; }),
-    stamps: countBy_(rows_('stamp'), 1).map(function (x) { return { d: x.d, tag: x.v, n: x.n }; }),
-    wishes: rows_('wish').map(function (r) { return { t: r[0], kind: r[1], text: r[2] }; })
-  });
+    from: R.f, to: R.t,
+    visits: countBy_(rows_('visit', R), 1).map(function (x) { return { d: x.d, page: x.v, n: x.n }; }),
+    starts: countBy_(rows_('start', R)).map(function (x) { return { d: x.d, n: x.n }; }),
+    saves: countBy_(rows_('save', R), 1).map(function (x) { return { d: x.d, how: x.v, n: x.n }; }),
+    cards: rows_('card', R).map(cardOf_),
+    stamps: rows_('stamp', R).map(function (r) { return { t: r[0], tag: r[1], dev: r[2] }; }),
+    wishes: rows_('wish', R).map(function (r) { return { t: r[0], kind: r[1], text: r[2], dev: r[3] }; }),
+    sessions: sess,
+    sceneIn: sceneIn, sceneDone: sceneDone, sceneQuit: sceneQuit, views: views
+  };
+}
+
+/** 單一裝置：所有工作階段與每一步的瀏覽紀錄 */
+function device_(dev, R) {
+  if (!/^[A-Za-z0-9]{1,12}$/.test(dev)) return { ok: false, error: 'dev' };
+  var sess = tsRows_('sess', R).filter(function (r) { return String(r[3]) === dev; }).map(sessOf_);
+  var acts = tsRows_('act', R).filter(function (r) { return String(r[3]) === dev; }).slice(-3000)
+    .map(function (r) { return { t: String(r[0]), ts: Number(r[1]), sid: String(r[2]), a: r[4], d: String(r[5]), s: Number(r[6]) || 0 }; });
+  return {
+    ok: true, dev: dev, sessions: sess, acts: acts,
+    cards: rows_('card', R).filter(function (r) { return String(r[7]) === dev; }).map(cardOf_),
+    wishes: rows_('wish', R).filter(function (r) { return String(r[3]) === dev; }).map(function (r) { return { t: r[0], kind: r[1], text: r[2] }; })
+  };
+}
+
+/** 舊版網址查詢已停用（密碼不再放在網址上） */
+function doGet() {
+  return json_({ ok: false, error: 'post' });
 }
