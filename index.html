@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>未來學員小卡｜南山未來大學實習專案</title>
+<title>未來城市・未來護照｜南山未來大學實習專案</title>
 <style>
 :root{
   /* 南山未來大學 Logo 色：藍 → 綠 → 黃 → 橘 */
@@ -385,6 +385,332 @@ body.adminmode{user-select:text;background:#F3F6F9}
 .atip{position:fixed;z-index:99;background:#1E2A36;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap}
 .atip[hidden]{display:none}
 .adl{display:inline-block;margin:10px 6px 0;text-decoration:none}
+
+/* ===== 未來城市（開放地圖）＋七大興趣場景＋未來護照 ===== */
+body.citymode{overflow:hidden}
+#sCity.on{position:fixed;inset:0;z-index:40;background:#BFE0A4;display:block;animation:none}
+.cview{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#BFE0A4;user-select:none;-webkit-user-select:none}
+.cview.grabbing,.cview.grabbing *{cursor:grabbing!important}
+.cview img{-webkit-user-drag:none;user-select:none}
+.zoomctl{position:absolute;z-index:6;right:14px;bottom:84px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.2);background:#fff}
+.zoomctl button{width:48px;height:46px;font-size:26px;font-weight:800;color:#0B3F6E;background:#fff;border:0;font-family:inherit;cursor:pointer;line-height:1}
+.zoomctl button+button{border-top:1px solid #E3EAF0}.zoomctl button.fit{font-size:13px;height:40px}
+.zoomctl button:hover:not(:disabled){background:#EAF6FD}.zoomctl button:disabled{color:#C3CCD4;cursor:default}
+@media (max-width:900px){.zoomctl{bottom:96px;right:10px}.zoomctl button{width:42px;height:40px;font-size:22px}}
+.recenter{position:absolute;z-index:6;left:14px;bottom:200px;font-size:15px;padding:8px 14px}.recenter[hidden]{display:none}
+@media (max-width:900px){.recenter{bottom:140px;font-size:13px;padding:6px 12px}}
+.cworld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cground{position:absolute;left:0;top:0;z-index:0}
+.ent{position:absolute;left:0;top:0;pointer-events:none}
+.bld{position:absolute;pointer-events:auto;cursor:pointer}
+.bld svg{display:block;width:100%;height:100%;overflow:visible}
+.bld .bmark{position:absolute;left:50%;top:-58px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;animation:mk 1.6s ease-in-out infinite}
+.bld .bmark b{background:#FFCE00;color:#4A3500;font-size:17px;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 #C99A00}
+.bld .bmark i{width:0;height:0;border:11px solid transparent;border-top:14px solid #FFCE00;border-bottom:0}
+.bld .bmark[hidden],.bld .bdone[hidden]{display:none}
+.bld .bdone{position:absolute;right:18px;top:40px;width:66px;height:66px;transform:rotate(-12deg);pointer-events:none}
+.bld:hover svg{filter:brightness(1.04)}
+@keyframes mk{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+.dring{position:absolute;width:96px;height:40px;margin:-20px 0 0 -48px;border-radius:50%;border:4px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(255,206,0,.55),inset 0 0 14px rgba(255,206,0,.7);animation:ring 1.4s ease-in-out infinite;pointer-events:none}
+.dring.rec{border-color:#FFCE00;box-shadow:0 0 0 5px rgba(255,206,0,.45),inset 0 0 18px rgba(255,206,0,.9)}
+.dring.done{border-color:#7BC86C;box-shadow:0 0 0 4px rgba(90,167,85,.35)}
+@keyframes ring{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.12);opacity:.7}}
+.me,.ped{width:80px;height:120px}
+.me img,.ped img{position:absolute;left:0;bottom:0;width:80px;height:120px;transform-origin:50% 100%}
+.walk img{animation:step .42s ease-in-out infinite}
+.flip img{transform:scaleX(-1)}
+.flip.walk img{animation:stepf .42s ease-in-out infinite}
+@keyframes step{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-3deg)}75%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes stepf{0%,100%{transform:scaleX(-1) translateY(0) rotate(0)}25%{transform:scaleX(-1) translateY(-5px) rotate(-3deg)}75%{transform:scaleX(-1) translateY(-5px) rotate(3deg)}}
+.me .pin{position:absolute;left:50%;top:-38px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.me .pin b{background:#0169B9;color:#fff;font-size:15px;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.me .pin i{width:0;height:0;border:7px solid transparent;border-top:9px solid #0169B9;border-bottom:0}
+.ped{pointer-events:auto;cursor:pointer}
+.ped .say{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);background:#fff;border:2px solid #0B3F6E;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:700;color:#0B3F6E;width:max-content;max-width:220px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:fade .25s ease}
+.tapfx{position:absolute;width:40px;height:18px;margin:-9px 0 0 -20px;border:3px solid #fff;border-radius:50%;animation:tapfx .6s ease-out forwards;pointer-events:none;z-index:9999}
+@keyframes tapfx{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.8)}}
+.car{position:absolute;width:150px;height:70px}
+.steam circle{animation:steam 3s ease-in infinite;opacity:0}
+.steam circle:nth-child(2){animation-delay:1s}.steam circle:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.8}100%{opacity:0;transform:translateY(-46px) scale(1.4)}}
+.fnt-w{animation:fw 1.2s ease-in-out infinite}
+@keyframes fw{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* HUD */
+.hud{position:absolute;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud-tl{left:14px;top:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:min(380px,calc(100vw - 28px))}
+.hud-tr{right:14px;top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hbtn{background:rgba(11,63,110,.88);color:#fff;font-weight:700;font-size:16px;padding:10px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.18);backdrop-filter:blur(4px)}
+.hbtn.light{background:rgba(255,255,255,.94);color:#0B3F6E}
+.hbtn.gold{background:#FFCE00;color:#3F2E00;box-shadow:0 4px 0 #C99A00}
+.hbtn.gold:disabled{background:#E5E8EA;color:#8A97A3;box-shadow:0 4px 0 #C9CFD4;cursor:not-allowed}
+.hbtn svg{width:22px;height:22px;flex:none}
+.hbtn .cnt{background:#FFCE00;color:#3F2E00;border-radius:999px;padding:0 9px;font-size:15px}
+.mission{background:rgba(11,25,40,.78);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.2);backdrop-filter:blur(4px)}
+.mission h4{font-size:13px;letter-spacing:2px;color:#FFCE00;margin-bottom:4px}
+.mission p{font-size:16px;font-weight:700;line-height:1.45}
+.mission h4{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;margin-bottom:6px}
+.mission h4 em{font-style:normal;font-size:12px;letter-spacing:.5px;color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:1px 8px}
+.mission h4 i{margin-left:auto;width:9px;height:9px;border-right:2px solid #FFCE00;border-bottom:2px solid #FFCE00;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
+.mission.min{padding:8px 14px}.mission.min h4{margin-bottom:0}.mission.min h4 i{transform:rotate(45deg) translate(-2px,-2px)}
+.mission.min .mbody{display:none}
+.mission ul{list-style:none;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.mission li{font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;gap:5px;cursor:pointer}
+.mission li.ok{background:#5AA755}
+.mission li img{width:18px;height:18px}
+.mini{position:absolute;left:14px;bottom:14px;width:230px;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.25);background:#9FCB86;z-index:5;cursor:crosshair}
+.mini svg{display:block;width:100%;height:auto}
+.mini .lab{position:absolute;left:8px;top:6px;font-size:11px;font-weight:800;color:#fff;letter-spacing:1px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.dprompt{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .25s ease}
+.dprompt[hidden]{display:none}
+.dprompt span{font-size:17px;font-weight:700;color:#0B3F6E;white-space:nowrap}
+.dprompt kbd{font-family:inherit;background:#0B3F6E;color:#fff;border-radius:6px;padding:1px 7px;font-size:13px;margin-left:4px}
+.dprompt button{background:#0169B9;color:#fff;font-size:18px;font-weight:800;padding:12px 24px;border-radius:999px}
+.ctip{position:absolute;right:14px;bottom:14px;z-index:5;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 12px;font-size:13px;color:#33414E;line-height:1.6;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ctip b{color:#0B3F6E}
+.cityintro{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cityintro div{background:rgba(11,25,40,.82);color:#fff;border-radius:20px;padding:22px 40px;text-align:center;animation:introIn 2.6s ease forwards}
+.cityintro small{display:block;font-size:14px;letter-spacing:6px;color:#FFCE00}
+.cityintro b{display:block;font-size:40px;letter-spacing:4px;margin-top:4px}
+.cityintro span{display:block;font-size:16px;opacity:.85;margin-top:4px}
+@keyframes introIn{0%{opacity:0;transform:scale(.9)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+.fader{position:fixed;inset:0;background:#0B1520;z-index:95;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.fader.on{opacity:1;pointer-events:auto}
+.passed{position:fixed;left:0;right:0;top:34%;z-index:96;text-align:center;pointer-events:none;animation:passed 2.4s ease forwards}
+.passed b{display:inline-block;font-size:clamp(34px,6vw,64px);font-weight:900;letter-spacing:6px;color:#FFCE00;text-shadow:0 4px 0 #7A5A00,0 8px 24px rgba(0,0,0,.5);-webkit-text-stroke:1.5px #5A4200}
+.passed span{display:block;margin-top:6px;font-size:clamp(18px,2.6vw,26px);font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.passed:before{content:"";position:absolute;left:0;right:0;top:-24px;bottom:-20px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 20%,rgba(0,0,0,.55) 80%,transparent);z-index:-1}
+@keyframes passed{0%{opacity:0;transform:scale(1.4)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+
+/* ===== 場景（建築物內部） ===== */
+.scene{position:fixed;inset:0;z-index:70;overflow:auto;background:#EAF6FD}
+.scene[hidden]{display:none}
+.sc-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sc-bg svg{width:100%;height:100%;display:block}
+.sc-wrap{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;max-width:1180px;margin:0 auto;padding:14px 18px 22px}
+.sc-top{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 12px 10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.sc-top img{width:44px;height:44px}
+.sc-top div{flex:1;min-width:0}
+.sc-top b{display:block;font-size:22px;color:#0B3F6E}
+.sc-top span{font-size:14px;color:#5E6670}
+.sc-top .hbtn{font-size:15px;padding:9px 16px}
+.sc-steps{display:flex;gap:6px}
+.sc-steps i{width:12px;height:12px;border-radius:50%;background:#D5DEE6}
+.sc-steps i.on{background:#5AA755}
+.sc-main{flex:1;display:grid;grid-template-columns:240px 1fr;gap:18px;margin-top:16px;align-items:start}
+.sc-coach{position:sticky;top:10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sc-coach .say{background:#fff;border:2.5px solid #0169B9;border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:18px;font-weight:700;color:#0B3F6E;line-height:1.55;box-shadow:0 6px 16px rgba(11,63,110,.12);width:100%;min-height:90px}
+.sc-coach .say.pop{animation:sayPop .35s ease}
+@keyframes sayPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}
+.sc-coach .duo{display:flex;align-items:flex-end;gap:4px}
+.sc-coach .duo img{width:110px;height:auto;filter:drop-shadow(0 6px 10px rgba(11,63,110,.15))}
+.sc-coach .duo img.you{width:82px}
+.sc-stage{background:rgba(255,255,255,.94);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(11,63,110,.12);min-height:440px;position:relative;overflow:hidden}
+.sc-stage h3{font-size:24px;color:#0B3F6E;margin-bottom:6px}
+.sc-stage .lead{font-size:16px;color:#5E6670;margin-bottom:16px;line-height:1.6}
+.gbtn{background:#0169B9;color:#fff;font-size:22px;font-weight:800;padding:16px 40px;border-radius:999px;box-shadow:0 6px 0 #014E8A;touch-action:manipulation}
+.gbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #014E8A}
+.gbtn:disabled{background:#C9CFCB;box-shadow:0 6px 0 #AEB5B0}
+.gbtn.green{background:#5AA755;box-shadow:0 6px 0 #3E7E3A}
+.shake{animation:shk .4s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.sc-done{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:fade .35s ease;z-index:5}
+.sc-done .big{font-size:40px;font-weight:900;color:#5AA755;letter-spacing:3px}
+.sc-done p{font-size:18px;color:#33414E;margin:10px 0 6px;line-height:1.6;max-width:520px}
+.sc-done .crs{font-size:15px;color:#5E6670;background:#F2F7FB;border-radius:12px;padding:10px 16px;margin:8px 0 20px}
+.sc-done .crs b{color:#0169B9}
+.sc-done .gbtn{display:inline-flex;align-items:center;gap:10px}
+.sc-done .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sc-done .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:conf 2.2s ease-in forwards}
+@keyframes conf{to{transform:translateY(560px) rotate(540deg);opacity:.2}}
+/* a 瑜珈 */
+.yoga{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.mirror{background:linear-gradient(160deg,#F4FBFF,#DDEFFC);border:8px solid #E3D2B5;border-radius:18px;height:260px;display:flex;align-items:center;justify-content:center;position:relative}
+.mirror svg{height:210px;width:auto}
+.mirror .pname{position:absolute;left:12px;top:10px;background:#0169B9;color:#fff;font-weight:800;font-size:16px;border-radius:999px;padding:3px 12px}
+.mat{position:relative;height:260px;display:flex;align-items:flex-end;justify-content:center}
+.mat:after{content:"";position:absolute;left:12%;right:12%;bottom:6px;height:22px;border-radius:12px;background:#9BD424;opacity:.75;z-index:0}
+.mat img{position:relative;z-index:1;height:240px;transform-origin:50% 100%;transition:transform .3s}
+.mat img.hold{animation:hold 1s ease}
+.mat img.wob{animation:wob .6s ease}
+@keyframes hold{0%{transform:none}40%{transform:scaleY(1.06) translateY(-6px)}100%{transform:none}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(6deg)}}
+.meter{position:relative;height:46px;border-radius:999px;background:linear-gradient(90deg,#F7C9C9,#FFF0C2 30%,#FFF0C2 70%,#F7C9C9);margin:22px 0 18px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #D5DEE6}
+.meter .zone{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);background:#8FD17F;border-left:3px solid #5AA755;border-right:3px solid #5AA755}
+.meter .needle{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:#0B3F6E;border-radius:4px;box-shadow:0 0 0 3px #fff}
+.yoga-ctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.yoga-ctl small{color:#5E6670;font-size:14px}
+/* b 餐盤 */
+.kitchen{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center}
+.plate{position:relative;width:310px;height:310px;border-radius:50%;background:#fff;box-shadow:0 0 0 14px #F1F4F6,0 12px 26px rgba(0,0,0,.15);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;margin:16px auto}
+.plate .q{position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;padding:20px;border:2px solid #fff;transition:background .2s}
+.plate .q b{position:absolute;font-size:15px;font-weight:800;color:rgba(0,0,0,.55)}
+.plate .q:nth-child(1) b{right:30px;bottom:24px}.plate .q:nth-child(2) b{left:30px;bottom:24px}.plate .q:nth-child(3) b{right:30px;top:24px}.plate .q:nth-child(4) b{left:30px;top:24px}
+.plate .q em{font-style:normal;font-size:34px;line-height:1;animation:bpop .4s ease}
+.plate .q.hov{filter:brightness(.93)}
+.plate .q.full:after{content:"✓";position:absolute;width:26px;height:26px;border-radius:50%;background:#5AA755;color:#fff;font-weight:900;font-size:16px;line-height:26px;text-align:center}
+.plate .q:nth-child(1).full:after{left:44px;top:44px}.plate .q:nth-child(2).full:after{right:44px;top:44px}.plate .q:nth-child(3).full:after{left:44px;bottom:44px}.plate .q:nth-child(4).full:after{right:44px;bottom:44px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.food{background:#FFF8EC;border:2.5px solid #F0E0C4;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;touch-action:none;transition:transform .15s}
+.food i{font-style:normal;font-size:40px;line-height:1.1;pointer-events:none}
+.food span{font-size:14px;font-weight:700;color:#5A4630;pointer-events:none}
+.food.sel{border-color:#0169B9;background:#EAF4FE;transform:scale(1.06)}
+.food.used{opacity:.25;pointer-events:none}
+.fghost{position:fixed;z-index:200;font-size:54px;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+/* c 翻牌 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px;margin:10px auto 0;perspective:900px}
+.fc{position:relative;aspect-ratio:3/4;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+.fc.open,.fc.ok{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fc .back{background:linear-gradient(145deg,#CC546A,#E58FA0);box-shadow:0 6px 14px rgba(204,84,106,.3)}
+.fc .back:after{content:"?";font-size:48px;font-weight:900;color:rgba(255,255,255,.85)}
+.fc .front{background:#fff;border:3px solid #F3C6CF;transform:rotateY(180deg)}
+.fc .front i{font-style:normal;font-size:52px;line-height:1.1}
+.fc .front span{font-size:16px;font-weight:800;color:#8E2F45;margin-top:4px}
+.fc.ok .front{border-color:#5AA755;background:#EEF7E8}
+.cstat{display:flex;justify-content:space-between;font-size:16px;color:#5E6670;max-width:640px;margin:0 auto}
+/* d 呼吸 */
+.breath{position:relative;height:360px;display:flex;align-items:center;justify-content:center}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#FFF6CC,#FFE07A 55%,#E7B400);box-shadow:0 0 60px rgba(231,180,0,.45);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#6B4E00;text-align:center;line-height:1.3}
+.orb-ring{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;border:3px dashed #E7B400;opacity:.6}
+.bctl{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bdots{display:flex;gap:10px}.bdots i{width:16px;height:16px;border-radius:50%;background:#EADFB8}.bdots i.on{background:#E7B400}
+.worry{position:absolute;padding:14px 20px;border-radius:999px;background:rgba(255,255,255,.75);border:2px solid #C9B8E8;color:#5B4A85;font-size:20px;font-weight:800;cursor:pointer;animation:float 6s ease-in-out infinite;box-shadow:0 6px 16px rgba(91,74,133,.15);touch-action:manipulation}
+.worry.pop{animation:wpop .7s ease forwards;background:#FFF6CC;border-color:#E7B400;color:#6B4E00;pointer-events:none}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-18px}}
+@keyframes wpop{0%{transform:scale(1)}30%{transform:scale(1.25)}100%{transform:scale(.9) translateY(-60px);opacity:0}}
+/* e 接錢 */
+.cfield{position:relative;height:380px;border-radius:16px;background:linear-gradient(180deg,#FFF8E8,#F4E6C8);overflow:hidden;touch-action:none;cursor:none;user-select:none}
+.cfield .hudl{position:absolute;left:12px;top:10px;font-size:18px;font-weight:800;color:#6B4A1A;z-index:3}
+.cfield .tbar{position:absolute;left:0;right:0;top:0;height:6px;background:rgba(0,0,0,.08);z-index:3}.cfield .tbar i{display:block;height:100%;background:#A4804C}
+.cfield .catcher{position:absolute;bottom:0;width:86px;height:120px;z-index:2}
+.cfield .catcher img{width:86px;height:120px}
+.cfield .catcher:before{content:"";position:absolute;left:0;right:0;top:-8px;height:22px;border-radius:0 0 30px 30px;background:#A4804C;opacity:.9;z-index:3}
+.fall{position:absolute;width:58px;height:58px;margin-left:-29px;display:flex;align-items:center;justify-content:center;z-index:1}
+.fall.fcoin{border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF2A8,#FFCE00 55%,#D9A300);border:3px solid #C98F00;font-weight:900;font-size:22px;color:#7A5200}
+.fall.pig{font-size:46px}
+.fall.scam{width:auto;padding:8px 12px;margin-left:-50px;border-radius:12px;background:#E5483B;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 4px 0 #A92E24}
+.fxt{position:absolute;font-size:22px;font-weight:900;z-index:4;animation:fxt .8s ease forwards;pointer-events:none}
+@keyframes fxt{to{transform:translateY(-50px);opacity:0}}
+.cfield.hurt{animation:hurt .35s}
+@keyframes hurt{50%{background:#F9C9C3}}
+/* f 分類 */
+.sort{display:flex;flex-direction:column;align-items:center;gap:20px}
+.belt{width:100%;max-width:560px;height:170px;border-radius:18px;background:repeating-linear-gradient(90deg,#9AA7B2 0 30px,#8996A1 30px 60px);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 -10px 0 rgba(0,0,0,.1)}
+.trash{background:#fff;border-radius:18px;padding:10px 26px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.18);animation:slide .45s ease;cursor:grab;touch-action:none}
+.trash i{font-style:normal;font-size:64px;line-height:1.1;display:block}
+.trash span{font-size:18px;font-weight:800;color:#33414E}
+.trash.fly{transition:transform .45s ease,opacity .45s;opacity:0}
+@keyframes slide{from{transform:translateX(-200px);opacity:0}to{transform:none;opacity:1}}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:640px}
+.bin{border-radius:18px 18px 22px 22px;padding:16px 8px 14px;color:#fff;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.bin svg{width:54px;height:54px}
+.bin small{font-size:13px;font-weight:500;opacity:.9}
+.bin.hov{transform:scale(1.05)}
+.bin.b0{background:#2F7FC1}.bin.b1{background:#5AA755}.bin.b2{background:#6E7B87}
+.sprog{font-size:16px;color:#5E6670}
+/* g 畫室 */
+.studio{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.easel{background:#B98A5A;padding:14px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.18);position:relative}
+.easel canvas{display:block;width:100%;aspect-ratio:3/2;background:#FFFDF7;border-radius:4px;touch-action:none;cursor:crosshair}
+.easel .ph{position:absolute;left:14px;right:14px;top:14px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;color:#C9BBA3;font-size:20px;font-weight:700;pointer-events:none;text-align:center;line-height:1.6}
+.tools{display:flex;flex-direction:column;gap:10px;width:120px}
+.pal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pal button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #D5DEE6}
+.pal button.on{box-shadow:0 0 0 4px #0B3F6E}
+.tools .tb{background:#fff;border:2px solid #D5DEE6;border-radius:12px;padding:8px 6px;font-size:15px;font-weight:700;color:#33414E}
+.tools .tb.on{border-color:#0B3F6E;background:#EAF4FE}
+.artframe{border:12px solid #C79A5B;box-shadow:inset 0 0 0 4px #E9C98F,0 8px 20px rgba(0,0,0,.18);width:260px;background:#fff}
+.artframe img{display:block;width:100%}
+@media (max-width:900px){
+  .sc-main{grid-template-columns:1fr}
+  .sc-coach{position:static;flex-direction:row;align-items:flex-end}
+  .sc-coach .duo img{width:76px}.sc-coach .duo img.you{width:56px}
+  .sc-coach .say{font-size:16px;min-height:0}
+  .yoga,.kitchen,.studio{grid-template-columns:1fr}
+  .tools{width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .pal{grid-template-columns:repeat(8,1fr)}
+  .mini{width:150px}
+  .ctip{display:none}
+  .mission p{font-size:14px}
+}
+@media (max-width:600px){
+  .hud-tr .hbtn .t{display:none}
+  .hud-tl{top:60px;gap:6px}.hud-tl .hbtn{padding:6px 12px;font-size:13px}.mission{padding:8px 12px}.mission p{font-size:13px}.mission h4{font-size:11px}
+  .hud-tr{left:10px;right:10px;justify-content:space-between}.hbtn{font-size:14px;padding:9px 12px}
+  .sc-top b{font-size:18px}
+  .sc-stage{padding:14px;min-height:0}
+  .cards{gap:8px}.fc .front i{font-size:36px}.fc .front span{font-size:13px}
+  .plate{width:260px;height:260px}
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .mirror,.mat{height:200px}.mirror svg{height:160px}.mat img{height:180px}
+  .breath{height:300px}
+  .dprompt{bottom:180px}
+  .dprompt span{font-size:15px}
+}
+
+/* ===== 未來護照 ===== */
+.pp{position:fixed;inset:0;z-index:90;background:rgba(8,20,32,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.pp[hidden]{display:none}
+.pp-book{display:grid;grid-template-columns:1fr 1fr;width:min(960px,100%);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:bookIn .5s cubic-bezier(.2,1.2,.4,1);position:relative}
+.pp-book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;margin-left:-15px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12),transparent);z-index:2;pointer-events:none}
+@keyframes bookIn{from{transform:scale(.85) rotateX(20deg);opacity:0}to{transform:none;opacity:1}}
+.pp-page{background:#FBF6EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0 60 Q30 40 60 60 T120 60 M0 20 Q30 0 60 20 T120 20 M0 100 Q30 80 60 100 T120 100' fill='none' stroke='%23EADFC6' stroke-width='1'/%3E%3C/svg%3E");padding:24px 26px;position:relative;min-height:470px}
+.pp-left{border-radius:14px 0 0 14px;border-right:1px solid #E6DAC0}
+.pp-right{border-radius:0 14px 14px 0}
+.pp-h{display:flex;align-items:center;gap:10px;color:#0B3F6E;font-size:22px;font-weight:900;letter-spacing:2px;border-bottom:3px solid #0B3F6E;padding-bottom:8px;margin-bottom:16px}
+.pp-h small{font-size:12px;letter-spacing:3px;font-weight:700;color:#5E6670;margin-left:auto}
+.pp-id{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.pp-photo{background:linear-gradient(180deg,#EAF2FE,#D2E2F8);border:3px solid #fff;box-shadow:0 0 0 1.5px #C9D3DA;border-radius:8px;height:200px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pp-photo svg{width:140px;height:auto;margin-bottom:-8px}
+.pp-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.pp-dl dt{color:#8A7A5A;font-size:12.5px;letter-spacing:1px;padding-top:2px}
+.pp-dl dd{font-weight:800;color:#2B2B2B}
+.pp-mrz{margin-top:18px;font-family:Consolas,"Courier New",monospace;font-size:13px;letter-spacing:2px;color:#6B6050;line-height:1.5;word-break:break-all;background:rgba(255,255,255,.5);padding:8px 10px;border-radius:6px}
+.pp-art{margin-top:14px;display:flex;align-items:center;gap:12px;font-size:14px;color:#6B6050}
+.pp-art img{width:120px;border:6px solid #C79A5B;background:#fff}
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.pp-slot{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.pp-slot .emp{position:absolute;inset:8%;border:2px dashed #CDBF9F;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#B3A47F;font-size:12.5px;font-weight:700;text-align:center;gap:2px}
+.pp-slot .emp img{width:30px;height:30px;opacity:.3}
+.pp-slot svg.stp{position:absolute;inset:0;width:100%;height:100%}
+.pp-slot.new svg.stp{animation:stampIn .55s cubic-bezier(.3,1.6,.5,1) both}
+.pp-slot.new:after{content:"";position:absolute;inset:10%;border-radius:50%;border:6px solid var(--c);animation:inkRing .7s ease-out .3s both;pointer-events:none}
+@keyframes stampIn{0%{transform:scale(3.2) rotate(-30deg);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+@keyframes inkRing{from{opacity:.6;transform:scale(.9)}to{opacity:0;transform:scale(1.5)}}
+.pp-book.thud{animation:thud .3s ease .3s}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(4px) scale(.995)}}
+.pp-foot{margin-top:12px;font-size:14px;color:#6B6050;text-align:center}
+.pp-foot b{color:#0169B9;font-size:18px}
+.pp-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.pp-actions .hbtn{font-size:18px;padding:13px 24px}
+@media (max-width:760px){.pp{justify-content:flex-start}.pp-book{grid-template-columns:1fr}.pp-book:before{display:none}.pp-left{border-radius:14px 14px 0 0;border-right:0;border-bottom:1px dashed #E6DAC0;min-height:0}.pp-right{border-radius:0 0 14px 14px;min-height:0}.pp-id{grid-template-columns:110px 1fr}.pp-photo{height:150px}.pp-photo svg{width:104px}.pp-mrz{display:none}}
+/* 結果頁：護照列 */
+.pprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FBF6EA;border:1.5px solid #E6DAC0;border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.pprow b{font-size:17px;color:#0B3F6E}
+.pprow .chipsS{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.pprow .chipsS span{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;color:#fff}
+.ghost.citytop{border-color:#FFCE00;background:#FFF6CC;color:#0B3F6E;font-weight:700}
+.ghost.citytop:hover{background:#FFCE00}
+.pprow.first{background:linear-gradient(135deg,#0B3F6E,#0067B1);border:0;padding:16px 18px;color:#fff;box-shadow:0 8px 22px rgba(11,63,110,.22)}
+.pp-next{flex:1 1 260px;min-width:0}.pp-next small{display:block;font-size:12px;font-weight:800;letter-spacing:2px;color:#FFCE00}
+.pprow.first .pp-next b{display:block;color:#fff;font-size:20px;margin:2px 0 4px}.pp-next span{display:block;font-size:14.5px;line-height:1.55;color:#D6E8F7}
+.cta.citygo{font-size:18px;padding:12px 26px;margin-left:auto;white-space:nowrap}
+.pprow.first .cta.citygo{background:#FFCE00;color:#0B3F6E;box-shadow:0 5px 0 #B88400;font-size:20px;padding:14px 28px}
+.pprow.first .cta.citygo:active{box-shadow:0 2px 0 #B88400}
+/* 首頁：直接逛未來城市 */
+.citylink{display:flex;align-items:center;gap:12px;margin-top:18px;background:#fff;border:2px solid #CFE3F2;border-radius:18px;padding:10px 18px 10px 10px;text-align:left;font-family:inherit;cursor:pointer;transition:border-color .2s,transform .2s;max-width:100%}
+.citylink:hover{border-color:var(--blue);transform:translateY(-2px)}
+.citylink:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.cl-map{flex:none;width:64px;height:48px;border-radius:12px;background:#9CCB7A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Crect y='20' width='64' height='8' fill='%23707B86'/%3E%3Crect x='28' width='8' height='48' fill='%23707B86'/%3E%3Cpath d='M2 24h8M14 24h8M42 24h8M54 24h8' stroke='%23fff' stroke-width='1'/%3E%3Crect x='4' y='3' width='18' height='14' rx='2' fill='%23E86A6A'/%3E%3Crect x='40' y='4' width='20' height='13' rx='2' fill='%2350A8E0'/%3E%3Crect x='5' y='31' width='17' height='14' rx='2' fill='%23F2B33D'/%3E%3Crect x='41' y='31' width='18' height='14' rx='2' fill='%238A6FD1'/%3E%3Ccircle cx='32' cy='24' r='4' fill='%23FFCE00' stroke='%230B3F6E' stroke-width='1.5'/%3E%3C/svg%3E") center/cover}
+.cl-t b{display:block;font-size:18px;color:var(--blue-dark)}.cl-t small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+@media (max-width:900px){.citylink{margin:16px auto 0}}
+@media (max-width:600px){.cta.citygo{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.walk img,.flip.walk img,.bld .bmark,.dring,.worry,.pp-slot.new svg.stp,.steam circle{animation:none!important}}
+/* 上方列：手機上三個按鈕不換行 */
+.top-right .ghost{white-space:nowrap}
+@media (max-width:600px){.top-right{gap:6px}.top-right .ghost{padding:6px 10px;font-size:12.5px}}
+@media (max-width:400px){.top-right{gap:5px}.top-right .ghost{padding:5px 8px;font-size:12px}.brand img{height:22px}}
 </style>
 </head>
 <body>
@@ -392,6 +718,7 @@ body.adminmode{user-select:text;background:#F3F6F9}
   <div class="brand"><a href="#" id="homeLink" aria-label="回到首頁"><img id="logo" alt="南山未來大學"></a><span>Nan Shan Next. 實習專案</span></div>
   <div class="top-right">
     <span class="slogan">Meet Your Next</span>
+    <button class="ghost citytop" id="toCityTop">未來城市</button>
     <button class="ghost" id="toPond">願望山</button>
     <button class="ghost" id="toWall">熱度牆</button>
   </div>
@@ -403,11 +730,12 @@ body.adminmode{user-select:text;background:#F3F6F9}
   <section class="screen on" id="sHome">
     <div class="hero">
       <div>
-        <span class="eyebrow">30 秒互動體驗</span>
-        <h1>打造你的角色<br><span style="white-space:nowrap">領取專屬「未來學員小卡」</span></h1>
-        <p>人生變得更長，一起探索學習，<br>活力邁出下一步。</p>
+        <span class="eyebrow">互動體驗・約 3 分鐘</span>
+        <h1>打造角色、領取小卡<br><span style="white-space:nowrap">再到「未來城市」集印章</span></h1>
+        <p>先生成專屬的未來學員小卡，<br>再走進七大興趣場景，蓋滿「未來護照」。</p>
         <button class="cta" id="start">開始體驗</button>
-        <div class="privacy">本互動不需輸入姓名、電話或 Email；會記錄體驗次數、角色造型、角色年齡與性別、興趣、暱稱及願望，作為活動統計。</div>
+        <button class="citylink" id="quickCity"><span class="cl-map" aria-hidden="true"></span><span class="cl-t"><b>直接逛未來城市 →</b><small>七大興趣場景・走進去玩・蓋護照印章</small></span></button>
+        <div class="privacy">本互動不需輸入姓名、電話或 Email；會記錄體驗次數、角色造型、角色年齡與性別、興趣、暱稱、願望與場景集章，作為活動統計。</div>
       </div>
       <div class="hero-art" id="heroArt"></div>
     </div>
@@ -437,6 +765,7 @@ body.adminmode{user-select:text;background:#F3F6F9}
       <div class="panel" id="phase2" hidden>
         <div class="step">STEP 2</div>
         <h2>選出你有興趣的主題（1 到 7 個都可以）</h2>
+        <p class="wish-rule">生成小卡後可以進入「未來城市」，你選的主題會標出 <b style="color:#B88400">★ 推薦</b>，等你走進去體驗、蓋章。</p>
         <div class="tags" id="tags"></div>
         <div class="count" id="count">已選 0 / 3</div>
         <div class="nick">
@@ -457,6 +786,7 @@ body.adminmode{user-select:text;background:#F3F6F9}
     <div class="result">
       <div class="card-wrap" id="cardWrap"></div>
       <div class="recs">
+        <div class="pprow" id="ppRow"></div>
         <h2 class="mhead">為你推薦的課程</h2>
         <div class="sub">依照你選的興趣，從南山未來大學挑出可以報名的課</div>
         <div id="courseList"></div>
@@ -539,12 +869,35 @@ body.adminmode{user-select:text;background:#F3F6F9}
       <button class="ghost" id="reset">清除統計</button>
     </div>
   </section>
+
+  <!-- 7. 未來城市（開放地圖） -->
+  <section class="screen" id="sCity" aria-label="未來城市">
+    <div class="cview" id="cview"><div class="cworld" id="cworld"></div></div>
+    <div class="hud hud-tl">
+      <button class="hbtn light" id="cityBack">← 修改角色</button>
+      <div class="mission" id="mission"></div>
+    </div>
+    <div class="hud hud-tr">
+      <button class="hbtn light" id="sndBtn" aria-label="音效開關"></button>
+      <button class="hbtn" id="ppBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#FFCE00"/><circle cx="12" cy="10" r="3.6" fill="none" stroke="#0B3F6E" stroke-width="1.6"/><path d="M8 16.5h8" stroke="#0B3F6E" stroke-width="1.6" stroke-linecap="round"/></svg><span class="t">未來護照</span><span class="cnt" id="ppCnt">0/7</span></button>
+      <button class="hbtn gold" id="claimBtn">領取未來學員小卡</button>
+    </div>
+    <div class="mini" id="mini" title="點小地圖也能移動"><span class="lab">MAP</span></div>
+    <div class="dprompt" id="dprompt" hidden><span id="dpText"></span><button id="dpGo">進入</button></div>
+    <div class="zoomctl" role="group" aria-label="地圖縮放"><button id="zIn" aria-label="放大" title="放大">+</button><button id="zOut" aria-label="縮小" title="縮小">−</button><button id="zFit" class="fit" aria-label="看整張地圖" title="看整張地圖">全覽</button></div>
+    <button class="hbtn light recenter" id="recenter" hidden>◎ 回到角色</button>
+    <div class="ctip"><b>點地面</b>走過去・<b>點建築</b>直接前往・<b>拖曳</b>看看四周<br><b>方向鍵 / WASD</b> 移動・<b>E</b> 進入・<b>滾輪</b>放大縮小</div>
+    <div class="cityintro" id="cityIntro" hidden></div>
+  </section>
 </main>
 
 <div id="cardOnly"></div>
 <div id="adminView"></div>
 <div class="atip" id="atip" hidden></div>
 <div class="npc" id="npc" role="status" aria-live="polite" hidden><div class="npc-bub"><span id="npcText"></span><button class="npc-x" id="npcX" aria-label="關閉提示">×</button></div><img id="npcImg" alt=""></div>
+<div class="scene" id="scene" hidden></div>
+<div class="pp" id="pp" hidden></div>
+<div class="fader" id="fader"></div>
 <div class="modal" id="modal" hidden><div class="mbox"><div id="mbody"></div><button class="btn3" id="mclose">關閉</button></div></div>
 <div class="foot">課程資訊整理自南山未來大學官網（2026/12/02），實際開課請以官網為準</div>
 
@@ -1873,7 +2226,7 @@ function statusOf(c){var now=Date.now();
   return {open:true,rank:0,text:"報名至 "+md(c.to)+" "+c.to.slice(11),btn:"前往報名"};}
 
 function tagById(id){for(var i=0;i<TAGS.length;i++)if(TAGS[i].id===id)return TAGS[i];}
-var state={look:null, tags:[], nick:""};
+var state={look:null, tags:[], nick:"", stamps:[], art:null, no:0};
 
 /* ======= 造型系統：立體感向量（類黏土）＋依年齡、性別產生基本造型（原創繪製） ======= */
 var OPT={
@@ -2096,7 +2449,7 @@ function noCourseNote(recs){return recs.length?"":'<div class="course nocourse">
 /* ======= 小卡 SVG ======= */
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 var cardSeq=0;
-function cardSVG(L,tags,no,nick,sil){
+function cardSVG(L,tags,no,nick,sil,stamps){stamps=stamps||[];
   var title=titleOf(tags), cid="cc"+(++cardSeq);
   var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" width="100%" role="img" aria-label="未來學員小卡" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, Noto Sans CJK TC, sans-serif">';
   s+='<defs><clipPath id="'+cid+'"><rect width="360" height="540" rx="24"/></clipPath>'+'<filter id="'+cid+'n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer></filter>'+(sil?'<filter id="'+cid+'s"><feFlood flood-color="#2E4A7D"/><feComposite in2="SourceAlpha" operator="in"/></filter>':'')+
@@ -2143,10 +2496,12 @@ function cardSVG(L,tags,no,nick,sil){
       x+=ws[i]+6;});});
   // stamps
   /* 學習護照：七大課程主題各一格（淡淡的主題圖示），上完該主題的課就能蓋章 */
-  s+='<text x="24" y="'+(two?466:462)+'" fill="#5F6E66" font-size="12">學習護照集章</text>';
-  TAGS.forEach(function(T,i){var cx=36+i*48;
-    s+='<circle cx="'+cx+'" cy="492" r="18" fill="#fff" stroke="#A9BCC9" stroke-width="1.5" stroke-dasharray="4 4"/>';
-    s+='<image href="'+ICON[T.id]+'" x="'+(cx-11)+'" y="481" width="22" height="22" opacity=".28"/>';
+  s+='<text x="24" y="'+(two?466:462)+'" fill="#5F6E66" font-size="12">未來護照集章'+(stamps.length?'　'+stamps.length+' / 7':'')+'</text>';
+  TAGS.forEach(function(T,i){var cx=36+i*48,on=stamps.indexOf(T.id)>=0;
+    if(on){var rt=((i*53)%28)-14,ic=shade(T.color,-.18);s+='<g transform="rotate('+rt+' '+cx+' 492)"><circle cx="'+cx+'" cy="492" r="19.5" fill="'+T.color+'" fill-opacity=".16" stroke="'+ic+'" stroke-width="2.5"/><circle cx="'+cx+'" cy="492" r="15.5" fill="none" stroke="'+ic+'" stroke-width="1"/></g>';
+      s+='<image href="'+ICON[T.id]+'" x="'+(cx-11)+'" y="481" width="22" height="22"/><circle cx="'+(cx+14)+'" cy="478" r="6.5" fill="#5AA755" stroke="#fff" stroke-width="1.5"/><path d="M'+(cx+11)+' 478.2l2.2 2.2 3.8-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';}
+    else{s+='<circle cx="'+cx+'" cy="492" r="18" fill="#fff" stroke="#A9BCC9" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<image href="'+ICON[T.id]+'" x="'+(cx-11)+'" y="481" width="22" height="22" opacity=".28"/>';}
     s+='<text x="'+cx+'" y="526" text-anchor="middle" fill="#5F6E66" font-size="10.5">'+T.name+'</text>';});
   s+='</svg>';
   return s;
@@ -2195,7 +2550,7 @@ function npc(k,text,opt){opt=opt||{};if(document.body.classList.contains("cardmo
 function npcHide(){var box=$("npc");if(box.hidden)return;clearTimeout(npcT);box.classList.add("out");setTimeout(function(){box.hidden=true;box.classList.remove("out");},300);}
 var idleT=null;
 function idleHint(k,text,key){clearTimeout(idleT);idleT=setTimeout(function(){if(!npcSeen[key])npc(k,text,{once:key});},12000);}
-function show(id){npcHide();clearTimeout(idleT);["sHome","sPick","sResult","sWall","sWish","sPond"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);}
+function show(id){npcHide();clearTimeout(idleT);["sHome","sPick","sResult","sWall","sWish","sPond","sCity"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);cityShow(id);}
 
 var phase=1, curCat="hair";touched={};
 function renderLive(){
@@ -2229,7 +2584,7 @@ function setPhase(n){phase=n;
   if(n===2)setTimeout(function(){if(phase!==2||!$("sPick").classList.contains("on"))return;npc("A","選出有興趣的主題，可以選好幾個，人物頭上會冒出主題徽章喔！",{once:"tags"});},500);$("phase1").hidden=n!==1;$("phase2").hidden=n!==2;$("next").hidden=n!==1;$("make").hidden=n!==2;renderTags();renderLive();}
 function bounce(){var z=$("live");z.classList.remove("bounce");void z.offsetWidth;z.classList.add("bounce");}
 var nickT=null;
-function nickHint(){if(phase!==2||!state.tags.length)return;npc("S","選好了嗎？最後在下面取個暱稱，就能生成你的小卡了",{once:"nick"});}
+function nickHint(){if(phase!==2||!state.tags.length||!$("sPick").classList.contains("on"))return;npc("S","選好了嗎？最後在下面取個暱稱，就能生成你的小卡了",{once:"nick"});}
 var picks=0;
 function applyItem(el){var k=el.dataset.k,v=Number(el.dataset.v),L=state.look;picks++;
   if(picks>=4)setTimeout(function(){npc("N","好看！搭好了就按「下一步：選興趣」",{once:"readyNext"});},400);
@@ -2283,19 +2638,19 @@ function courseHTML(list){
     '<a class="reg'+(c.st.open?'':' off')+'" href="'+c.url+'" target="_blank" rel="noopener">'+c.st.btn+' ↗</a></div>';}).join("");
 }
 function renderResult(no){
-  var tags=state.tags.slice(), av=cloneLook(state.look), recs=recommend(tags);
+  var tags=state.tags.slice(), av=cloneLook(state.look), recs=recommend(tags), stamps=state.stamps.slice();
   var nick=state.nick;
-  $("cardWrap").innerHTML='<div class="pop">'+cardSVG(av,tags,no,nick)+'</div>';
+  $("cardWrap").innerHTML='<div class="pop">'+cardSVG(av,tags,no,nick,false,stamps)+'</div>';
   $("courseList").innerHTML=courseHTML(recs)+noCourseNote(recs)+wishNudge(recs,true);
   if($("nudgeWish"))$("nudgeWish").onclick=function(){var m=recs.missing,t="";for(var i=0;i<m.length;i++){var n="想上「"+m.slice(0,i+1).join("、")+"」的課";if(n.length<=30)t=n;}
     renderWishForm();$("wishText").value=t;$("wishLen").textContent=t.length+" / 30";show("sWish");};
   var url, cap;
   $("takeBtns").innerHTML="";
   var base=cardPageURL();
-  var b1=document.createElement("button");b1.className="tbtn";b1.textContent="全螢幕小卡";b1.onclick=function(){cardPNG(av,tags,no,nick,function(c){openModal('<img class="bigcard" alt="未來學員小卡" src="'+c.toDataURL("image/png")+'"><p>也可以用手機相機對準小卡拍照帶走。</p>');});};
+  var b1=document.createElement("button");b1.className="tbtn";b1.textContent="全螢幕小卡";b1.onclick=function(){cardPNG(av,tags,no,nick,stamps,function(c){openModal('<img class="bigcard" alt="未來學員小卡" src="'+c.toDataURL("image/png")+'"><p>也可以用手機相機對準小卡拍照帶走。</p>');});};
   if(base){
     $("qrBox").hidden=false;$("takeTitle").textContent="用手機掃描，把小卡存到手機";
-    $("qrBox").innerHTML=qrSVG(base+"#"+cardHash(av,tags,no,nick),160);
+    $("qrBox").innerHTML=qrSVG(base+"#"+cardHash(av,tags,no,nick,stamps),160);
     $("qrCaption").textContent="手機會打開你的小卡圖片，按「存到相簿」或「下載小卡圖片」就能帶走；下方也有推薦課程的報名連結。";
   } else {
     if(CONFIG.QR_DEMO){
@@ -2308,44 +2663,47 @@ function renderResult(no){
     }
   }
   $("takeBtns").appendChild(b1);
-  if(!base) cardPNG(av,tags,no,nick,function(c){try{c.toBlob(function(bl){if(!bl)return;var f=new File([bl],"未來學員小卡.png",{type:"image/png"});
+  if(!base) cardPNG(av,tags,no,nick,stamps,function(c){try{c.toBlob(function(bl){if(!bl)return;var f=new File([bl],"未來學員小卡.png",{type:"image/png"});
       if(navigator.canShare&&navigator.canShare({files:[f]})){var b2=document.createElement("button");b2.className="tbtn";b2.textContent="傳到手機";
         b2.onclick=function(){navigator.share({files:[f],title:"我的未來學員小卡"}).catch(function(){});};$("takeBtns").appendChild(b2);}},"image/png");}catch(e){}});
-  $("download").onclick=function(){downloadCard(av,tags,no,nick);logEv("save",{how:"平板儲存圖片"});};
+  renderPPRow(stamps);
+  $("download").onclick=function(){downloadCard(av,tags,no,nick,stamps);logEv("save",{how:"平板儲存圖片"});};
 }
 function openModal(html){$("mbody").innerHTML=html;$("modal").hidden=false;}
 $("mclose").onclick=function(){$("modal").hidden=true;};
 $("modal").addEventListener("click",function(e){if(e.target===this)this.hidden=true;});
-function cardPNG(av,tags,no,nick,cb){
-  var svg=cardSVG(av,tags,no,nick).replace('width="100%"','width="720" height="1080"');
+function cardPNG(av,tags,no,nick,stamps,cb){
+  var svg=cardSVG(av,tags,no,nick,false,stamps).replace('width="100%"','width="720" height="1080"');
   var img=new Image();
   img.onload=function(){var c=document.createElement("canvas");c.width=720;c.height=1080;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,720,1080);g.drawImage(img,0,0,720,1080);cb(c);};
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
 }
-function downloadCard(av,tags,no,nick){
-  cardPNG(av,tags,no,nick,function(c){openModal('<img alt="未來學員小卡" src="'+c.toDataURL("image/png")+'"><p>電腦請在圖片上按右鍵，選「另存圖片」；<br>平板或手機請長按圖片儲存。</p>');});
+function downloadCard(av,tags,no,nick,stamps){
+  cardPNG(av,tags,no,nick,stamps,function(c){openModal('<img alt="未來學員小卡" src="'+c.toDataURL("image/png")+'"><p>電腦請在圖片上按右鍵，選「另存圖片」；<br>平板或手機請長按圖片儲存。</p>');});
 }
 /* 手機掃碼頁的網址：#card-外觀碼-暱稱(UTF-8 十六進位)-編號，只用英數字與連字號 */
 function hexOf(t){try{return Array.prototype.map.call(new TextEncoder().encode(t),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}catch(e){return "";}}
 function unhex(h){try{var a=new Uint8Array(h.match(/../g).map(function(x){return parseInt(x,16);}));return new TextDecoder().decode(a);}catch(e){return "";}}
-function cardHash(L,tags,no,nick){return "card-"+codeOf(L,tags)+"-"+(nick?hexOf(nick):"x")+"-"+no;}
+function cardHash(L,tags,no,nick,stamps){return "card-"+codeOf(L,tags)+"-"+(nick?hexOf(nick):"x")+"-"+no+(stamps&&stamps.length?"-s"+stamps.join(""):"");}
 function renderWall(){
   loadStats();
   $("total").textContent=mem.total;
   var max=Math.max(1,Math.max.apply(null,TAGS.map(function(t){return mem.tags[t.id]||0;})));
   var sorted=TAGS.slice().sort(function(x,y){return (mem.tags[y.id]||0)-(mem.tags[x.id]||0);});
   $("bars").innerHTML=sorted.map(function(t){var n=mem.tags[t.id]||0;
-    return '<div class="bar"><div>'+t.name+'</div><div class="track"><div class="fill" style="width:'+(n/max*100)+'%;background:'+t.color+'"></div></div><div class="n">'+n+'</div></div>';}).join("");
+    return '<div class="bar"><div>'+t.name+'<small style="display:block;font-size:13px;font-weight:500;color:#5E6670">場景體驗 '+((mem.stamps||{})[t.id]||0)+' 次</small></div><div class="track"><div class="fill" style="width:'+(n/max*100)+'%;background:'+t.color+'"></div></div><div class="n">'+n+'</div></div>';}).join("");
   var top=sorted[0];
   $("wallNote").textContent=mem.total?("目前最多人選擇「"+top.name+"」（"+(mem.tags[top.id]||0)+" 票）。每人可選 1–7 個主題，數字為票數。"):"還沒有人領取小卡，邀請來賓試玩吧！";
 }
 
-$("start").onclick=function(){state={look:newLook(),tags:[],nick:""};curCat="hair";touched={};$("nick").value="";$("nickLen").textContent="0 / 10";$("nickErr").textContent="";renderPick();show("sPick");picks=0;npcSeen={};setTimeout(function(){npc("S","嗨！我是小幫手。先拉一拉「年齡」、選「性別」，看看你的未來學員長什麼樣子",{once:"start"});},450);idleHint("S","可以把右邊的單品拖到人物身上，或直接點一下試試看","idlePick");};
+$("start").onclick=function(){state={look:newLook(),tags:[],nick:"",stamps:[],art:null,no:0};curCat="hair";touched={};$("nick").value="";$("nickLen").textContent="0 / 10";$("nickErr").textContent="";renderPick();show("sPick");picks=0;npcSeen={};setTimeout(function(){npc("S","嗨！我是小幫手。先拉一拉「年齡」、選「性別」，看看你的未來學員長什麼樣子",{once:"start"});},450);idleHint("S","可以把右邊的單品拖到人物身上，或直接點一下試試看","idlePick");};
 var BAD=/@|\d[\d\s-]{6,}\d/;
 $("nick").addEventListener("input",function(){var v=this.value;$("nickLen").textContent=v.length+" / 10";
   $("nickErr").textContent=BAD.test(v)?"為了保護個資，請不要輸入電話或 Email":"";state.nick=BAD.test(v)?"":v.trim();renderLive();});
-$("make").onclick=function(){if(!state.tags.length)return;setTimeout(function(){npc("H",cardPageURL()?"你的小卡完成了！用手機掃 QR Code 就能帶走，也可以點課程直接報名":"你的小卡完成了！按「全螢幕小卡」拍下來，也可以點課程直接報名",{once:"result",ms:8000});},900);if(BAD.test($("nick").value)){$("nickErr").textContent="為了保護個資，請不要輸入電話或 Email";return;}var no=record(state.look,state.tags);logEv("card",{no:no,code:codeOf(state.look,state.tags),nick:state.nick,age:state.look.age,g:state.look.g,tagNames:tagNames(state.tags)});renderResult(no);show("sResult");};
+$("make").onclick=function(){if(!state.tags.length)return;if(BAD.test($("nick").value)){$("nickErr").textContent="為了保護個資，請不要輸入電話或 Email";return;}makeCard();};
 $("again").onclick=function(){show("sHome");};
+$("quickCity").onclick=quickCity;
+$("toCityTop").onclick=topCity;
 
 /* ======= 許願池（只存願望內容，不含個資） ======= */
 var WISH_COURSE=["手機與 LINE 教學","防詐騙小教室","退休理財規劃","銀髮肌力訓練","健康料理實作","睡眠與情緒照顧","祖孫一起上的課"];
@@ -2479,21 +2837,21 @@ $("wallBack").onclick=function(){show("sHome");};
 var armed=false;
 $("reset").onclick=function(){
   if(!armed){armed=true;this.textContent="再按一次確認清除";var b=this;setTimeout(function(){armed=false;b.textContent="清除統計";},3000);return;}
-  mem={total:0,tags:{},chars:{}};saveStats();armed=false;this.textContent="清除統計";renderWall();
+  mem={total:0,tags:{},chars:{},stamps:{}};saveStats();armed=false;this.textContent="清除統計";renderWall();
 };
 
 /* ======= 手機小卡模式（#card=...） ======= */
 function cardMode(){
-  var m=location.hash.match(/^#card-([0-9a-gm]+)-([0-9a-fx]+)-(\d+)$/);
+  var m=location.hash.match(/^#card-([0-9a-gm]+)-([0-9a-fx]+)-(\d+)(?:-s([a-g]{1,7}))?$/);
   if(!m)return false;var p=parseCode(m[1]);if(!p)return false;
   var nk=m[2]==="x"?"":unhex(m[2]).slice(0,10);if(BAD.test(nk))nk="";
   document.body.classList.add("cardmode");
-  var recs=recommend(p.tags);
+  var recs=recommend(p.tags),stp=(m[4]||"").split("").filter(function(t,i,a){return t&&a.indexOf(t)===i;});
   $("cardOnly").innerHTML='<h2 class="co-h">你的未來學員小卡</h2><div id="coImg" class="co-img"></div>'+
     '<button class="btn3 co-share" id="coShare" hidden>存到相簿</button><a class="btn3 co-share" id="coDl" download="未來學員小卡.png" href="#">下載小卡圖片</a>'+
     '<p class="co-tip">iPhone 也可以長按上方小卡，選「加入照片」存到相簿。</p>'+
     '<h2 class="co-h" style="margin-top:26px">為你推薦的課程</h2>'+courseHTML(recs)+noCourseNote(recs)+wishNudge(recs,false)+'<p class="co-tip">點「前往報名」會開啟南山未來大學官網，登入會員後即可報名。</p>';
-  cardPNG(p.look,p.tags,m[3],nk,function(c){
+  cardPNG(p.look,p.tags,m[3],nk,stp,function(c){
     var url=c.toDataURL("image/png");$("coImg").innerHTML='<img alt="未來學員小卡" src="'+url+'">';$("coDl").href=url;$("coDl").addEventListener("click",function(){logEv("save",{how:"下載小卡圖片"});});
     try{c.toBlob(function(b){if(!b)return;var f=new File([b],"未來學員小卡.png",{type:"image/png"});
       if(navigator.canShare&&navigator.canShare({files:[f]})){var btn=$("coShare");btn.hidden=false;$("coDl").className="btn2 co-share";btn.onclick=function(){navigator.share({files:[f],title:"我的未來學員小卡"}).then(function(){logEv("save",{how:"存到相簿"});}).catch(function(){});};}},"image/png");}catch(e){}
@@ -2508,6 +2866,583 @@ $("homeLink").addEventListener("click",function(e){e.preventDefault();$("modal")
   if(document.body.classList.contains("cardmode")){document.body.classList.remove("cardmode");try{history.replaceState(null,"",location.pathname+location.search);}catch(err){}}
   $("bigPond").classList.remove("manage");show("sHome");});
 $("heroArt").innerHTML='<div>'+cardSVG((function(){var L=genBase(35,"f");L.hair=6;L.bottom=4;L.acc=[];return L;})(),[],0,"",true)+'</div>';
+
+
+/* ======= 未來城市：開放地圖＋七大興趣場景＋未來護照（原創繪製） ======= */
+var SCN={
+  a:{place:"樂活瑜珈館",room:"瑜珈室",game:"平衡挑戰",coach:"A",course:"yoga"},
+  b:{place:"健康廚房",room:"料理教室",game:"健康餐盤",coach:"N",course:"nutrition"},
+  c:{place:"健康管理中心",room:"腦力教室",game:"腦力翻翻樂",coach:"S",course:"dementia"},
+  d:{place:"心靈花園",room:"冥想庭園",game:"正念呼吸",coach:"H",course:"psy"},
+  e:{place:"理財銀行",room:"理財教室",game:"守住存款",coach:"N",course:"policy"},
+  f:{place:"綠色回收站",room:"資源回收站",game:"垃圾分類",coach:"A",course:"flower"},
+  g:{place:"藝術畫室",room:"畫室",game:"畫出未來",coach:"S",course:"photo"}
+};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function today(){var d=new Date();return d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2);}
+var curl={};
+function charURL(L){var k=JSON.stringify(L);if(!curl[k])curl[k]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(charSVG(L,[],240).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '));return curl[k];}
+
+/* ---- 音效（WebAudio 合成，不需要音檔） ---- */
+var SND=(function(){try{return localStorage.getItem("nsnext-snd")!=="0";}catch(e){return true;}})(),AC=null;
+function sfx(k){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){return;}
+  var t=AC.currentTime;
+  function tone(f,d,type,vol,at,f2){at=at||0;var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+d);g.gain.setValueAtTime(vol||.12,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d);o.connect(g);g.connect(AC.destination);o.start(t+at);o.stop(t+at+d+.03);}
+  if(k==="ok"){tone(660,.12,"triangle",.14);tone(990,.18,"triangle",.14,.1);}
+  else if(k==="bad"){tone(240,.22,"square",.05,0,150);}
+  else if(k==="coin"){tone(1320,.07,"square",.04);tone(1760,.12,"square",.04,.06);}
+  else if(k==="door"){tone(420,.18,"sine",.1,0,760);}
+  else if(k==="win"){[523,659,784,1047].forEach(function(f,i){tone(f,.24,"triangle",.12,i*.11);});}
+  else if(k==="stamp"){tone(120,.28,"sine",.4,0,45);
+    var b=AC.createBuffer(1,Math.floor(AC.sampleRate*.12),AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+    var s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.3;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(t);}
+}
+function sndUI(){$("sndBtn").innerHTML=SND?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#0B3F6E"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#0B3F6E" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#8A97A3"/><path d="M16 9l5 6M21 9l-5 6" stroke="#8A97A3" stroke-width="2" stroke-linecap="round"/></svg>';}
+$("sndBtn").onclick=function(){SND=!SND;try{localStorage.setItem("nsnext-snd",SND?"1":"0");}catch(e){}sndUI();if(SND)sfx("ok");};
+
+/* ---- 世界地圖（1800 × 1260 世界座標） ---- */
+var WW=1800,WH=1260,GC=20,GX=Math.ceil(WW/GC),GY=Math.ceil(WH/GC);
+var BLD=[{id:"a",x:70,base:360},{id:"b",x:500,base:360},{id:"c",x:930,base:360},{id:"d",x:1360,base:360},{id:"e",x:285,base:840},{id:"f",x:715,base:840},{id:"g",x:1145,base:840}];
+BLD.forEach(function(B){B.w=370;B.h=320;B.dx=B.x+B.w/2;B.dy=B.base+32;});
+function bldById(id){for(var i=0;i<BLD.length;i++)if(BLD[i].id===id)return BLD[i];}
+var TREES=[[150,745],[1650,745],[90,905],[215,1065],[370,1000],[575,1070],[760,1085],[1045,1080],[1225,1050],[1400,925],[1745,895],[1735,1080]];
+var DECO_TREES=[[34,330],[1768,330],[40,560],[1762,560]];
+var LAMPS=[[470,372],[900,372],[1330,372],[300,600],[1500,600]];
+var BENCH=[[600,600],[1200,600],[540,960],[1250,960]];
+var SPAWN={x:900,y:560};
+function sq(v){return v*v;}
+function blockedPt(x,y){
+  if(x<40||x>WW-40||y<386||y>1095)return true;
+  for(var i=4;i<7;i++){var B=BLD[i];if(x>B.x+4&&x<B.x+B.w-4&&y>618&&y<B.base+12)return true;}
+  if(sq((x-900)/96)+sq((y-1000)/54)<1)return true;
+  if(sq((x-1590)/165)+sq((y-1000)/72)<1)return true;
+  for(var t=0;t<TREES.length;t++)if(sq(x-TREES[t][0])+sq(y-TREES[t][1])<24*24)return true;
+  for(var b=0;b<BENCH.length;b++)if(Math.abs(x-BENCH[b][0])<42&&y>BENCH[b][1]-14&&y<BENCH[b][1]+6)return true;
+  for(var l=3;l<LAMPS.length;l++)if(sq(x-LAMPS[l][0])+sq(y-LAMPS[l][1])<12*12)return true;
+  return false;}
+function blockedR(x,y){return blockedPt(x,y)||blockedPt(x-13,y)||blockedPt(x+13,y)||blockedPt(x,y-7)||blockedPt(x,y+7);}
+var WALK=null;
+function buildGrid(){WALK=new Uint8Array(GX*GY);for(var y=0;y<GY;y++)for(var x=0;x<GX;x++)WALK[x+y*GX]=blockedR(x*GC+GC/2,y*GC+GC/2)?0:1;}
+function cellOf(x,y){return Math.max(0,Math.min(GX-1,Math.floor(x/GC)))+Math.max(0,Math.min(GY-1,Math.floor(y/GC)))*GX;}
+function nearestWalk(c){if(WALK[c])return c;var cx=c%GX,cy=(c/GX)|0;
+  for(var r=1;r<40;r++){var best=-1,bd=1e9;for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.abs(dx)!==r&&Math.abs(dy)!==r)continue;var x=cx+dx,y=cy+dy;if(x<0||y<0||x>=GX||y>=GY)continue;var n=x+y*GX;if(WALK[n]){var d=dx*dx+dy*dy;if(d<bd){bd=d;best=n;}}}if(best>=0)return best;}return -1;}
+function clearLine(ax,ay,bx,by){var d=Math.hypot(bx-ax,by-ay),n=Math.max(1,Math.ceil(d/8));for(var i=1;i<=n;i++){if(blockedR(ax+(bx-ax)*i/n,ay+(by-ay)*i/n))return false;}return true;}
+/* A* 尋路（8 方向，不切角），再把路線拉直 */
+function findPath(sx,sy,tx,ty){
+  var s=nearestWalk(cellOf(sx,sy)),t=nearestWalk(cellOf(tx,ty));if(s<0||t<0)return null;
+  var N=GX*GY,gs=new Float64Array(N),came=new Int32Array(N),closed=new Uint8Array(N),i;
+  for(i=0;i<N;i++){gs[i]=1e9;came[i]=-1;}
+  var heap=[];function push(n,f){heap.push([f,n]);var k=heap.length-1;while(k>0){var p=(k-1)>>1;if(heap[p][0]<=heap[k][0])break;var tmp=heap[p];heap[p]=heap[k];heap[k]=tmp;k=p;}}
+  function pop(){var top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;var k=0;for(;;){var l=2*k+1,r=l+1,m=k;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===k)break;var tmp=heap[m];heap[m]=heap[k];heap[k]=tmp;k=m;}}return top[1];}
+  var txc=t%GX,tyc=(t/GX)|0;function h(n){var dx=Math.abs(n%GX-txc),dy=Math.abs(((n/GX)|0)-tyc);return Math.max(dx,dy)+.414*Math.min(dx,dy);}
+  gs[s]=0;push(s,h(s));var D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  while(heap.length){var cur=pop();if(cur===t)break;if(closed[cur])continue;closed[cur]=1;var cx=cur%GX,cy=(cur/GX)|0;
+    for(var d=0;d<8;d++){var nx=cx+D[d][0],ny=cy+D[d][1];if(nx<0||ny<0||nx>=GX||ny>=GY)continue;var n=nx+ny*GX;if(!WALK[n]||closed[n])continue;
+      var diag=d>=4;if(diag&&(!WALK[cx+ny*GX]||!WALK[nx+cy*GX]))continue;var ng=gs[cur]+(diag?1.414:1);if(ng<gs[n]){gs[n]=ng;came[n]=cur;push(n,ng+h(n));}}}
+  if(t!==s&&came[t]<0)return null;
+  var cells=[],c=t;while(c>=0&&c!==s){cells.push(c);c=came[c];}cells.reverse();
+  var pts=[{x:sx,y:sy}];cells.forEach(function(n){pts.push({x:(n%GX)*GC+GC/2,y:((n/GX)|0)*GC+GC/2});});
+  if(!blockedR(tx,ty))pts.push({x:tx,y:ty});
+  var out=[pts[0]],a=0;while(a<pts.length-1){var b=pts.length-1;while(b>a+1&&!clearLine(pts[a].x,pts[a].y,pts[b].x,pts[b].y))b--;out.push(pts[b]);a=b;}
+  out.shift();return out;}
+
+/* ---- 建築外觀（每棟各自設計） ---- */
+function bWin(x,y,w,h,g){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+(g||"#BFE3F7")+'" stroke="#fff" stroke-width="4"/><path d="M'+(x+7)+' '+(y+h-8)+'L'+(x+w*.55)+' '+(y+7)+'" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>';}
+function bldSVG(id){
+  var T=tagById(id),c=T.color,dk=shade(c,-.32),dk2=shade(c,-.5),lt=shade(c,.78),lt2=shade(c,.55),W=370,H=320,dx=185,s="";
+  var door='<rect x="'+(dx-46)+'" y="'+(H-114)+'" width="92" height="114" rx="8" fill="'+dk+'"/><rect x="'+(dx-38)+'" y="'+(H-106)+'" width="36" height="106" fill="#CDEBFA"/><rect x="'+(dx+2)+'" y="'+(H-106)+'" width="36" height="106" fill="#B6DDF3"/><rect x="'+(dx-8)+'" y="'+(H-62)+'" width="4" height="22" rx="2" fill="#fff"/><rect x="'+(dx+4)+'" y="'+(H-62)+'" width="4" height="22" rx="2" fill="#fff"/><path d="M'+(dx-32)+' '+(H-20)+'L'+(dx-14)+' '+(H-96)+'" stroke="rgba(255,255,255,.6)" stroke-width="5"/>';
+  var sign='<rect x="'+(dx-122)+'" y="'+(H-162)+'" width="244" height="44" rx="22" fill="#fff" stroke="'+c+'" stroke-width="4"/><image href="'+ICON[id]+'" x="'+(dx-112)+'" y="'+(H-157)+'" width="34" height="34"/><text x="'+(dx+18)+'" y="'+(H-132)+'" text-anchor="middle" font-size="22" font-weight="800" fill="'+dk2+'">'+SCN[id].place+'</text>';
+  var shadow='<ellipse cx="'+dx+'" cy="'+(H-2)+'" rx="190" ry="14" fill="rgba(40,60,40,.18)"/>';
+  if(id==="a"){
+    s+='<rect x="18" y="70" width="334" height="250" fill="'+lt+'"/><rect x="8" y="50" width="354" height="30" rx="12" fill="'+c+'"/>';
+    s+='<circle cx="60" cy="44" r="16" fill="#7BC86C"/><circle cx="82" cy="40" r="12" fill="#5AA755"/><circle cx="300" cy="42" r="15" fill="#7BC86C"/><circle cx="320" cy="46" r="11" fill="#5AA755"/>';
+    for(var i=0;i<4;i++)s+=bWin(40+i*76,94,60,52);
+    s+=bWin(30,212,106,98,"#D9F0FB")+bWin(234,212,106,98,"#D9F0FB");
+    s+='<rect x="42" y="286" width="82" height="12" rx="6" fill="#9BD424"/><rect x="246" y="286" width="82" height="12" rx="6" fill="#F59BB5"/>';
+    s+='<g stroke="'+dk+'" stroke-width="5" stroke-linecap="round" fill="none"><path d="M83 254V280M83 280l-8 6M83 280l8 6M83 254l-10-16l10-8l10 8l-10 16"/></g><circle cx="83" cy="246" r="5" fill="'+dk+'"/>';
+    s+='<rect x="280" y="250" width="26" height="34" rx="4" fill="#C98F5A"/><circle cx="286" cy="242" r="12" fill="#5AA755"/><circle cx="300" cy="238" r="12" fill="#7BC86C"/>';
+  } else if(id==="b"){
+    s+='<rect x="20" y="104" width="330" height="216" fill="#FFF5EA"/><rect x="20" y="104" width="330" height="10" fill="'+lt2+'"/>';
+    s+='<rect x="262" y="26" width="34" height="62" fill="'+dk+'"/><g class="steam"><circle cx="279" cy="18" r="9" fill="#fff"/><circle cx="286" cy="14" r="8" fill="#fff"/><circle cx="272" cy="16" r="7" fill="#fff"/></g>';
+    s+='<path d="M0 116L185 22L370 116Z" fill="'+dk+'"/><path d="M24 104L185 34L346 104" fill="none" stroke="'+shade(c,-.15)+'" stroke-width="6"/>';
+    s+=bWin(58,124,86,40)+bWin(226,124,86,40);
+    s+='<rect x="54" y="164" width="94" height="10" rx="4" fill="#9B6B43"/><rect x="222" y="164" width="94" height="10" rx="4" fill="#9B6B43"/><circle cx="68" cy="162" r="6" fill="#E85D75"/><circle cx="88" cy="160" r="6" fill="#FFCE00"/><circle cx="236" cy="162" r="6" fill="#E85D75"/><circle cx="256" cy="160" r="6" fill="#FFCE00"/>';
+    s+=bWin(34,232,100,74,"#FFE9C9")+bWin(236,232,100,74,"#FFE9C9");
+    for(var j=0;j<2;j++){var ax=j?230:28,aw="";for(var k=0;k<6;k++)aw+='<path d="M'+(ax+k*19)+' 206h19v18a9.5 9.5 0 0 1-19 0z" fill="'+(k%2?"#fff":c)+'"/>';s+=aw;}
+  } else if(id==="c"){
+    s+='<rect x="16" y="58" width="338" height="262" fill="#FFFFFF"/><rect x="16" y="58" width="338" height="16" fill="'+c+'"/><rect x="16" y="190" width="338" height="8" fill="'+lt2+'"/>';
+    s+='<circle cx="'+dx+'" cy="30" r="28" fill="'+c+'" stroke="#fff" stroke-width="5"/><path d="M'+(dx-6)+' 14h12v10h10v12h-10v10h-12v-10h-10v-12h10z" fill="#fff"/>';
+    for(var w=0;w<5;w++)s+=bWin(32+w*64,92,48,52,"#FBE3E8");
+    s+=bWin(34,220,100,86,"#E8F3FA")+bWin(236,220,100,86,"#E8F3FA");
+    s+='<g stroke="#C7D6E2" stroke-width="3">';for(var b2=0;b2<5;b2++)s+='<path d="M38 '+(232+b2*14)+'h92M240 '+(232+b2*14)+'h92"/>';s+='</g>';
+  } else if(id==="d"){
+    s+='<path d="M24 112Q185 -20 346 112Z" fill="#FFF7D6" stroke="'+c+'" stroke-width="6"/>';
+    s+='<g stroke="'+c+'" stroke-width="3" fill="none"><path d="M185 32V112M104 52L130 112M266 52L240 112M60 80L84 112M310 80L286 112"/></g>';
+    s+='<rect x="24" y="110" width="322" height="140" fill="#FFFBEA" stroke="'+c+'" stroke-width="6"/>';
+    s+='<g stroke="'+c+'" stroke-width="3"><path d="M88 110V250M152 110V250M218 110V250M282 110V250M24 180H346"/></g>';
+    s+='<circle cx="60" cy="226" r="20" fill="#7BC86C"/><circle cx="118" cy="218" r="26" fill="#5AA755"/><circle cx="250" cy="220" r="24" fill="#7BC86C"/><circle cx="312" cy="226" r="20" fill="#5AA755"/><circle cx="118" cy="204" r="6" fill="#F59BB5"/><circle cx="252" cy="206" r="6" fill="#FFCE00"/>';
+    s+='<rect x="16" y="246" width="338" height="74" fill="#C9A06A"/><path d="M16 262H354M16 284H354M16 304H354" stroke="#B58A55" stroke-width="2"/>';
+    s+='<circle cx="70" cy="140" r="9" fill="#F5A814"/><path d="M70 110V131" stroke="#8A6B2A" stroke-width="2"/><circle cx="300" cy="140" r="9" fill="#F5A814"/><path d="M300 110V131" stroke="#8A6B2A" stroke-width="2"/>';
+  } else if(id==="e"){
+    s+='<rect x="30" y="108" width="310" height="196" fill="#F8F1E4"/>';
+    s+='<path d="M10 112L185 36L360 112Z" fill="'+lt2+'" stroke="'+dk+'" stroke-width="5"/><circle cx="'+dx+'" cy="86" r="18" fill="#FFCE00" stroke="#C98F00" stroke-width="4"/><text x="'+dx+'" y="94" text-anchor="middle" font-size="22" font-weight="900" fill="#8A5E00">$</text>';
+    s+='<rect x="20" y="108" width="330" height="16" fill="'+c+'"/>';
+    [44,102,248,306].forEach(function(x){s+='<rect x="'+(x-4)+'" y="124" width="30" height="10" fill="'+lt+'"/><rect x="'+x+'" y="134" width="22" height="160" fill="#FFFFFF" stroke="'+lt2+'" stroke-width="2"/><path d="M'+(x+7)+' 140V288M'+(x+15)+' 140V288" stroke="'+lt2+'" stroke-width="2"/><rect x="'+(x-4)+'" y="290" width="30" height="8" fill="'+lt+'"/>';});
+    s+='<rect x="6" y="300" width="358" height="10" fill="#E5D9C3"/><rect x="0" y="310" width="370" height="10" fill="#D8CAB0"/>';
+  } else if(id==="f"){
+    s+='<rect x="20" y="114" width="330" height="206" fill="#F3F8E7"/>';
+    s+='<g stroke="#DCE8C4" stroke-width="3">';for(var p=0;p<11;p++)s+='<path d="M'+(36+p*30)+' 118V318"/>';s+='</g>';
+    s+='<path d="M12 122Q185 6 358 122Z" fill="'+c+'"/>';
+    s+='<g fill="#2B4C7E" stroke="#9FC3EA" stroke-width="2"><path d="M70 92L120 62L160 70L112 100Z"/><path d="M168 70L210 62L252 72L206 100Z"/><path d="M258 74L300 70L330 96L286 102Z"/></g>';
+    s+='<rect x="28" y="196" width="104" height="110" rx="6" fill="#7BC86C"/><g fill="#5AA755"><circle cx="48" cy="216" r="12"/><circle cx="86" cy="230" r="14"/><circle cx="114" cy="210" r="11"/><circle cx="60" cy="262" r="14"/><circle cx="104" cy="280" r="13"/></g>';
+    s+='<rect x="244" y="262" width="30" height="44" rx="4" fill="#2F7FC1"/><rect x="280" y="262" width="30" height="44" rx="4" fill="#5AA755"/><rect x="316" y="262" width="30" height="44" rx="4" fill="#6E7B87"/><path d="M244 270h30M280 270h30M316 270h30" stroke="rgba(255,255,255,.6)" stroke-width="3"/>';
+    s+=bWin(248,190,92,52,"#E4F4D2");
+  } else if(id==="g"){
+    s+='<rect x="20" y="100" width="330" height="220" fill="'+lt+'"/>';
+    s+='<path d="M12 112V74L98 30V74L184 30V74L270 30V74L358 30V112Z" fill="'+dk+'"/><path d="M20 72L92 36V72ZM106 72L178 36V72ZM192 72L264 36V72ZM278 72L350 36V72Z" fill="#CDEBFA"/>';
+    s+='<circle cx="60" cy="138" r="12" fill="#56B2EB" opacity=".8"/><circle cx="76" cy="152" r="7" fill="#FFCE00" opacity=".9"/><circle cx="312" cy="132" r="13" fill="#9BD424" opacity=".8"/><circle cx="296" cy="150" r="7" fill="#F5A814"/><circle cx="48" cy="200" r="8" fill="#E85D75" opacity=".8"/>';
+    s+='<circle cx="'+dx+'" cy="130" r="26" fill="#CDEBFA" stroke="#fff" stroke-width="6"/><path d="M'+dx+' 104V156M'+(dx-26)+' 130H'+(dx+26)+'" stroke="#fff" stroke-width="4"/>';
+    s+=bWin(36,220,96,86,"#FFF1F7");
+    s+='<path d="M270 312L290 222M330 312L310 222M300 300V226" stroke="#9B6B43" stroke-width="6" stroke-linecap="round"/><rect x="262" y="214" width="76" height="60" fill="#fff" stroke="#9B6B43" stroke-width="4"/><circle cx="286" cy="236" r="9" fill="#FFCE00"/><path d="M266 270L290 248L306 262L320 250L336 270Z" fill="#5AA755"/>';
+  }
+  return '<svg viewBox="0 -70 '+W+' '+(H+70)+'" aria-hidden="true">'+shadow+s+sign+door+'</svg>';
+}
+function treeSVG(v){var g=["#5AA755","#6DBA5F","#4E9A4A"][v%3];return '<svg viewBox="0 0 100 140"><ellipse cx="50" cy="134" rx="30" ry="7" fill="rgba(40,60,40,.2)"/><rect x="44" y="86" width="12" height="48" rx="4" fill="#9B6B43"/><circle cx="50" cy="56" r="38" fill="'+g+'"/><circle cx="34" cy="70" r="24" fill="'+shade(g,-.1)+'"/><circle cx="66" cy="68" r="24" fill="'+shade(g,-.06)+'"/><circle cx="40" cy="42" r="14" fill="'+shade(g,.2)+'"/></svg>';}
+function lampSVG(){return '<svg viewBox="0 0 30 130"><ellipse cx="15" cy="126" rx="10" ry="3" fill="rgba(0,0,0,.18)"/><rect x="12" y="24" width="6" height="102" rx="3" fill="#3F5566"/><rect x="5" y="8" width="20" height="22" rx="8" fill="#FFF3B0" stroke="#3F5566" stroke-width="3"/></svg>';}
+function benchSVG(){return '<svg viewBox="0 0 84 50"><ellipse cx="42" cy="46" rx="38" ry="4" fill="rgba(0,0,0,.15)"/><rect x="4" y="6" width="76" height="12" rx="4" fill="#C98F5A"/><rect x="4" y="22" width="76" height="10" rx="4" fill="#B57A45"/><rect x="10" y="30" width="6" height="16" fill="#3F5566"/><rect x="68" y="30" width="6" height="16" fill="#3F5566"/></svg>';}
+function fountainSVG(){return '<svg viewBox="0 0 220 170"><ellipse cx="110" cy="128" rx="100" ry="38" fill="#C9D3DA"/><ellipse cx="110" cy="122" rx="88" ry="30" fill="#7CC8F0"/><ellipse cx="110" cy="118" rx="70" ry="20" fill="#A8DDF7" opacity=".7"/><rect x="100" y="70" width="20" height="52" rx="6" fill="#DCE3E8"/><ellipse cx="110" cy="72" rx="32" ry="10" fill="#C9D3DA"/><g class="fnt-w"><path d="M110 70C100 40 96 26 110 14C124 26 120 40 110 70Z" fill="#BFE7FB"/><path d="M110 66C90 50 78 52 74 70M110 66C130 50 142 52 146 70" stroke="#BFE7FB" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>';}
+function carSVG(col){return '<svg viewBox="0 0 150 70"><ellipse cx="75" cy="64" rx="66" ry="5" fill="rgba(0,0,0,.2)"/><path d="M10 50V36Q12 28 26 26L44 12Q50 8 60 8H96Q106 8 112 14L126 26Q140 28 142 38V50Z" fill="'+col+'"/><path d="M50 16H72V28H38ZM78 16H98L112 28H78Z" fill="#CDEBFA"/><rect x="132" y="34" width="10" height="6" rx="2" fill="#FFF3B0"/><circle cx="40" cy="52" r="12" fill="#2B2B2B"/><circle cx="40" cy="52" r="5" fill="#9AA7B2"/><circle cx="112" cy="52" r="12" fill="#2B2B2B"/><circle cx="112" cy="52" r="5" fill="#9AA7B2"/></svg>';}
+function groundSVG(){
+  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+WW+'" height="'+WH+'" viewBox="0 0 '+WW+' '+WH+'" aria-hidden="true"><defs>'+
+    '<pattern id="gT" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#F1EADB"/><path d="M0 .5H40M0 20.5H40M.5 0V20M20.5 20V40" stroke="#E2D7C2" stroke-width="2"/></pattern>'+
+    '<pattern id="gG" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#BFE0A4"/><path d="M10 16l3-7 3 7M42 46l3-7 3 7M46 14l2-5 2 5" stroke="#A6CF8A" stroke-width="2" fill="none"/></pattern>'+
+    '<linearGradient id="gR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0169B9"/><stop offset=".25" stop-color="#01A3F3"/><stop offset=".5" stop-color="#5AA755"/><stop offset=".7" stop-color="#9BD424"/><stop offset=".85" stop-color="#FFCE00"/><stop offset="1" stop-color="#F5A814"/></linearGradient></defs>';
+  s+='<rect width="'+WW+'" height="'+WH+'" fill="url(#gG)"/><rect width="'+WW+'" height="300" fill="#A9D58E"/>';
+  s+='<rect x="20" y="330" width="'+(WW-40)+'" height="575" rx="26" fill="url(#gT)"/>';
+  s+='<ellipse cx="900" cy="1000" rx="175" ry="92" fill="none" stroke="#EDE3CF" stroke-width="40"/><path d="M470 900Q520 960 728 990M1330 900Q1290 960 1072 990M900 905V910M60 1000H300M1072 1010Q1250 1060 1420 1030" stroke="#EDE3CF" stroke-width="36" fill="none" stroke-linecap="round"/>';
+  s+='<ellipse cx="1590" cy="1000" rx="170" ry="76" fill="#8FD0F2" stroke="#D9C8A4" stroke-width="10"/><ellipse cx="1560" cy="990" rx="70" ry="18" fill="#B8E3F8"/><ellipse cx="1650" cy="1020" rx="16" ry="6" fill="#7BC86C"/><ellipse cx="1520" cy="1030" rx="12" ry="5" fill="#7BC86C"/>';
+  s+='<ellipse cx="900" cy="496" rx="180" ry="64" fill="#fff" stroke="url(#gR)" stroke-width="10" opacity=".9"/><text x="900" y="490" text-anchor="middle" font-size="34" font-weight="800" fill="#0B3F6E" opacity=".7">Meet Your Next</text><text x="900" y="526" text-anchor="middle" font-size="20" font-weight="700" fill="#0169B9" opacity=".7">南山未來大學・未來城市</text>';
+  [[150,470],[1650,470]].forEach(function(f){s+='<ellipse cx="'+f[0]+'" cy="'+f[1]+'" rx="70" ry="28" fill="#A6CF8A" stroke="#E2D7C2" stroke-width="6"/><circle cx="'+(f[0]-30)+'" cy="'+(f[1]-4)+'" r="7" fill="#F59BB5"/><circle cx="'+(f[0]-6)+'" cy="'+(f[1]+8)+'" r="7" fill="#FFCE00"/><circle cx="'+(f[0]+20)+'" cy="'+(f[1]-6)+'" r="7" fill="#E85D75"/><circle cx="'+(f[0]+40)+'" cy="'+(f[1]+6)+'" r="6" fill="#56B2EB"/>';});
+  s+='<rect y="1108" width="'+WW+'" height="26" fill="#5AA755"/><rect y="1134" width="'+WW+'" height="16" fill="#D7D0C2"/><rect y="1150" width="'+WW+'" height="110" fill="#5F6B75"/><path d="M0 1205H'+WW+'" stroke="#FFF3B0" stroke-width="5" stroke-dasharray="40 30"/>';
+  return s+'</svg>';
+}
+function miniSVG(){var s='<svg viewBox="0 0 '+WW+' '+WH+'" aria-hidden="true"><rect width="'+WW+'" height="'+WH+'" fill="#9FCB86"/><rect x="20" y="330" width="'+(WW-40)+'" height="575" fill="#EEE4CF"/><rect y="1150" width="'+WW+'" height="110" fill="#5F6B75"/><ellipse cx="1590" cy="1000" rx="170" ry="76" fill="#5DB7E8"/><ellipse cx="900" cy="1000" rx="96" ry="54" fill="#A8DDF7"/>';
+  BLD.forEach(function(B){var T=tagById(B.id);s+='<rect x="'+B.x+'" y="'+(B.base-270)+'" width="'+B.w+'" height="270" rx="24" fill="'+T.color+'" stroke="#fff" stroke-width="12"/><text id="mmk'+B.id+'" x="'+B.dx+'" y="'+(B.base-80)+'" text-anchor="middle" font-size="150" font-weight="900" fill="#fff"></text>';});
+  return s+'<circle id="mmMe" r="44" fill="#0169B9" stroke="#fff" stroke-width="16"/></svg>';}
+
+/* ---- 城市狀態 ---- */
+var CITY={built:false,run:false,me:{x:SPAWN.x,y:SPAWN.y,path:[],goal:null,flip:false},cam:{x:0,y:0},s:1,vw:800,vh:600,keys:{},peds:[],cars:[],near:null,last:0,raf:0,auto:false,introFor:null};
+var PED_TIPS=["聽說瑜珈館在教「樹式」，超療癒！","健康廚房的餐盤挑戰，我一直想把甜甜圈放進去…","理財銀行教大家分辨詐騙，可疑電話記得打 165 查證","心靈花園好安靜，深呼吸三次心情就變好了","畫室可以自由畫畫，作品還會收進護照喔","你知道鋁箔包要洗乾淨、壓扁再回收嗎？","健康管理中心的翻牌遊戲，很適合練腦力！","蓋到印章就可以領未來學員小卡喔","集滿 7 個印章，就是全能未來學員！"];
+function entEl(cls,html,w,h){var e=document.createElement("div");e.className="ent "+cls;e.style.width=w+"px";e.style.height=h+"px";e.innerHTML=html;$("cworld").appendChild(e);return e;}
+function place(e,x,y,w,h){e.style.transform="translate3d("+(x-w/2).toFixed(1)+"px,"+(y-h).toFixed(1)+"px,0)";e.style.zIndex=Math.round(y);}
+function buildCity(){
+  if(CITY.built)return;CITY.built=true;buildGrid();
+  var W=$("cworld");W.style.width=WW+"px";W.style.height=WH+"px";
+  W.innerHTML='<div class="cground">'+groundSVG()+'</div>';
+  BLD.forEach(function(B){var e=document.createElement("div");e.className="bld";e.dataset.b=B.id;e.style.left=B.x+"px";e.style.top=(B.base-B.h-70)+"px";e.style.width=B.w+"px";e.style.height=(B.h+70)+"px";e.style.zIndex=B.base;
+    e.innerHTML=bldSVG(B.id)+'<div class="bmark" hidden><b>★ 推薦</b><i></i></div><div class="bdone" hidden></div>';W.appendChild(e);B.el=e;
+    var r=document.createElement("div");r.className="dring";r.style.left=B.dx+"px";r.style.top=(B.base+22)+"px";r.style.zIndex=B.base+1;W.appendChild(r);B.ring=r;});
+  TREES.concat(DECO_TREES).forEach(function(t,i){place(entEl("tree",treeSVG(i),100,140),t[0],t[1]+4,100,140);});
+  LAMPS.forEach(function(l){place(entEl("lamp",lampSVG(),30,130),l[0],l[1]+2,30,130);});
+  BENCH.forEach(function(b){place(entEl("bench",benchSVG(),84,50),b[0],b[1]+4,84,50);});
+  place(entEl("fnt",fountainSVG(),220,170),900,1042,220,170);
+  CITY.meEl=entEl("me",'<img alt="你的角色">',80,120);CITY.pinEl=entEl("me mepin",'<div class="pin"><b id="meName"></b><i></i></div>',80,120);
+  for(var i=0;i<6;i++)CITY.peds.push(makePed(i));
+  var cols=["#E85D75","#56B2EB","#FFCE00","#5AA755","#F5A814"];
+  for(var c=0;c<5;c++){var dir=c%2?-1:1,el=entEl("car",carSVG(cols[c]),150,70);if(dir<0)el.firstChild.style.transform="scaleX(-1)";CITY.cars.push({el:el,x:Math.random()*WW,y:dir>0?1196:1246,v:dir*(150+Math.random()*90)});}
+  $("mini").insertAdjacentHTML("beforeend",miniSVG());
+}
+var PZ=[{x0:80,x1:1720,y0:400,y1:590},{x0:60,x1:1740,y0:880,y1:1090}];
+function randIn(z){for(var k=0;k<30;k++){var x=z.x0+Math.random()*(z.x1-z.x0),y=z.y0+Math.random()*(z.y1-z.y0);if(!blockedR(x,y))return {x:x,y:y};}return {x:(z.x0+z.x1)/2,y:z.y0};}
+function makePed(i){var r=function(n){return Math.floor(Math.random()*n);};var L=genBase(10+r(78),r(2)?"f":"m");["top","topC","outer","outerC","bottom","botC","shoes"].forEach(function(k){if(Math.random()<.6)L[k]=r((OPT[k]||PAL[k]).length);});
+  var z=PZ[i%2],p=randIn(z),el=entEl("ped",'<img alt="">',80,120);el.querySelector("img").src=charURL(L);el.dataset.p=i;
+  return {el:el,x:p.x,y:p.y,z:z,t:null,wait:Math.random()*3,v:55+Math.random()*35,flip:false,tip:PED_TIPS[i%PED_TIPS.length]};}
+function pedTalk(P){var old=P.el.querySelector(".say");if(old)old.remove();var s=document.createElement("div");s.className="say";s.textContent=P.tip;P.el.appendChild(s);P.wait=3.5;P.t=null;P.el.classList.remove("walk");
+  setTimeout(function(){s.remove();},3400);P.tip=PED_TIPS[Math.floor(Math.random()*PED_TIPS.length)];}
+
+function cityResize(){var v=$("cview");CITY.vw=v.clientWidth||innerWidth;CITY.vh=v.clientHeight||innerHeight;CITY.base=Math.max(.45,Math.min(1.05,CITY.vh/820,CITY.vw/880));CITY.s=CITY.sT=zClamp(CITY.base*(CITY.zoom||1));hudPad();zBtns();}
+/* 縮放：最小＝整張地圖放得下，最大 1.7 倍 */
+function zFit(){return Math.max(.2,Math.min(CITY.vw/WW,CITY.vh/WH));}
+function zClamp(s){return Math.max(Math.min(zFit(),CITY.base||1),Math.min(1.7,s));}
+function setZoom(s,anchor){CITY.sT=zClamp(s);CITY.zoom=CITY.sT/CITY.base;CITY.za=anchor||null;if(anchor&&!CITY.man)CITY.man={x:CITY.cam.x,y:CITY.cam.y};CITY.vel=null;zBtns();}
+function zBtns(){var a=$("zIn"),b=$("zOut");if(!a)return;var t=CITY.sT||CITY.s;a.disabled=t>=1.699;b.disabled=t<=zClamp(0)+.001;}
+/* 左上角 HUD 的高度：鏡頭可以往下多讓這麼多，最上排建築才不會被擋住 */
+function hudPad(){var h=document.querySelector(".hud-tl"),v=$("cview");if(!h||!v.clientHeight){CITY.padT=0;return;}CITY.padT=Math.max(0,h.getBoundingClientRect().bottom-v.getBoundingClientRect().top+8)/CITY.s;}
+function camCX(tx,vw){return vw>=WW?(WW-vw)/2:Math.max(0,Math.min(WW-vw,tx));}
+function camCY(ty,vh){var pt=CITY.padT||0;return vh+pt>=WH?(WH-vh-pt)/2:Math.max(-pt,Math.min(WH-vh,ty));}
+/* 鏡頭：平常跟著角色；拖曳／滾輪時改成手動（CITY.man），角色走出畫面才自動跟回去 */
+function camTo(snap){var s=CITY.s,vw=CITY.vw/s,vh=CITY.vh/s,pt=CITY.padT||0,tx,ty,k=.12;
+  if(CITY.man){tx=CITY.man.x=camCX(CITY.man.x,vw);ty=CITY.man.y=camCY(CITY.man.y,vh);k=CITY.drag?1:.3;}
+  else{tx=camCX(CITY.me.x-vw/2,vw);ty=camCY(CITY.me.y-60-pt-(vh-pt)/2,vh);}
+  if(snap||k===1){CITY.cam.x=tx;CITY.cam.y=ty;}else{CITY.cam.x+=(tx-CITY.cam.x)*k;CITY.cam.y+=(ty-CITY.cam.y)*k;}
+  $("cworld").style.transform="translate3d("+(-CITY.cam.x*s).toFixed(1)+"px,"+(-CITY.cam.y*s).toFixed(1)+"px,0) scale("+s+")";}
+function walkTo(x,y,goal){var p=findPath(CITY.me.x,CITY.me.y,x,y);if(!p){sfx("bad");return;}CITY.me.path=p;CITY.me.goal=goal||null;CITY.auto=!!goal;}
+function cityTick(ts){if(!CITY.run)return;var dt=Math.min(.05,(ts-(CITY.last||ts))/1000);CITY.last=ts;
+  var M=CITY.me,K=CITY.keys,kx=(K.right?1:0)-(K.left?1:0),ky=(K.down?1:0)-(K.up?1:0),mv=false,sp=290,dxm=0;
+  if(kx||ky){M.path=[];M.goal=null;CITY.auto=false;var n=Math.hypot(kx,ky),nx=M.x+kx/n*sp*dt,ny=M.y+ky/n*sp*dt;
+    if(!blockedR(nx,M.y)){dxm=nx-M.x;M.x=nx;mv=true;}if(!blockedR(M.x,ny)){M.y=ny;mv=true;}}
+  else if(M.path.length){var P=M.path[0],ddx=P.x-M.x,ddy=P.y-M.y,d=Math.hypot(ddx,ddy),st=sp*dt;
+    if(d<=st){M.x=P.x;M.y=P.y;M.path.shift();}else{M.x+=ddx/d*st;M.y+=ddy/d*st;}dxm=ddx;mv=true;
+    if(!M.path.length&&M.goal&&CITY.auto){var g=M.goal;M.goal=null;CITY.auto=false;setTimeout(function(){if(CITY.run&&CITY.near===g)enterScene(g);},180);}}
+  if(dxm<-.5)M.flip=true;else if(dxm>.5)M.flip=false;
+  CITY.meEl.classList.toggle("walk",mv);CITY.meEl.classList.toggle("flip",M.flip);place(CITY.meEl,M.x,M.y,80,120);place(CITY.pinEl,M.x,M.y,80,120);CITY.pinEl.style.zIndex=3000;
+  CITY.peds.forEach(function(P){if(P.wait>0){P.wait-=dt;}else{if(!P.t){for(var k=0;k<8;k++){var q=randIn(P.z);if(clearLine(P.x,P.y,q.x,q.y)){P.t=q;break;}}if(!P.t){P.wait=1;return;}}
+      var ex=P.t.x-P.x,ey=P.t.y-P.y,dd=Math.hypot(ex,ey),s2=P.v*dt;if(dd<=s2){P.x=P.t.x;P.y=P.t.y;P.t=null;P.wait=1+Math.random()*3.5;}else{P.x+=ex/dd*s2;P.y+=ey/dd*s2;P.flip=ex<0;}}
+    P.el.classList.toggle("walk",!!P.t&&P.wait<=0);P.el.classList.toggle("flip",P.flip);place(P.el,P.x,P.y,80,120);});
+  CITY.cars.forEach(function(C){C.x+=C.v*dt;if(C.v>0&&C.x>WW+120)C.x=-120;if(C.v<0&&C.x<-120)C.x=WW+120;place(C.el,C.x,C.y,150,70);});
+  if(CITY.sT&&Math.abs(CITY.sT-CITY.s)>.0005){var zo=CITY.s,zn=zo+(CITY.sT-zo)*Math.min(1,dt*14);if(Math.abs(CITY.sT-zn)<.002)zn=CITY.sT;
+    var za=CITY.za||{x:CITY.vw/2,y:CITY.vh/2},zwx=CITY.cam.x+za.x/zo,zwy=CITY.cam.y+za.y/zo;CITY.s=zn;CITY.cam.x=zwx-za.x/zn;CITY.cam.y=zwy-za.y/zn;
+    if(CITY.man){CITY.man.x=CITY.cam.x;CITY.man.y=CITY.cam.y;}hudPad();camTo(true);}
+  if(CITY.man&&!CITY.drag&&CITY.vel){var V=CITY.vel,f=Math.pow(.006,dt);CITY.man.x+=V.x*dt;CITY.man.y+=V.y*dt;V.x*=f;V.y*=f;if(Math.hypot(V.x,V.y)<10)CITY.vel=null;}
+  if(CITY.man&&!CITY.drag&&mv){var vw2=CITY.vw/CITY.s,vh2=CITY.vh/CITY.s,sx=M.x-CITY.cam.x,sy=M.y-CITY.cam.y;if(sx<50||sx>vw2-50||sy<(CITY.padT||0)+40||sy>vh2-10){CITY.man=null;CITY.vel=null;}}
+  if(CITY.recOn!==!!CITY.man){CITY.recOn=!!CITY.man;$("recenter").hidden=!CITY.recOn;}
+  camTo(false);
+  var near=null;BLD.forEach(function(B){if(Math.hypot(M.x-B.dx,M.y-B.dy)<72)near=B.id;});
+  if(near!==CITY.near){CITY.near=near;var dp=$("dprompt");if(near){var S=SCN[near],T=tagById(near);$("dpText").innerHTML=(state.stamps.indexOf(near)>=0?'✓ ':state.tags.indexOf(near)>=0?'★ ':'')+S.place+'・'+S.room+'<kbd>E</kbd>';$("dpGo").textContent=state.stamps.indexOf(near)>=0?"再玩一次":"進入";dp.hidden=false;sfx("coin");}else dp.hidden=true;}
+  var mm=$("mmMe");if(mm){mm.setAttribute("cx",M.x);mm.setAttribute("cy",M.y);}
+  CITY.raf=requestAnimationFrame(cityTick);}
+function cityStart(){if(CITY.run)return;CITY.run=true;CITY.last=0;CITY.keys={};cityResize();camTo(true);CITY.raf=requestAnimationFrame(cityTick);}
+function cityStop(){CITY.run=false;cancelAnimationFrame(CITY.raf);CITY.keys={};if(CITY.meEl)CITY.meEl.classList.remove("walk");}
+function cityShow(id){document.body.classList.toggle("citymode",id==="sCity");if(id==="sCity")cityStart();else cityStop();}
+function refreshCity(){
+  var st=state.stamps,n=st.length;
+  BLD.forEach(function(B){var rec=state.tags.indexOf(B.id)>=0,done=st.indexOf(B.id)>=0;B.el.querySelector(".bmark").hidden=!rec||done;
+    var bd=B.el.querySelector(".bdone");bd.hidden=!done;if(done&&!bd.innerHTML)bd.innerHTML=stampSVG(B.id,-8,true);if(!done)bd.innerHTML="";
+    B.ring.className="dring"+(done?" done":rec?" rec":"");var mk=$("mmk"+B.id);if(mk){mk.textContent=done?"✓":rec?"★":"";mk.setAttribute("fill",done?"#fff":"#FFCE00");}});
+  $("ppCnt").textContent=n+"/7";$("claimBtn").disabled=false;$("claimBtn").textContent=state.no?"回到我的小卡":"領取未來學員小卡";
+  $("cityBack").textContent=state.no?"← 我的小卡":"← 回首頁";
+  var rec=state.tags.filter(function(t){return st.indexOf(t)<0;}).length,tail=state.no?"，印章會印在你的小卡上":"，或按右上角「領取小卡」";
+  var prog=state.tags.length?"★ "+(state.tags.length-rec)+" / "+state.tags.length:"印章 "+n+" / 7";
+  $("mission").innerHTML='<h4><span>MISSION 任務</span><em>'+prog+'</em><i aria-hidden="true"></i></h4><div class="mbody"><p>'+(n===7?"太厲害了！7 個場景全部完成，你是全能未來學員！":!state.tags.length?(n?"已蓋 "+n+" 枚印章！"+(state.no?"印章會印在你的小卡上，再逛逛其他場景吧":"可以再逛逛其他場景，或按右上角「領取小卡」"):"七棟建築都能走進去！完成挑戰就能在未來護照蓋章"):!n?"走進有 ★ 的興趣場景，完成挑戰就能在未來護照蓋章！":rec?"再去其他 ★ 場景蓋章"+tail:"推薦場景都完成了！也可以逛逛其他場景，集滿 7 枚印章")+'</p><ul>'+
+    state.tags.map(function(t){var T=tagById(t);return '<li data-go="'+t+'" class="'+(st.indexOf(t)>=0?'ok':'')+'"><img src="'+ICON[t]+'" alt="">'+(st.indexOf(t)>=0?'✓ ':'')+SCN[t].room+'</li>';}).join("")+'</ul></div>';
+  $("mission").setAttribute("aria-expanded",!$("mission").classList.contains("min"));if(CITY.run)hudPad();
+}
+function missionMin(on){var m=$("mission");m.classList.toggle("min",on);m.setAttribute("aria-expanded",!on);hudPad();}
+function enterCity(){
+  buildCity();var fresh=CITY.introFor!==state;
+  CITY.meEl.querySelector("img").src=charURL(state.look);$("meName").textContent=state.nick||defNick(state.look);
+  clearTimeout(CITY.mt);$("mission").classList.remove("min");CITY.mUser=false;
+  if(fresh){CITY.introFor=state;CITY.me.x=SPAWN.x;CITY.me.y=SPAWN.y;CITY.me.path=[];CITY.near=null;$("dprompt").hidden=true;}
+  refreshCity();sndUI();show("sCity");
+  CITY.mt=setTimeout(function(){if(!CITY.mUser&&$("sCity").classList.contains("on"))missionMin(true);},fresh?7000:4000);
+  if(fresh){var ci=$("cityIntro");ci.innerHTML='<div><small>FUTURE CITY</small><b>未來城市</b><span>七大興趣場景等你探索</span></div>';ci.hidden=false;setTimeout(function(){ci.hidden=true;},2700);
+    setTimeout(function(){npc("S",state.tags.length?"點地面就能走過去！頭上有「★ 推薦」的是你選的興趣，走到門口就能進去體驗":"點地面就能走過去！點一下建築，走到門口就能進去體驗",{ms:7500});},2300);}
+}
+/* 生成小卡（從選興趣頁）：先出小卡，再引導進城市 */
+function makeCard(){var no=record(state.look,state.tags);state.no=no;
+  logEv("card",{no:no,code:codeOf(state.look,state.tags),nick:state.nick,age:state.look.age,g:state.look.g,tagNames:tagNames(state.tags),stamps:tagNames(state.stamps)});
+  renderResult(no);show("sResult");
+  setTimeout(function(){npc("H","你的小卡完成了！接著按「進入未來城市」，走進七大興趣場景蓋護照印章，印章也會印在小卡上",{once:"result",ms:8000});},900);}
+/* 還沒蓋章就想領卡：帶著目前的角色去「打造角色 → 選興趣 → 生成小卡」，生成後再回城市 */
+function toMakeCard(){$("pp").hidden=true;curCat="hair";touched={};$("nick").value=state.nick||"";$("nickLen").textContent=(state.nick||"").length+" / 10";$("nickErr").textContent="";
+  renderPick();show("sPick");setTimeout(function(){npc("S","先打造你的角色、選興趣，生成小卡後就能回到未來城市蓋章！",{ms:6000});},450);}
+/* 首頁「直接逛未來城市」：隨機角色、不選興趣，蓋章後也能領卡 */
+function quickCity(){var ages=[10,24,38,52,66,78],g=Math.random()<.5?"f":"m";
+  state={look:genBase(ages[Math.floor(Math.random()*ages.length)],g),tags:[],nick:"",stamps:[],art:null,no:0};enterCity();}
+/* 上方「未來城市」：在首頁就用隨機角色進城；其他頁面帶著目前的角色進城 */
+function topCity(){var cur=document.querySelector(".screen.on");$("modal").hidden=true;if(!state.look||!cur||cur.id==="sHome")quickCity();else enterCity();}
+/* 結果頁：未來護照列＋進城市按鈕 */
+function renderPPRow(stamps){var sn=stamps.length,r=$("ppRow");
+  r.innerHTML=(sn?'<b>未來護照 '+sn+' / 7</b><div class="chipsS">'+stamps.map(function(t){var T=tagById(t);return '<span style="background:'+shade(T.color,-.18)+'">'+SCN[t].room+'</span>';}).join("")+'</div><button class="btn2" id="ppOpen" style="font-size:15px;padding:8px 16px">打開護照</button>'
+    :'<div class="pp-next"><small>NEXT STEP</small><b>帶著你的角色走進「未來城市」</b><span>瑜珈室、畫室、健康廚房…完成小挑戰，在未來護照蓋章，印章會印在這張小卡上</span></div>')+
+    (sn<7?'<button class="cta citygo" id="toCity">'+(sn?'回城市繼續蓋章 →':'進入未來城市 →')+'</button>':'');
+  r.classList.toggle("first",!sn);
+  if($("ppOpen"))$("ppOpen").onclick=function(){openPassport(null,"result");};
+  if($("toCity"))$("toCity").onclick=function(){enterCity();};}
+/* 點地圖：走過去；點建築：走到門口自動進入；點路人：聊天 */
+(function(){var v=$("cview"),down=null,ptrs={},pinch=null;
+  function pc(){return Object.keys(ptrs).length;}
+  function pinchInfo(){var k=Object.keys(ptrs),a=ptrs[k[0]],b=ptrs[k[1]],r=v.getBoundingClientRect();return {d:Math.hypot(a.x-b.x,a.y-b.y)||1,m:{x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top}};}
+  /* 兩指縮放 */
+  v.addEventListener("pointerdown",function(e){ptrs[e.pointerId]={x:e.clientX,y:e.clientY};if(pc()===2){if(down&&down.drag)dragEnd(false);down=null;CITY.drag=false;var pi=pinchInfo();pinch={d0:pi.d,s0:CITY.sT||CITY.s};}},true);
+  v.addEventListener("pointermove",function(e){if(ptrs[e.pointerId]){ptrs[e.pointerId].x=e.clientX;ptrs[e.pointerId].y=e.clientY;}if(pinch&&pc()>=2){var pi=pinchInfo();setZoom(pinch.s0*pi.d/pinch.d0,pi.m);e.stopImmediatePropagation();}},true);
+  function ptrUp(e){delete ptrs[e.pointerId];if(pinch&&pc()<2){pinch=null;down=null;e.stopImmediatePropagation();}}
+  v.addEventListener("pointerup",ptrUp,true);v.addEventListener("pointercancel",ptrUp,true);
+  /* 拖曳移動視角（放開後有慣性）；沒拖動就當成點擊 */
+  v.addEventListener("pointerdown",function(e){if(e.button>0||pinch)return;down={x:e.clientX,y:e.clientY,id:e.pointerId,cx:CITY.cam.x,cy:CITY.cam.y,drag:false,h:[{t:performance.now(),x:e.clientX,y:e.clientY}]};CITY.vel=null;});
+  v.addEventListener("pointermove",function(e){if(!down||e.pointerId!==down.id)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;
+    if(!down.drag){if(Math.hypot(dx,dy)<8)return;down.drag=true;CITY.drag=true;v.classList.add("grabbing");try{v.setPointerCapture(e.pointerId);}catch(err){}down.x=e.clientX;down.y=e.clientY;dx=dy=0;}
+    CITY.man={x:down.cx-dx/CITY.s,y:down.cy-dy/CITY.s};var now=performance.now(),h=down.h;h.push({t:now,x:e.clientX,y:e.clientY});while(h.length>2&&now-h[0].t>90)h.shift();camTo(true);});
+  function dragEnd(fling){var d=down;down=null;CITY.drag=false;v.classList.remove("grabbing");if(!fling||!CITY.man)return;
+    var h=d.h,a=h[0],b=h[h.length-1],t=(b.t-a.t)/1000;if(h.length<2||t<=0||performance.now()-b.t>70)return;
+    var vx=-(b.x-a.x)/t/CITY.s,vy=-(b.y-a.y)/t/CITY.s,m=Math.hypot(vx,vy),cap=2600;if(m>cap){vx*=cap/m;vy*=cap/m;}CITY.vel={x:vx,y:vy};}
+  v.addEventListener("dragstart",function(e){e.preventDefault();});
+  v.addEventListener("pointercancel",function(){if(down&&down.drag)dragEnd(false);down=null;});
+  v.addEventListener("wheel",function(e){if(!CITY.run)return;e.preventDefault();
+    /* 滾輪：以游標為中心放大縮小；Shift＋滾輪或觸控板左右滑：左右捲動 */
+    var k=e.deltaMode===1?32:e.deltaMode===2?400:1,dx=e.deltaX*k,dy=e.deltaY*k;
+    if(e.shiftKey||Math.abs(dx)>Math.abs(dy)){var b=CITY.man||{x:CITY.cam.x,y:CITY.cam.y},px=e.shiftKey&&!dx?dy:dx;CITY.man={x:b.x+px/CITY.s,y:b.y};CITY.vel=null;return;}
+    var r=v.getBoundingClientRect();setZoom((CITY.sT||CITY.s)*Math.exp(-Math.max(-250,Math.min(250,dy))*.0018),{x:e.clientX-r.left,y:e.clientY-r.top});},{passive:false});
+  $("recenter").onclick=function(){CITY.man=null;CITY.vel=null;};
+  $("zIn").onclick=function(){setZoom((CITY.sT||CITY.s)*1.25);};
+  $("zOut").onclick=function(){setZoom((CITY.sT||CITY.s)/1.25);};
+  $("zFit").onclick=function(){setZoom(zFit());CITY.man={x:CITY.cam.x,y:CITY.cam.y};};
+  v.addEventListener("pointerup",function(e){if(!down||e.pointerId!==down.id)return;if(down.drag){dragEnd(true);return;}down=null;
+    var ped=e.target.closest(".ped");if(ped){pedTalk(CITY.peds[+ped.dataset.p]);return;}
+    var b=e.target.closest(".bld");if(b){var B=bldById(b.dataset.b);if(CITY.near===B.id){enterScene(B.id);return;}walkTo(B.dx,B.dy,B.id);return;}
+    var r=v.getBoundingClientRect(),wx=(e.clientX-r.left)/CITY.s+CITY.cam.x,wy=(e.clientY-r.top)/CITY.s+CITY.cam.y;
+    var fx=document.createElement("div");fx.className="tapfx";fx.style.left=wx+"px";fx.style.top=wy+"px";$("cworld").appendChild(fx);setTimeout(function(){fx.remove();},650);
+    walkTo(wx,wy,null);});
+  $("mini").addEventListener("click",function(e){var r=this.getBoundingClientRect();walkTo((e.clientX-r.left)/r.width*WW,(e.clientY-r.top)/r.height*WH,null);});
+  $("mission").addEventListener("click",function(e){if(e.target.closest("h4")){CITY.mUser=true;missionMin(!this.classList.contains("min"));return;}var li=e.target.closest("[data-go]");if(!li)return;var B=bldById(li.dataset.go);walkTo(B.dx,B.dy,B.id);});
+  var KM={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down",A:"left",D:"right",W:"up",S:"down"};
+  document.addEventListener("keydown",function(e){if(!CITY.run||!$("pp").hidden||!$("modal").hidden||e.target.tagName==="INPUT")return;
+    if(KM[e.key]){CITY.keys[KM[e.key]]=true;e.preventDefault();}
+    else if((e.key==="e"||e.key==="E"||e.key==="Enter")&&CITY.near){e.preventDefault();enterScene(CITY.near);}});
+  document.addEventListener("keyup",function(e){if(KM[e.key])CITY.keys[KM[e.key]]=false;});
+  window.addEventListener("blur",function(){CITY.keys={};});
+  window.addEventListener("resize",function(){if(CITY.run){cityResize();camTo(true);}});
+  $("dpGo").onclick=function(){if(CITY.near)enterScene(CITY.near);};
+  $("cityBack").onclick=function(){if(state.no){renderResult(state.no);show("sResult");}else show("sHome");};
+  $("ppBtn").onclick=function(){openPassport(null,"city");};
+  $("claimBtn").onclick=claimCard;
+})();
+
+/* ---- 進出場景 ---- */
+var SC=null;
+function fade(mid){var f=$("fader");f.classList.add("on");setTimeout(function(){mid();setTimeout(function(){f.classList.remove("on");},140);},380);}
+function sceneAPI(){return {
+  say:function(t){var e=$("scSay");if(!e)return;e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop");},
+  steps:function(n,k){var h="";for(var i=0;i<n;i++)h+='<i class="'+(i<k?'on':'')+'"></i>';$("scSteps").innerHTML=h;},
+  clean:function(f){SC.clean.push(f);},
+  timer:function(f,ms){var t=setTimeout(function(){if(SC)f();},ms);SC.clean.push(function(){clearTimeout(t);});return t;},
+  key:function(down,up){SC.keys.push([down,up]);},
+  done:function(msg,extra){finishScene(msg,extra);}};}
+function enterScene(id){if(SC||!CITY.run)return;CITY.near=null;$("dprompt").hidden=true;npcHide();sfx("door");cityStop();
+  fade(function(){var S=SCN[id],box=$("scene");box.className="scene sc-"+id;
+    box.innerHTML='<div class="sc-bg">'+roomBG(id)+'</div><div class="sc-wrap"><div class="sc-top"><img src="'+ICON[id]+'" alt=""><div><b>'+S.place+'</b><span>'+S.room+'・'+S.game+'</span></div><div class="sc-steps" id="scSteps"></div><button class="hbtn light" id="scExit">離開 ✕</button></div>'+
+      '<div class="sc-main"><div class="sc-coach"><div class="duo"><img src="'+MASCOT[S.coach].src+'" alt="小幫手"><img class="you" src="'+charURL(state.look)+'" alt="你的角色"></div><div class="say" id="scSay"></div></div><div class="sc-stage" id="scStage"></div></div></div>';
+    SC={id:id,clean:[],keys:[],done:false};box.hidden=false;box.scrollTop=0;
+    $("scExit").onclick=function(){exitScene(false);};
+    try{GAMES[id]($("scStage"),sceneAPI());}catch(err){console.error(err);finishScene("體驗完成！");}
+  });}
+document.addEventListener("keydown",function(e){if(SC)SC.keys.forEach(function(k){if(k[0])k[0](e);});});
+document.addEventListener("keyup",function(e){if(SC)SC.keys.forEach(function(k){if(k[1])k[1](e);});});
+function finishScene(msg,extra){if(!SC||SC.done)return;SC.done=true;sfx("win");var id=SC.id,c=COURSES[SCN[id].course],had=state.stamps.indexOf(id)>=0;
+  var conf="";for(var i=0;i<36;i++)conf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+["#0169B9","#5AA755","#FFCE00","#F5A814","#E85D75","#01A3F3"][i%6]+';animation-delay:'+(Math.random()*.6).toFixed(2)+'s"></i>';
+  var d=document.createElement("div");d.className="sc-done";
+  d.innerHTML='<div class="confetti">'+conf+'</div><div class="big">挑戰完成！</div><p>'+msg+'</p>'+(extra||"")+(c?'<div class="crs">想學更多？南山未來大學有<b>「'+c.name+'」</b>等'+tagById(id).name+'課程</div>':'')+'<button class="gbtn green" id="scOut">'+(had?'走出場景 →':'走出場景・蓋上護照印章 →')+'</button>';
+  $("scStage").appendChild(d);$("scStage").scrollIntoView({block:"nearest"});$("scOut").onclick=function(){exitScene(true);};$("scOut").focus();}
+function exitScene(ok){if(!SC)return;var id=SC.id;SC.clean.forEach(function(f){try{f();}catch(e){}});SC=null;
+  var isNew=ok&&addStamp(id),B=bldById(id);
+  fade(function(){$("scene").hidden=true;$("scene").innerHTML="";CITY.me.x=B.dx;CITY.me.y=B.dy+30;CITY.me.path=[];CITY.near=id;refreshCity();cityStart();
+    if(ok){var p=document.createElement("div");p.className="passed";p.innerHTML='<b>挑戰成功</b><span>'+(isNew?'獲得「'+tagById(id).name+'」護照印章':SCN[id].place+'・再次挑戰完成')+'</span>';document.body.appendChild(p);setTimeout(function(){p.remove();},2500);
+      if(isNew)setTimeout(function(){openPassport(id,"city");},1500);}
+    else setTimeout(function(){npc(SCN[id].coach,"隨時歡迎回來挑戰「"+SCN[id].game+"」！",{ms:4000});},500);
+  });}
+function addStamp(id){if(state.stamps.indexOf(id)>=0)return false;state.stamps.push(id);
+  loadStats();mem.stamps=mem.stamps||{};mem.stamps[id]=(mem.stamps[id]||0)+1;saveStats();logEv("stamp",{tag:tagById(id).name});return true;}
+function claimCard(){if(!state.no&&!state.stamps.length){toMakeCard();return;}
+  $("pp").hidden=true;var had=!!state.no;
+  if(!had){if(!state.tags.length)state.tags=state.stamps.slice();
+    state.no=record(state.look,state.tags);logEv("card",{no:state.no,code:codeOf(state.look,state.tags),nick:state.nick,age:state.look.age,g:state.look.g,tagNames:tagNames(state.tags),stamps:tagNames(state.stamps)});}
+  renderResult(state.no);show("sResult");
+  if(state.stamps.length)setTimeout(function(){npc("H",(had?"小卡更新了！":"小卡完成了！")+(cardPageURL()?"護照印章也蓋在小卡上，用手機掃 QR Code 就能帶走":"護照印章也蓋在小卡上，按「全螢幕小卡」拍下來吧"),{ms:8000});},900);}
+
+/* ---- 未來護照 ---- */
+var stpN=0;
+function stampSVG(id,rot,plain){var T=tagById(id),c=shade(T.color,-.18),n=++stpN,S=SCN[id];
+  return '<svg class="stp" viewBox="0 0 120 120" role="img" aria-label="'+T.name+'印章"><defs>'+(plain?'':'<filter id="ink'+n+'"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="'+n+'" result="nz"/><feColorMatrix in="nz" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 3.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>')+
+    '<path id="ta'+n+'" d="M15 60A45 45 0 0 1 105 60"/><path id="tb'+n+'" d="M9 60A51 51 0 0 0 111 60"/></defs>'+
+    '<g transform="rotate('+rot+' 60 60)"'+(plain?'':' filter="url(#ink'+n+')"')+' fill="'+c+'" stroke="'+c+'"><circle cx="60" cy="60" r="56" fill="'+(plain?'#fff':'none')+'" stroke-width="4"/><circle cx="60" cy="60" r="41" fill="none" stroke-width="1.6"/>'+
+    '<text font-size="9.5" font-weight="800" stroke="none" letter-spacing="1"><textPath href="#ta'+n+'" startOffset="50%" text-anchor="middle">南山未來大學・'+S.room+'</textPath></text>'+
+    '<text font-size="8.5" font-weight="700" stroke="none" letter-spacing="2"><textPath href="#tb'+n+'" startOffset="50%" text-anchor="middle">★ '+today()+' ★</textPath></text>'+
+    '<text x="60" y="44" text-anchor="middle" font-size="9" stroke="none" letter-spacing="3">★ ★ ★</text><rect x="20" y="50" width="80" height="22" rx="3" stroke="none"/><text x="60" y="66" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">'+T.name+'</text><text x="60" y="86" text-anchor="middle" font-size="9" font-weight="800" stroke="none" letter-spacing="1.5">COMPLETE</text></g></svg>';}
+function openPassport(newId,ctx){var st=state.stamps,L=state.look,p=$("pp");
+  var slots=TAGS.map(function(T,i){var on=st.indexOf(T.id)>=0;return '<div class="pp-slot'+(T.id===newId?' new':'')+'" style="--c:'+T.color+(i===6?';grid-column:2':'')+'">'+(on?stampSVG(T.id,((i*53)%28)-14):'<div class="emp"><img src="'+ICON[T.id]+'" alt="">'+SCN[T.id].place+'</div>')+'</div>';}).join("");
+  var mrz=("P<NSN<"+(state.nick?"":"NEXT<<")+codeOf(L,state.tags).toUpperCase()+"<<"+st.join("").toUpperCase()+"<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<").slice(0,44);
+  p.innerHTML='<div class="pp-book" id="ppBook"><div class="pp-page pp-left"><div class="pp-h">未來護照<small>FUTURE PASSPORT</small></div>'+
+    '<div class="pp-id"><div class="pp-photo">'+charSVG(L,[],140)+'</div><dl class="pp-dl"><dt>暱稱</dt><dd>'+esc(state.nick||defNick(L))+'</dd><dt>世代</dt><dd>'+L.age+' 歲・'+ageStage(L.age)+'</dd><dt>興趣</dt><dd>'+(state.tags.length?tagNames(state.tags):"自由探索")+'</dd><dt>發照</dt><dd>南山未來大學</dd><dt>日期</dt><dd>'+today()+'</dd></dl></div>'+
+    '<div class="pp-mrz">'+esc(mrz)+'</div>'+(state.art?'<div class="pp-art"><img src="'+state.art+'" alt="我的畫作"><span>在藝術畫室完成的作品</span></div>':'')+'</div>'+
+    '<div class="pp-page pp-right"><div class="pp-h">體驗印章<small>'+st.length+' / 7</small></div><div class="pp-grid">'+slots+'</div>'+
+    '<div class="pp-foot">'+(st.length===7?'<b>全能未來學員！</b> 7 個場景全部完成':st.length?'已蓋 <b>'+st.length+'</b> 枚印章，蓋到的印章也會印在你的小卡上':'走進城市裡的場景完成挑戰，就能在這裡蓋章')+'</div></div></div>'+
+    '<div class="pp-actions">'+(ctx==="result"?'<button class="hbtn light" id="ppClose">關閉</button><button class="hbtn gold" id="ppCity">回城市繼續蓋章</button>':'<button class="hbtn light" id="ppClose">繼續探索城市</button><button class="hbtn gold" id="ppClaim">'+(state.no?'回到我的小卡':'領取未來學員小卡')+'</button>')+'</div>';
+  p.hidden=false;
+  $("ppClose").onclick=function(){p.hidden=true;};
+  if($("ppClaim"))$("ppClaim").onclick=claimCard;
+  if($("ppCity"))$("ppCity").onclick=function(){p.hidden=true;enterCity();};
+  if(newId){setTimeout(function(){sfx("stamp");$("ppBook").classList.add("thud");},420);
+    if(st.length===1)setTimeout(function(){npc("H",state.no?"第一枚印章到手！繼續逛城市，或按「回到我的小卡」看看印章":"第一枚印章到手！可以繼續逛城市，或按「領取未來學員小卡」",{ms:6000});},1300);}
+}
+$("pp").addEventListener("click",function(e){if(e.target===this)this.hidden=true;});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pp").hidden)$("pp").hidden=true;});
+
+/* ---- 場景背景 ---- */
+function roomBG(id){var T=tagById(id),c=T.color,s='<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">';
+  var wall={a:"#EAF6FD",b:"#FFF4E8",c:"#FDF0F3",d:"#FFF9E3",e:"#F6EFE2",f:"#EEF6E2",g:"#FCEFF6"}[id],floor={a:"#E3C79C",b:"#E9DCCB",c:"#E3EAF0",d:"#BFE0A4",e:"#E4DCCD",f:"#CBD3D9",g:"#DDBB93"}[id];
+  s+='<rect width="1200" height="800" fill="'+wall+'"/><rect y="560" width="1200" height="240" fill="'+floor+'"/><rect y="552" width="1200" height="12" fill="'+shade(floor,-.15)+'"/>';
+  if(id==="a"||id==="g"){for(var i=0;i<10;i++)s+='<path d="M0 '+(590+i*24)+'H1200" stroke="'+shade(floor,-.08)+'" stroke-width="2"/>';}
+  if(id==="a")s+='<rect x="80" y="110" width="260" height="320" rx="12" fill="#fff" opacity=".7"/><rect x="860" y="110" width="260" height="320" rx="12" fill="#fff" opacity=".7"/><circle cx="1000" cy="520" r="44" fill="#7BC86C"/><rect x="980" y="520" width="40" height="40" fill="#C98F5A"/>';
+  if(id==="b"){s+='<g stroke="#F0E0C9" stroke-width="2">';for(var x=0;x<1200;x+=60)s+='<path d="M'+x+' 0V552"/>';for(var y=0;y<552;y+=60)s+='<path d="M0 '+y+'H1200"/>';s+='</g><rect x="0" y="470" width="1200" height="90" fill="#C98F5A"/><rect x="0" y="460" width="1200" height="16" fill="#E9D3B4"/><circle cx="150" cy="200" r="40" fill="none" stroke="#8A97A3" stroke-width="10"/><circle cx="1050" cy="220" r="34" fill="none" stroke="#8A97A3" stroke-width="10"/>';}
+  if(id==="c")s+='<circle cx="140" cy="160" r="60" fill="'+c+'" opacity=".2"/><path d="M128 120h24v28h28v24h-28v28h-24v-28h-28v-24h28z" fill="'+c+'" opacity=".5"/><rect x="900" y="120" width="200" height="260" rx="10" fill="#fff" opacity=".8"/>';
+  if(id==="d"){s+='<rect width="1200" height="560" fill="#FFF3D1"/><circle cx="1000" cy="140" r="70" fill="#FFE07A" opacity=".7"/>';[[120,470],[300,500],[900,490],[1100,470]].forEach(function(t){s+='<circle cx="'+t[0]+'" cy="'+(t[1]-60)+'" r="80" fill="#9BD424" opacity=".6"/><rect x="'+(t[0]-10)+'" y="'+(t[1]-20)+'" width="20" height="90" fill="#9B6B43" opacity=".6"/>';});for(var k=0;k<14;k++)s+='<ellipse cx="'+(80*k+40)+'" cy="'+(80+((k*137)%400))+'" rx="7" ry="4" fill="#F59BB5" opacity=".7"/>';}
+  if(id==="e")s+='<rect x="60" y="80" width="60" height="480" fill="#fff" opacity=".7"/><rect x="1080" y="80" width="60" height="480" fill="#fff" opacity=".7"/><circle cx="1000" cy="230" r="70" fill="#FFCE00" opacity=".25"/>';
+  if(id==="f")s+='<rect width="1200" height="560" fill="#E2F1F9"/><rect x="0" y="380" width="1200" height="180" fill="#D9EBC8"/><circle cx="200" cy="140" r="60" fill="#fff" opacity=".8"/><circle cx="260" cy="130" r="45" fill="#fff" opacity=".8"/>';
+  if(id==="g")s+='<rect x="80" y="110" width="180" height="140" fill="#fff" stroke="#C79A5B" stroke-width="12"/><circle cx="140" cy="170" r="30" fill="#56B2EB"/><rect x="940" y="140" width="170" height="210" fill="#fff" stroke="#C79A5B" stroke-width="12"/><path d="M960 330L1010 250L1050 300L1090 260V330Z" fill="#9BD424"/><circle cx="1040" cy="190" r="18" fill="#F5A814"/>';
+  return s+'</svg>';}
+
+/* ======= 七個小遊戲 ======= */
+var GAMES={};
+function poseSVG(lines,head){return '<svg viewBox="0 0 100 120" aria-hidden="true"><g stroke="#0169B9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">'+lines.map(function(d){return '<path d="'+d+'"/>';}).join("")+'</g><circle cx="'+head[0]+'" cy="'+head[1]+'" r="9" fill="#0169B9"/></svg>';}
+/* a 瑜珈室：平衡挑戰 */
+GAMES.a=function(st,api){
+  var poses=[{n:"樹式",tip:"單腳站穩，雙手合十往上延伸",svg:poseSVG(["M50 46V76","M50 48L35 34L46 8","M50 48L65 34L54 8","M50 76V114","M50 76L70 90L52 98"],[50,30])},
+             {n:"戰士二式",tip:"前膝彎曲，雙臂向兩側伸直",svg:poseSVG(["M50 34V72","M10 44H90","M50 72L74 90L76 114","M50 72L22 114"],[50,22])},
+             {n:"三角式",tip:"雙腳打開，身體側彎，一手向下一手向上",svg:poseSVG(["M50 76L24 114","M50 76L78 114","M50 76L70 48","M70 50L74 104","M70 50L66 6"],[78,40])}];
+  var k=0,zone=[26,19,14],spd=[1.8,2.5,3.2],t0=0,pos=50,raf=0,busy=false;
+  st.innerHTML='<h3>跟著鏡子做 3 個瑜珈動作</h3><p class="lead">指針進到<b style="color:#3E7E3A">綠色區域</b>時按「定格！」（也可以按空白鍵），就能穩穩完成動作。</p>'+
+    '<div class="yoga"><div class="mirror"><span class="pname" id="yPn"></span><div id="yPose"></div></div><div class="mat"><img id="yMe" src="'+charURL(state.look)+'" alt="你的角色"></div></div>'+
+    '<div class="meter"><div class="zone" id="yZone"></div><div class="needle" id="yNeedle"></div></div><div class="yoga-ctl"><button class="gbtn" id="yGo">定格！</button><small id="yTip"></small></div>';
+  function setPose(){var p=poses[k];$("yPn").textContent="第 "+(k+1)+" 式・"+p.n;$("yPose").innerHTML=p.svg;$("yZone").style.width=zone[k]+"%";$("yTip").textContent=p.tip;api.steps(3,k);
+    api.say(k===0?"歡迎來到瑜珈室！先跟著鏡子做「樹式」，指針到綠色區域就按「定格！」":"做得好！下一個是「"+p.n+"」，指針會變快喔");}
+  function loop(ts){if(!t0)t0=ts;pos=50+48*Math.sin((ts-t0)/1000*spd[k]);var n=$("yNeedle");if(n)n.style.left=pos+"%";raf=requestAnimationFrame(loop);}
+  raf=requestAnimationFrame(loop);api.clean(function(){cancelAnimationFrame(raf);});
+  function go(){if(busy||SC.done)return;var me=$("yMe");
+    if(Math.abs(pos-50)<=zone[k]/2+1){busy=true;sfx("ok");me.className="";void me.offsetWidth;me.className="hold";k++;api.steps(3,k);
+      if(k>=3){cancelAnimationFrame(raf);api.say("三個動作都完成了，身體是不是輕鬆多了？");api.timer(function(){api.done("你完成了樹式、戰士二式、三角式！<br>規律伸展可以放鬆肌肉、維持好姿勢。");},900);}
+      else api.timer(function(){busy=false;t0=0;setPose();},900);}
+    else{sfx("bad");me.className="";void me.offsetWidth;me.className="wob";api.say("晃了一下！看準綠色區域再按一次");}}
+  $("yGo").onclick=go;api.key(function(e){if(e.key===" "){e.preventDefault();go();}});
+  setPose();};
+/* b 健康廚房：健康餐盤 */
+function dragTap(el,ghost,findT,onEnd){el.addEventListener("pointerdown",function(e){if(e.button>0)return;e.preventDefault();var sx=e.clientX,sy=e.clientY,moved=false,g=null,cur=null;
+  function mv(ev){if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){moved=true;g=document.createElement("div");g.className="fghost";g.innerHTML=ghost;document.body.appendChild(g);}
+    if(moved){g.style.left=ev.clientX+"px";g.style.top=ev.clientY+"px";var t=findT(ev.clientX,ev.clientY);if(t!==cur){if(cur)cur.classList.remove("hov");cur=t;if(cur)cur.classList.add("hov");}}}
+  function up(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);if(g)g.remove();if(cur)cur.classList.remove("hov");onEnd(moved?cur:null,!moved);}
+  document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+  api_cleanup_drag=function(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);if(g)g.remove();};});}
+var api_cleanup_drag=null;
+GAMES.b=function(st,api){
+  var QN=["蔬菜","水果","全穀雜糧","豆魚蛋肉"],QC=["#D5EFC6","#FFDCCB","#F7EABF","#F8D3DB"],QT=["蔬菜要比水果多一點，每餐至少一個拳頭","水果每餐大約一個拳頭大","地瓜、玉米是全穀雜糧，比精緻白飯更有飽足感","豆魚蛋肉每餐大約一個掌心"];
+  var F=shuffle([{e:"🥦",n:"花椰菜",c:0},{e:"🥕",n:"紅蘿蔔",c:0},{e:"🍎",n:"蘋果",c:1},{e:"🍌",n:"香蕉",c:1},{e:"🍠",n:"地瓜",c:2},{e:"🌽",n:"玉米",c:2},{e:"🐟",n:"魚",c:3},{e:"🥚",n:"雞蛋",c:3},
+    {e:"🍟",n:"薯條",c:-1,t:"薯條是油炸食物，偶爾吃就好"},{e:"🍩",n:"甜甜圈",c:-1,t:"甜甜圈的糖和油都很多，當點心偶爾吃"},{e:"🥤",n:"含糖飲料",c:-1,t:"含糖飲料換成白開水，身體更輕盈"},{e:"🍰",n:"蛋糕",c:-1,t:"蛋糕留到慶祝的時候再吃吧"}]);
+  var cnt=[0,0,0,0],sel=-1;
+  st.innerHTML='<h3>配出一份「我的健康餐盤」</h3><p class="lead">把食材<b>拖曳</b>到餐盤正確的區塊（或先點食材、再點區塊）。四個區塊都放上食物就完成！</p>'+
+    '<div class="kitchen"><div class="plate" id="bPlate">'+QN.map(function(n,i){return '<div class="q" data-q="'+i+'" style="background:'+QC[i]+'"><b>'+n+'</b></div>';}).join("")+'</div><div class="shelf" id="bShelf">'+
+    F.map(function(f,i){return '<div class="food" data-f="'+i+'" role="button" tabindex="0"><i>'+f.e+'</i><span>'+f.n+'</span></div>';}).join("")+'</div></div>';
+  api.say("歡迎來到健康廚房！今天來配一份均衡的餐盤：蔬菜、水果、全穀雜糧、豆魚蛋肉都要有喔");api.steps(4,0);
+  function drop(i,q){var f=F[i],el=st.querySelector('[data-f="'+i+'"]');
+    if(f.c<0){sfx("bad");el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");api.say(f.t);return;}
+    if(f.c!==q){sfx("bad");var qe=st.querySelector('[data-q="'+q+'"]');qe.classList.remove("shake");void qe.offsetWidth;qe.classList.add("shake");api.say("「"+f.n+"」應該放在「"+QN[f.c]+"」喔！");return;}
+    sfx("ok");el.classList.add("used");el.classList.remove("sel");sel=-1;var qq=st.querySelector('[data-q="'+q+'"]');qq.insertAdjacentHTML("beforeend","<em>"+f.e+"</em>");cnt[q]++;qq.classList.add("full");
+    var k=cnt.filter(function(x){return x>0;}).length;api.steps(4,k);api.say(QT[q]);
+    if(k===4)api.timer(function(){api.done("你的餐盤四大類都有了，營養均衡！<br>記得「菜比水果多一點、飯跟蔬菜一樣多」。");},800);}
+  st.querySelectorAll(".food").forEach(function(el){var i=+el.dataset.f;
+    dragTap(el,F[i].e,function(x,y){var t=document.elementFromPoint(x,y);return t&&t.closest?t.closest(".q"):null;},function(q,tap){
+      if(tap){if(F[i].c<0){drop(i,0);return;}st.querySelectorAll(".food.sel").forEach(function(s){s.classList.remove("sel");});sel=i;el.classList.add("sel");api.say("好，現在點餐盤上「"+F[i].n+"」該放的區塊");return;}
+      if(q)drop(i,+q.dataset.q);});
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(F[i].c<0)drop(i,0);else drop(i,F[i].c);}});});
+  st.querySelectorAll(".q").forEach(function(q){q.addEventListener("click",function(){if(sel>=0)drop(sel,+q.dataset.q);});});
+  api.clean(function(){if(api_cleanup_drag)api_cleanup_drag();});};
+/* c 健康管理中心：腦力翻翻樂 */
+GAMES.c=function(st,api){
+  var P=[{e:"🏃",n:"規律運動",t:"每週累積 150 分鐘的中等強度運動，身體更有活力"},{e:"🥗",n:"均衡飲食",t:"多蔬果、少油少鹽少糖，是養生的基本功"},{e:"😴",n:"充足睡眠",t:"睡得好，記憶力和情緒都會更穩定"},{e:"💧",n:"多喝水",t:"少量多次喝水，不要等口渴才喝"}];
+  var deck=shuffle(P.concat(P).map(function(p,i){return {p:p,k:i%4};})),open=[],lock=true,moves=0,got=0;
+  st.innerHTML='<h3>腦力翻翻樂：找出 4 組健康好習慣</h3><p class="lead">先記住卡片位置！翻開兩張一樣的就配對成功。</p><div class="cstat"><span>步數 <b id="cMv">0</b></span><span>配對 <b id="cGot">0</b> / 4</span></div>'+
+    '<div class="cards" id="cCards">'+deck.map(function(d,i){return '<div class="fc open" data-i="'+i+'" role="button" tabindex="0" aria-label="卡片"><div class="back"></div><div class="front"><i>'+d.p.e+'</i><span>'+d.p.n+'</span></div></div>';}).join("")+'</div>';
+  api.say("這裡是腦力教室！先花幾秒記住卡片位置，等一下卡片會蓋起來喔");api.steps(4,0);
+  api.timer(function(){st.querySelectorAll(".fc").forEach(function(c){c.classList.remove("open");});lock=false;api.say("開始！翻兩張一樣的卡片");},2200);
+  function flip(el){var i=+el.dataset.i;if(lock||el.classList.contains("open")||el.classList.contains("ok"))return;el.classList.add("open");open.push(i);
+    if(open.length<2)return;moves++;$("cMv").textContent=moves;var a=open[0],b=open[1];open=[];
+    if(deck[a].k===deck[b].k){sfx("ok");got++;$("cGot").textContent=got;api.steps(4,got);[a,b].forEach(function(x){var e=st.querySelector('[data-i="'+x+'"]');e.classList.remove("open");e.classList.add("ok");});api.say(deck[a].p.n+"："+deck[a].p.t);
+      if(got===4)api.timer(function(){api.done("你只用了 <b>"+moves+"</b> 步就全部配對成功！<br>動動腦、記一記，也是很好的腦力保健。");},900);}
+    else{lock=true;sfx("bad");api.timer(function(){[a,b].forEach(function(x){st.querySelector('[data-i="'+x+'"]').classList.remove("open");});lock=false;},800);}}
+  st.querySelectorAll(".fc").forEach(function(el){el.addEventListener("click",function(){flip(el);});el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(el);}});});};
+/* d 心靈花園：正念呼吸＋點掉煩惱泡泡 */
+GAMES.d=function(st,api){
+  var sc=1,hold=false,mode="idle",n=0,raf=0,last=0;
+  st.innerHTML='<h3 id="dH">正念呼吸：跟著光球深呼吸 3 次</h3><p class="lead" id="dL">按住按鈕慢慢吸氣，讓光球長到虛線圈；放開後再慢慢吐氣。</p>'+
+    '<div class="breath" id="dArea"><div class="orb-ring" id="dRing"></div><div class="orb" id="dOrb">準備好了<br>就按住</div></div>'+
+    '<div class="bctl" id="dCtl"><div class="bdots" id="dDots"><i></i><i></i><i></i></div><button class="gbtn" id="dBtn" style="touch-action:none">按住吸氣</button></div>';
+  api.say("歡迎來到心靈花園。我們一起慢慢深呼吸，把注意力放回當下");api.steps(2,0);
+  function txt(t){$("dOrb").innerHTML=t;}
+  function loop(ts){var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
+    if(mode==="in"){sc=Math.min(1.95,sc+dt*.26);txt(sc>=1.75?"很好<br>放開吐氣":"吸氣…");}
+    else if(mode==="out"){sc=Math.max(1,sc-dt*.3);txt("吐氣…");if(sc<=1){mode="idle";n++;$("dDots").children[n-1].className="on";sfx("ok");
+        if(n>=3){phase2();return;}txt("再一次<br>按住吸氣");api.say(n===1?"很好，感覺身體慢慢放鬆了。再來一次":"最後一次，慢慢吸、慢慢吐");}}
+    else if(mode==="fail"){sc=Math.max(1,sc-dt*1.2);if(sc<=1){mode="idle";txt("按住<br>慢慢吸氣");}}
+    var o=$("dOrb");if(o)o.style.transform="scale("+sc.toFixed(3)+")";raf=requestAnimationFrame(loop);}
+  raf=requestAnimationFrame(loop);api.clean(function(){cancelAnimationFrame(raf);});
+  function down(){if(mode==="idle"){mode="in";}}
+  function up(){if(mode!=="in")return;if(sc>=1.72){mode="out";}else{mode="fail";api.say("慢慢來，吸飽一點，讓光球碰到虛線圈再放開");}}
+  var b=$("dBtn");b.addEventListener("pointerdown",function(e){e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(err){}down();});
+  b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("lostpointercapture",up);
+  api.key(function(e){if(e.key===" "){e.preventDefault();if(!e.repeat)down();}},function(e){if(e.key===" ")up();});
+  function phase2(){cancelAnimationFrame(raf);api.steps(2,1);$("dH").textContent="把煩惱泡泡一個一個點掉";$("dL").textContent="點一下泡泡，讓煩惱變成好心情。";$("dCtl").hidden=true;$("dRing").remove();
+    var o=$("dOrb");o.style.transform="scale(1)";o.style.opacity=".35";txt("");api.say("呼吸完，心裡的煩惱也輕了。把飄著的煩惱泡泡點掉吧！");
+    var W=["壓力","焦慮","忙碌","失眠","擔心"],G=["放鬆","平靜","從容","好眠","安心"],left=W.length,A=$("dArea");
+    W.forEach(function(w,i){var e=document.createElement("button");e.className="worry";e.textContent=w;e.style.left=(8+((i*37)%70))+"%";e.style.top=(10+((i*53)%62))+"%";e.style.animationDelay=(-i*1.1)+"s";A.appendChild(e);
+      e.onclick=function(){if(e.classList.contains("pop"))return;sfx("ok");e.textContent=G[i];e.classList.add("pop");left--;if(!left){api.steps(2,2);api.timer(function(){api.done("深呼吸 3 次、放下 5 個煩惱，現在的你更平靜了。<br>每天花一分鐘深呼吸，就是最簡單的正念練習。");},800);}};});}
+};
+/* e 理財銀行：接住存款、避開詐騙 */
+GAMES.e=function(st,api){
+  var SCAM=["可疑簡訊","保證獲利","中獎通知","解除分期","猜猜我是誰"],TIP=["「保證獲利、穩賺不賠」的投資，一定要提高警覺！","陌生簡訊裡的連結不要點","要你去 ATM「解除分期付款」的，一定是詐騙","接到可疑電話，先掛掉再打 165 反詐騙專線查證","「猜猜我是誰」借錢電話，先打給本人確認"];
+  var items=[],score=0,cx=.5,run=false,raf=0,last=0,spawnT=0,T=20,left=T,kL=false,kR=false;
+  st.innerHTML='<h3>守住存款：接住金幣、避開詐騙！</h3><p class="lead">在框框裡<b>左右移動</b>你的角色（手指拖曳、滑鼠或方向鍵）。金幣 +10、撲滿 +30，碰到<b style="color:#D23B2E">紅色詐騙</b> −20。</p>'+
+    '<div class="cfield" id="eF"><div class="tbar"><i id="eT" style="width:100%"></i></div><div class="hudl">存款 <span id="eS">0</span> 元</div><div class="catcher" id="eC"><img src="'+charURL(state.look)+'" alt="你的角色"></div></div>'+
+    '<div style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="gbtn" id="eGo">開始（20 秒）</button><small style="color:#5E6670">目標：存到 150 元</small></div>';
+  api.say("歡迎來到理財銀行！守住存款最重要的，就是不要被詐騙拐走。準備好就按「開始」");api.steps(2,0);
+  var F=$("eF");
+  function setX(clientX){var r=F.getBoundingClientRect();cx=Math.max(.06,Math.min(.94,(clientX-r.left)/r.width));}
+  F.addEventListener("pointermove",function(e){if(run)setX(e.clientX);});F.addEventListener("pointerdown",function(e){if(run){e.preventDefault();setX(e.clientX);}});
+  api.key(function(e){if(e.key==="ArrowLeft"){kL=true;e.preventDefault();}if(e.key==="ArrowRight"){kR=true;e.preventDefault();}},function(e){if(e.key==="ArrowLeft")kL=false;if(e.key==="ArrowRight")kR=false;});
+  function fx(x,y,t,col){var e=document.createElement("div");e.className="fxt";e.textContent=t;e.style.left=x+"px";e.style.top=y+"px";e.style.color=col;F.appendChild(e);setTimeout(function(){e.remove();},800);}
+  function spawn(w){var r=Math.random(),it={x:40+Math.random()*(w-80),y:-60,v:150+Math.random()*110};
+    if(r<.58){it.k="c";it.el='<div class="fall fcoin">$</div>';}else if(r<.7){it.k="p";it.el='<div class="fall pig">🐷</div>';}else{it.k="s";it.el='<div class="fall scam">⚠ '+SCAM[Math.floor(Math.random()*SCAM.length)]+'</div>';}
+    var d=document.createElement("div");d.innerHTML=it.el;it.node=d.firstChild;F.appendChild(it.node);items.push(it);}
+  function loop(ts){var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;var w=F.clientWidth,h=F.clientHeight;
+    if(kL)cx=Math.max(.06,cx-dt*.9);if(kR)cx=Math.min(.94,cx+dt*.9);var px=cx*w;$("eC").style.left=(px-43)+"px";
+    left-=dt;$("eT").style.width=Math.max(0,left/T*100)+"%";spawnT-=dt;if(spawnT<=0){spawn(w);spawnT=.5+Math.random()*.35;}
+    items=items.filter(function(it){it.y+=it.v*dt;it.node.style.left=it.x+"px";it.node.style.top=it.y+"px";
+      if(it.y>h-130&&it.y<h-50&&Math.abs(it.x-px)<58){it.node.remove();
+        if(it.k==="s"){score=Math.max(0,score-20);sfx("bad");fx(it.x,it.y,"−20","#D23B2E");F.classList.remove("hurt");void F.offsetWidth;F.classList.add("hurt");api.say(TIP[Math.floor(Math.random()*TIP.length)]);}
+        else{var v=it.k==="p"?30:10;score+=v;sfx("coin");fx(it.x,it.y,"+"+v,"#8A5E00");}$("eS").textContent=score;return false;}
+      if(it.y>h+20){it.node.remove();return false;}return true;});
+    if(left<=0){run=false;items.forEach(function(it){it.node.remove();});items=[];api.steps(2,2);
+      api.done((score>=150?"<b>理財高手！</b>":"")+"你守住了 <b>"+score+"</b> 元存款！<br>記得：保證獲利、要你操作 ATM、要你點陌生連結的，都可能是詐騙。<br>有疑慮就撥打 <b>165</b> 反詐騙專線。");return;}
+    raf=requestAnimationFrame(loop);}
+  api.clean(function(){run=false;cancelAnimationFrame(raf);});
+  $("eC").style.left="calc(50% - 43px)";
+  $("eGo").onclick=function(){if(run)return;this.disabled=true;run=true;api.steps(2,1);api.say("金幣快接住！紅色的詐騙要閃開");raf=requestAnimationFrame(loop);};};
+/* f 綠色回收站：垃圾分類 */
+GAMES.f=function(st,api){
+  var BN=[{n:"資源回收",s:"紙、罐、瓶"},{n:"廚餘",s:"果皮、菜葉"},{n:"一般垃圾",s:"不能回收的"}];
+  var IT=shuffle([{e:"📰",n:"舊報紙",b:0,t:"紙類保持乾燥就能回收"},{e:"🥫",n:"鐵罐",b:0,t:"罐子沖洗乾淨再回收"},{e:"🧃",n:"鋁箔包",b:0,t:"鋁箔包喝完、沖一下、壓扁再回收"},{e:"🍌",n:"香蕉皮",b:1,t:"果皮屬於廚餘"},{e:"🥬",n:"菜葉",b:1,t:"菜葉可以當廚餘做堆肥"},{e:"🧻",n:"用過的衛生紙",b:2,t:"用過的衛生紙不能回收，要丟一般垃圾"}]),k=0,busy=false;
+  st.innerHTML='<h3>垃圾分類小達人</h3><p class="lead">輸送帶上的東西要丟哪一桶？<b>點垃圾桶</b>或把東西<b>拖曳</b>進去。</p><div class="sort"><div class="sprog" id="fP"></div><div class="belt" id="fBelt"></div><div class="bins">'+
+    BN.map(function(b,i){return '<button class="bin b'+i+'" data-b="'+i+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28l-3 28H13z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M7 12h34M19 8h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+(i===0?'<path d="M18 30l4-6 4 6M30 30h-12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>':i===1?'<path d="M24 36c-6-4-6-10 0-14 6 4 6 10 0 14z" fill="#fff"/>':'<path d="M19 22v14M24 22v14M29 22v14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>')+'</svg>'+b.n+'<small>'+b.s+'</small></button>';}).join("")+'</div></div>';
+  api.say("歡迎來到綠色回收站！做好垃圾分類，地球會謝謝你。看清楚再丟喔");
+  function show_(){busy=false;var it=IT[k];$("fP").textContent="第 "+(k+1)+" / "+IT.length+" 件";api.steps(IT.length,k);
+    $("fBelt").innerHTML='<div class="trash" id="fItem"><i>'+it.e+'</i><span>'+it.n+'</span></div>';
+    dragTap($("fItem"),it.e,function(x,y){var t=document.elementFromPoint(x,y);return t&&t.closest?t.closest(".bin"):null;},function(b){if(b)judge(+b.dataset.b);});}
+  function judge(b){if(busy)return;var it=IT[k],el=$("fItem");
+    if(b===it.b){busy=true;sfx("ok");api.say("答對了！"+it.t);var bin=st.querySelector('[data-b="'+b+'"]').getBoundingClientRect(),r=el.getBoundingClientRect();el.classList.add("fly");el.style.transform="translate("+(bin.left+bin.width/2-r.left-r.width/2)+"px,"+(bin.top-r.top)+"px) scale(.3)";
+      k++;api.timer(function(){if(k>=IT.length){api.steps(IT.length,k);api.done("6 件全部分類正確！<br>做好資源回收，垃圾減量、資源再生。");}else show_();},650);}
+    else{sfx("bad");el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");api.say("再想想！「"+it.n+"」不是丟「"+BN[b].n+"」喔");}}
+  st.querySelectorAll(".bin").forEach(function(b){b.onclick=function(){judge(+b.dataset.b);};});
+  api.clean(function(){if(api_cleanup_drag)api_cleanup_drag();});
+  show_();};
+/* g 藝術畫室：畫出未來 */
+GAMES.g=function(st,api){
+  var COLS=["#2B2B2B","#E85D75","#F5A814","#FFCE00","#5AA755","#01A3F3","#0169B9","#9B6BC9"],col=COLS[6],sz=8,er=false,ink=0,drawing=false,lx=0,ly=0;
+  st.innerHTML='<h3>畫出未來：畫下你未來最想做的事</h3><p class="lead">選顏色直接在畫布上畫，畫好按「完成作品」，作品會收進你的未來護照。</p>'+
+    '<div class="studio"><div class="easel"><canvas id="gC" width="900" height="600"></canvas><div class="ph" id="gPh">在這裡畫畫<br>例如：去旅行、種一盆花、和家人野餐</div></div>'+
+    '<div class="tools"><div class="pal" id="gPal">'+COLS.map(function(c){return '<button data-c="'+c+'" style="background:'+c+'" class="'+(c===col?'on':'')+'" aria-label="顏色"></button>';}).join("")+'</div>'+
+    '<button class="tb on" data-sz="8">細筆</button><button class="tb" data-sz="24">粗筆</button><button class="tb" data-er="1">橡皮擦</button><button class="tb" id="gClr">清除重畫</button></div></div>'+
+    '<div style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="gbtn green" id="gDone" disabled>完成作品</button><small style="color:#5E6670" id="gHint">多畫幾筆就能完成</small></div>';
+  api.say("歡迎來到藝術畫室！不用畫得像，開心最重要。畫一個你未來想做的事吧");api.steps(2,0);
+  var cv=$("gC"),g=cv.getContext("2d");g.fillStyle="#FFFDF7";g.fillRect(0,0,900,600);g.lineCap="round";g.lineJoin="round";
+  function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*600/r.height];}
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();drawing=true;try{cv.setPointerCapture(e.pointerId);}catch(err){}var p=pt(e);lx=p[0];ly=p[1];$("gPh").style.display="none";
+    g.fillStyle=er?"#FFFDF7":col;g.beginPath();g.arc(lx,ly,(er?sz*1.6:sz)/2,0,7);g.fill();});
+  cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pt(e);g.strokeStyle=er?"#FFFDF7":col;g.lineWidth=er?sz*1.6:sz;g.beginPath();g.moveTo(lx,ly);g.lineTo(p[0],p[1]);g.stroke();
+    if(!er){ink+=Math.hypot(p[0]-lx,p[1]-ly);if(ink>500&&$("gDone").disabled){$("gDone").disabled=false;$("gHint").textContent="畫好了就按「完成作品」，也可以繼續畫";api.steps(2,1);api.say("畫得很棒！想再加點顏色也可以，畫好就按「完成作品」");}}lx=p[0];ly=p[1];});
+  function stop(){drawing=false;}cv.addEventListener("pointerup",stop);cv.addEventListener("pointercancel",stop);
+  $("gPal").addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(!b)return;col=b.dataset.c;er=false;st.querySelectorAll("#gPal button").forEach(function(x){x.classList.toggle("on",x===b);});st.querySelector('[data-er]').classList.remove("on");});
+  st.querySelectorAll("[data-sz]").forEach(function(b){b.onclick=function(){sz=+b.dataset.sz;st.querySelectorAll("[data-sz]").forEach(function(x){x.classList.toggle("on",x===b);});};});
+  st.querySelector("[data-er]").onclick=function(){er=!er;this.classList.toggle("on",er);};
+  $("gClr").onclick=function(){g.fillStyle="#FFFDF7";g.fillRect(0,0,900,600);};
+  $("gDone").onclick=function(){var t=document.createElement("canvas");t.width=360;t.height=240;t.getContext("2d").drawImage(cv,0,0,360,240);state.art=t.toDataURL("image/jpeg",.8);api.steps(2,2);
+    api.done("你的畫作完成了，已經收進未來護照！<br>每個人都可以是生活裡的藝術家。",'<div class="artframe"><img src="'+state.art+'" alt="我的畫作"></div>');};};
 
 /* ======= 統計後台：網址加上 #admin，輸入後台密碼後查看 ======= */
 var ADM=null, admShown=48;
@@ -2589,7 +3524,7 @@ function admGallery(){
     return '<button data-i="'+i+'" title="'+esc(c.t)+'">'+charSVG(p.look,p.tags,110)+'<b>'+esc(c.nick||(p.look.g==="m"?"小南先生":"小南小姐"))+'</b><small>No.'+esc(("000"+c.no).slice(-4))+'・'+esc(String(c.t||"").slice(5))+'</small></button>';}).join("")||'<div class="aempty">還沒有小卡</div>';
   $("admMore").hidden=list.length<=admShown;$("admMore").onclick=function(){admShown+=48;admGallery();};
   $("admGal").onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)return;var c=list[+b.dataset.i],p=parseCode(String(c.code));
-    cardPNG(p.look,p.tags,("000"+c.no).slice(-4),c.nick||"",function(cv){var u=cv.toDataURL("image/png");
+    cardPNG(p.look,p.tags,("000"+c.no).slice(-4),c.nick||"",null,function(cv){var u=cv.toDataURL("image/png");
       openModal('<img class="bigcard" alt="未來學員小卡" src="'+u+'"><p>'+esc(c.t)+'・興趣：'+esc(c.tags||"")+'</p><a class="btn3 adl" download="未來學員小卡_'+esc(c.no)+'.png" href="'+u+'">下載這張小卡</a>');});};
 }
 document.addEventListener("mousemove",function(e){if(!document.body.classList.contains("adminmode"))return;var t=e.target.closest&&e.target.closest("[data-tip]"),tip=$("atip");

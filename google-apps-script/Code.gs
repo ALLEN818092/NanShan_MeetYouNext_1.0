@@ -1,7 +1,7 @@
 /**
  * 南山未來大學｜未來學員小卡 —— 雲端紀錄（Google Apps Script）
  *
- * 用途：接收網頁送來的統計（造訪、開始體驗、完成小卡、願望、存圖），
+ * 用途：接收網頁送來的統計（造訪、開始體驗、場景體驗、完成小卡、願望、存圖），
  *       寫進這份 Google 試算表；並提供統計後台（網址加 #admin）讀取資料。
  *
  * 設定步驟（詳見 README「集中記錄與統計後台」）：
@@ -18,7 +18,8 @@ var TZ = 'Asia/Taipei';
 var SHEETS = {
   visit: { name: '造訪', head: ['時間', '頁面', '裝置代碼'] },
   start: { name: '開始體驗', head: ['時間', '裝置代碼'] },
-  card:  { name: '小卡', head: ['時間', '小卡編號', '暱稱', '年齡', '性別', '興趣', '造型代碼', '裝置代碼'] },
+  card:  { name: '小卡', head: ['時間', '小卡編號', '暱稱', '年齡', '性別', '興趣', '造型代碼', '裝置代碼', '護照印章'] },
+  stamp: { name: '場景體驗', head: ['時間', '場景', '裝置代碼'] },
   wish:  { name: '願望', head: ['時間', '類型', '願望', '裝置代碼'] },
   save:  { name: '存圖', head: ['時間', '方式', '頁面', '裝置代碼'] }
 };
@@ -26,11 +27,19 @@ var BAD = /@|\d[\d\s-]{6,}\d/;
 
 /** 第一次使用時執行一次：建立工作表並產生後台密碼 */
 function setup() {
-  Object.keys(SHEETS).forEach(function (k) { sheet_(k); });
   var props = PropertiesService.getScriptProperties();
+  var parent = SpreadsheetApp.getActiveSpreadsheet();
+  if (parent) props.setProperty('SPREADSHEET_ID', parent.getId());
+  Object.keys(SHEETS).forEach(function (k) {
+    var sh = sheet_(k), cfg = SHEETS[k];
+    var headers = sh.getRange(1, 1, 1, cfg.head.length).getDisplayValues()[0];
+    cfg.head.forEach(function (label, i) {
+      if (!headers[i]) sh.getRange(1, i + 1).setValue(label);
+    });
+  });
   var key = props.getProperty('ADMIN_KEY');
   if (!key) {
-    key = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+    key = Utilities.getUuid().replace(/-/g, '');
     props.setProperty('ADMIN_KEY', key);
   }
   Logger.log('後台密碼：' + key + '（請妥善保存，只給負責統計的同仁）');
@@ -42,9 +51,15 @@ function resetAdminKey() {
   setup();
 }
 
+function spreadsheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!id) throw new Error('請先在綁定的試算表執行 setup');
+  return SpreadsheetApp.openById(id);
+}
+
 function sheet_(type) {
   var cfg = SHEETS[type];
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = spreadsheet_();
   var sh = ss.getSheetByName(cfg.name);
   if (!sh) {
     sh = ss.insertSheet(cfg.name);
@@ -74,7 +89,7 @@ function doPost(e) {
     if (raw.length > 2000) return json_({ ok: false });
     var o = JSON.parse(raw);
     var type = o.type;
-    if (!SHEETS[type]) return json_({ ok: false });
+    if (!Object.prototype.hasOwnProperty.call(SHEETS, type)) return json_({ ok: false });
     var t = now_(), dev = clean_(o.dev, 12), row;
 
     if (type === 'visit') row = [t, o.page === '手機小卡頁' ? '手機小卡頁' : '首頁', dev];
@@ -84,13 +99,18 @@ function doPost(e) {
       if (!/^\d\d[mf][0-9a-g]{12,20}$/.test(code)) return json_({ ok: false });
       var nick = clean_(o.nick, 10);
       if (BAD.test(nick)) nick = '';
-      row = [t, Number(o.no) || '', nick, Number(o.age) || '', o.g === 'm' ? '男' : '女', clean_(o.tagNames, 40), "'" + code, dev];
+      row = [t, Number(o.no) || '', nick, Number(o.age) || '', o.g === 'm' ? '男' : '女', clean_(o.tagNames, 40), "'" + code, dev, clean_(o.stamps, 40)];
     }
     if (type === 'wish') {
       var text = clean_(o.text, 30);
       if (!text || BAD.test(text)) return json_({ ok: false });
       var kind = ['課程', '上課方式', '自由填寫'].indexOf(o.kind) >= 0 ? o.kind : '自由填寫';
       row = [t, kind, text, dev];
+    }
+    if (type === 'stamp') {
+      var tags = ['運動健身', '飲食營養', '健康管理', '心靈成長', '財務健康', '永續公益', '藝術生活'];
+      if (tags.indexOf(o.tag) < 0) return json_({ ok: false });
+      row = [t, o.tag, dev];
     }
     if (type === 'save') row = [t, clean_(o.how, 12), o.page === '手機小卡頁' ? '手機小卡頁' : '首頁', dev];
 
@@ -126,11 +146,12 @@ function doGet(e) {
   return json_({
     ok: true,
     updated: Utilities.formatDate(new Date(), TZ, 'yyyy/MM/dd HH:mm'),
-    sheet: SpreadsheetApp.getActiveSpreadsheet().getUrl(),
+    sheet: spreadsheet_().getUrl(),
     visits: countBy_(rows_('visit'), 1).map(function (x) { return { d: x.d, page: x.v, n: x.n }; }),
     starts: countBy_(rows_('start')).map(function (x) { return { d: x.d, n: x.n }; }),
     saves: countBy_(rows_('save'), 1).map(function (x) { return { d: x.d, how: x.v, n: x.n }; }),
-    cards: rows_('card').map(function (r) { return { t: r[0], no: r[1], nick: r[2], age: r[3], g: r[4], tags: r[5], code: String(r[6]).replace(/^'/, '') }; }),
+    cards: rows_('card').map(function (r) { return { t: r[0], no: r[1], nick: r[2], age: r[3], g: r[4], tags: r[5], code: String(r[6]).replace(/^'/, ''), stamps: r[8] || '' }; }),
+    stamps: countBy_(rows_('stamp'), 1).map(function (x) { return { d: x.d, tag: x.v, n: x.n }; }),
     wishes: rows_('wish').map(function (r) { return { t: r[0], kind: r[1], text: r[2] }; })
   });
 }
