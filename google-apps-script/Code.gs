@@ -12,6 +12,10 @@
  *        執行身分：我；誰可以存取：所有人 → 部署，複製「網頁應用程式網址」。
  *   4. 把網址貼到 index.html 的 LOG_URL。
  *
+ * 願望山：所有裝置會讀同一份「願望」工作表（只回傳願望文字、類型與人數，不含時間、裝置代碼）。
+ *   不想公開的願望：在「願望」工作表把該列的「隱藏」欄填 1（或直接刪除該列），約 30 秒內各裝置就不再顯示。
+ * 熱度牆：所有裝置顯示同一份合計（領卡人數取「小卡」工作表、場景體驗次數取「場景體驗」工作表；只回傳數字）。
+ *
  * 密碼只存在本專案的「指令碼屬性」，不會出現在網頁或 GitHub 上。
  * 密碼連續輸錯 10 次，後台會鎖定 15 分鐘。
  *
@@ -26,7 +30,7 @@ var SHEETS = {
   start: { name: '開始體驗', head: ['時間', '裝置代碼'] },
   card:  { name: '小卡', head: ['時間', '小卡編號', '暱稱', '年齡', '性別', '興趣', '造型代碼', '裝置代碼', '護照印章'] },
   stamp: { name: '場景體驗', head: ['時間', '場景', '裝置代碼'] },
-  wish:  { name: '願望', head: ['時間', '類型', '願望', '裝置代碼'] },
+  wish:  { name: '願望', head: ['時間', '類型', '願望', '裝置代碼', '隱藏'] },
   save:  { name: '存圖', head: ['時間', '方式', '頁面', '裝置代碼'] },
   sess:  { name: '工作階段', head: ['時間', '時間戳', '工作階段', '裝置代碼', '裝置類型', '作業系統', '瀏覽器', '螢幕', '進入頁面'] },
   act:   { name: '行為紀錄', head: ['時間', '時間戳', '工作階段', '裝置代碼', '動作', '內容', '經過秒數'] }
@@ -78,6 +82,9 @@ function sheet_(type) {
     sh.appendRow(cfg.head);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, cfg.head.length).setFontWeight('bold');
+  } else if (sh.getRange(1, cfg.head.length).getValue() === '') {
+    // 舊版建立的工作表少了新欄位（例如「願望」的「隱藏」）：補上標題
+    sh.getRange(1, 1, 1, cfg.head.length).setValues([cfg.head]).setFontWeight('bold');
   }
   return sh;
 }
@@ -110,6 +117,8 @@ function doPost(e) {
     var o = JSON.parse(raw);
     if (o.type === 'admin') return json_(admin_(o));
     if (o.type === 'acts') return json_(acts_(o));
+    if (o.type === 'wishes') return json_(wishes_());
+    if (o.type === 'wall') return json_(wall_());
     var type = o.type;
     if (DIRECT.indexOf(type) < 0) return json_({ ok: false });
     var t = now_(), dev = clean_(o.dev, 12), row;
@@ -121,17 +130,34 @@ function doPost(e) {
       if (!/^\d\d[mf][0-9a-g]{12,20}$/.test(code)) return json_({ ok: false });
       var nick = clean_(o.nick, 10);
       if (BAD.test(nick)) nick = '';
-      row = [t, Number(o.no) || '', nick, Number(o.age) || '', o.g === 'm' ? '男' : '女', clean_(o.tagNames, 40), "'" + code, dev, clean_(o.stamps, 40)];
+      row = [t, 0, nick, Number(o.age) || '', o.g === 'm' ? '男' : '女', clean_(o.tagNames, 40), "'" + code, dev, clean_(o.stamps, 40)];
+      // 小卡編號由這裡統一發號：目前最大編號 + 1（所有平板、手機共用同一組流水號）
+      // 把「小卡」工作表的測試資料整列刪掉，就會從 No.0001 重新開始
+      var lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        var sh = sheet_('card'), last = sh.getLastRow(), max = 0;
+        if (last > 1) {
+          var v = sh.getRange(2, 2, last - 1, 1).getValues();
+          for (var i = 0; i < v.length; i++) { var n = Number(v[i][0]) || 0; if (n > max) max = n; }
+        }
+        row[1] = max + 1;
+        sh.getRange(last + 1, 1, 1, row.length).setValues([row]);
+      } finally { lock.releaseLock(); }
+      try { CacheService.getScriptCache().remove('wall'); } catch (e) {}
+      return json_({ ok: true, no: row[1] });
     }
     if (type === 'wish') {
       var text = clean_(o.text, 30);
       if (!text || BAD.test(text)) return json_({ ok: false });
       var kind = ['課程', '上課方式', '自由填寫'].indexOf(o.kind) >= 0 ? o.kind : '自由填寫';
-      row = [t, kind, text, dev];
+      row = [t, kind, text, dev, ''];
+      try { CacheService.getScriptCache().remove('wishes'); } catch (e) {}
     }
     if (type === 'stamp') {
       if (TAGS.indexOf(o.tag) < 0) return json_({ ok: false });
       row = [t, o.tag, dev];
+      try { CacheService.getScriptCache().remove('wall'); } catch (e) {}
     }
     if (type === 'save') row = [t, clean_(o.how, 12), o.page === '手機小卡頁' ? '手機小卡頁' : '首頁', dev];
 
@@ -286,6 +312,55 @@ function device_(dev, R) {
     cards: rows_('card', R).filter(function (r) { return String(r[7]) === dev; }).map(cardOf_),
     wishes: rows_('wish', R).filter(function (r) { return String(r[3]) === dev; }).map(function (r) { return { t: r[0], kind: r[1], text: r[2] }; })
   };
+}
+
+/** 願望山（公開、不用密碼）：把願望依文字合併計數，只回傳文字、類型、人數；快取 30 秒 */
+function wishes_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('wishes');
+  if (hit) return JSON.parse(hit);
+  var sh = sheet_('wish'), n = sh.getLastRow(), g = {}, total = 0;
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 5).getDisplayValues();
+    for (var i = 0; i < v.length; i++) {
+      var text = String(v[i][2]).replace(/^'/, '').trim(), hide = String(v[i][4]).trim();
+      if (!text || BAD.test(text) || (hide && hide !== '0')) continue;
+      total++;
+      if (!g[text]) g[text] = { text: text, kind: v[i][1], n: 0, t: '' };
+      g[text].n++;
+      if (v[i][0] > g[text].t) g[text].t = v[i][0];
+    }
+  }
+  var list = Object.keys(g).map(function (k) { return g[k]; })
+    .sort(function (a, b) { return b.n - a.n || (b.t > a.t ? 1 : -1); }).slice(0, 200)
+    .map(function (o) { return { text: o.text, kind: o.kind, n: o.n }; });
+  var out = { ok: true, total: total, list: list };
+  try { cache.put('wishes', JSON.stringify(out), 30); } catch (e) {}
+  return out;
+}
+
+/** 熱度牆（公開）：所有裝置合計的領卡人數、各興趣票數、各場景體驗次數；只回傳數字，不含任何個別紀錄 */
+function wall_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('wall');
+  if (hit) return JSON.parse(hit);
+  var total = 0, tags = TAGS.map(function () { return 0; }), stamps = TAGS.map(function () { return 0; });
+  var sc = sheet_('card'), n = sc.getLastRow();
+  if (n > 1) {
+    var v = sc.getRange(2, 2, n - 1, 5).getDisplayValues();
+    for (var i = 0; i < v.length; i++) {
+      if (!(Number(v[i][0]) > 0)) continue;
+      total++;
+      var picked = String(v[i][4]);
+      TAGS.forEach(function (name, k) { if (picked.indexOf(name) >= 0) tags[k]++; });
+    }
+  }
+  var ss = sheet_('stamp'), m = ss.getLastRow();
+  if (m > 1) {
+    var w = ss.getRange(2, 2, m - 1, 1).getDisplayValues();
+    for (var j = 0; j < w.length; j++) { var k = TAGS.indexOf(String(w[j][0]).trim()); if (k >= 0) stamps[k]++; }
+  }
+  var out = { ok: true, total: total, tags: tags, stamps: stamps };
+  try { cache.put('wall', JSON.stringify(out), 30); } catch (e) {}
+  return out;
 }
 
 /** 舊版網址查詢已停用（密碼不再放在網址上） */
